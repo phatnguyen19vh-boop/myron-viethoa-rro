@@ -1,1 +1,218 @@
+name: Build APatch Vietnamese RRO Module
 
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'overlays/**'
+      - 'frameworks/**'
+      - '.github/workflows/build-rro.yml'
+  workflow_dispatch:
+    inputs:
+      module_version:
+        description: 'Phiên bản module (vd: 1.0.1)'
+        required: false
+        default: '1.0'
+      priority:
+        description: 'Độ ưu tiên RRO (priority)'
+        required: false
+        default: '99'
+      allow_high_risk:
+        description: 'Cho phép build cả framework-res (android) & SystemUI (dễ bootloop nếu lệch base)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-rro:
+    runs-on: ubuntu-latest
+    env:
+      MOD_VERSION: ${{ inputs.module_version || '1.0' }}
+      RRO_PRIORITY: ${{ inputs.priority || '99' }}
+      ALLOW_HIGH_RISK: ${{ inputs.allow_high_risk || 'false' }}
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Build RRO APKs & Package APatch Module
+        shell: bash
+        run: |
+          set -uo pipefail
+          shopt -s nullglob
+
+          # 1. Tự dò bản Android SDK Build-Tools & Platform mới nhất trên runner
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools"/* | sort -V | tail -n 1)
+          PLATFORM_DIR=$(ls -d "$ANDROID_HOME/platforms"/android-* | sort -V | tail -n 1)
+          ANDROID_JAR="$PLATFORM_DIR/android.jar"
+          API_LEVEL=$(basename "$PLATFORM_DIR" | sed 's/android-//')
+
+          echo "Using Build-Tools: $BUILD_TOOLS"
+          echo "Using Platform: $ANDROID_JAR (API $API_LEVEL)"
+
+          # Nạp thêm framework tùy chọn nếu đại ca có bỏ vào thư mục frameworks/
+          EXTRA_I=()
+          if [ -d "frameworks" ]; then
+            for fw in frameworks/*.apk; do
+              echo "Extra framework: $fw"
+              EXTRA_I+=("-I" "$fw")
+            done
+          fi
+
+          # 2. Tạo keystore ký APK (hoặc lấy từ Secret nếu đại ca cấu hình sau này)
+          KEYSTORE="$RUNNER_TEMP/rro.jks"
+          keytool -genkeypair -v -keystore "$KEYSTORE" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias rro -storepass 123456 -keypass 123456 \
+            -dname "CN=MyronViRRO, OU=Planning, O=Personal, C=VN" >/dev/null 2>&1
+
+          # 3. Chuẩn bị khung thư mục module APatch (thuần RRO, không sửa prop)
+          MOD_DIR="$RUNNER_TEMP/module"
+          OVERLAY_OUT="$MOD_DIR/system/product/overlay"
+          mkdir -p "$OVERLAY_OUT"
+
+          OK_COUNT=0
+          FAIL_COUNT=0
+          SKIP_COUNT=0
+
+          {
+            echo "## Kết quả Build RRO Tiếng Việt"
+            echo "| Target Package | Trạng thái | Ghi chú |"
+            echo "| :--- | :---: | :--- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # 4. Quét từng thư mục app trong overlays/
+          for dir in overlays/*/; do
+            [ -d "$dir" ] || continue
+            TARGET_PKG=$(basename "$dir")
+
+            # Kiểm tra tên package hợp lệ
+            if ! [[ "$TARGET_PKG" =~ ^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)*$ ]]; then
+              echo "::warning::Bỏ qua thư mục tên không hợp lệ: $TARGET_PKG"
+              echo "| \`$TARGET_PKG\` | ⚠️ SKIP | Tên thư mục không phải package name |" >> "$GITHUB_STEP_SUMMARY"
+              SKIP_COUNT=$((SKIP_COUNT + 1))
+              continue
+            fi
+
+            # Khóa an toàn: bỏ qua mục rủi ro bootloop cao trừ khi đại ca chủ động bật
+            if [[ "$ALLOW_HIGH_RISK" != "true" ]] && [[ "$TARGET_PKG" == "android" || "$TARGET_PKG" == "com.android.systemui" ]]; then
+              echo "::warning::Bỏ qua $TARGET_PKG để tránh bootloop (bật allow_high_risk nếu muốn build)."
+              echo "| \`$TARGET_PKG\` | 🛡️ SKIP | Mục rủi ro cao (chưa bật allow_high_risk) |" >> "$GITHUB_STEP_SUMMARY"
+              SKIP_COUNT=$((SKIP_COUNT + 1))
+              continue
+            fi
+
+            WORK_DIR="$RUNNER_TEMP/work/$TARGET_PKG"
+            rm -rf "$WORK_DIR"
+            mkdir -p "$WORK_DIR/res"
+
+            # Tự nhận diện 3 kiểu đặt file XML: res/values-vi, values-vi, hoặc *.xml trực tiếp
+            if [ -d "$dir/res" ]; then
+              cp -r "$dir/res/." "$WORK_DIR/res/"
+            elif compgen -G "$dir/values*" >/dev/null; then
+              cp -r "$dir"/values* "$WORK_DIR/res/"
+            elif compgen -G "$dir/*.xml" >/dev/null; then
+              mkdir -p "$WORK_DIR/res/values-vi"
+              cp "$dir"/*.xml "$WORK_DIR/res/values-vi/"
+            else
+              echo "::warning::Không thấy file XML trong $dir"
+              echo "| \`$TARGET_PKG\` | ⚠️ SKIP | Thư mục trống / không có XML |" >> "$GITHUB_STEP_SUMMARY"
+              SKIP_COUNT=$((SKIP_COUNT + 1))
+              continue
+            fi
+
+            OVERLAY_PKG="vi.rro.${TARGET_PKG}"
+            SAFE_NAME="${TARGET_PKG//./_}"
+
+            cat << EOF > "$WORK_DIR/AndroidManifest.xml"
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="${OVERLAY_PKG}">
+              <overlay
+                  android:targetPackage="${TARGET_PKG}"
+                  android:isStatic="true"
+                  android:priority="${RRO_PRIORITY}" />
+              <application android:hasCode="false" />
+          </manifest>
+          EOF
+
+            echo ">>> Đang build: $TARGET_PKG"
+            if ! "$BUILD_TOOLS/aapt2" compile --dir "$WORK_DIR/res" -o "$WORK_DIR/compiled.flata" 2>"$WORK_DIR/err.log"; then
+              echo "::error::Lỗi aapt2 compile tại $TARGET_PKG:"
+              cat "$WORK_DIR/err.log"
+              ERR_LINE=$(head -n 1 "$WORK_DIR/err.log" | tr '|' '/')
+              echo "| \`$TARGET_PKG\` | ❌ FAIL | Compile lỗi: \`${ERR_LINE}\` |" >> "$GITHUB_STEP_SUMMARY"
+              FAIL_COUNT=$((FAIL_COUNT + 1))
+              continue
+            fi
+
+            if ! "$BUILD_TOOLS/aapt2" link \
+              -o "$WORK_DIR/unsigned.apk" \
+              -I "$ANDROID_JAR" "${EXTRA_I[@]}" \
+              --manifest "$WORK_DIR/AndroidManifest.xml" \
+              --min-sdk-version 30 \
+              --target-sdk-version "$API_LEVEL" \
+              --auto-add-overlay \
+              "$WORK_DIR/compiled.flata" 2>"$WORK_DIR/err.log"; then
+              echo "::error::Lỗi aapt2 link tại $TARGET_PKG:"
+              cat "$WORK_DIR/err.log"
+              ERR_LINE=$(head -n 1 "$WORK_DIR/err.log" | tr '|' '/')
+              echo "| \`$TARGET_PKG\` | ❌ FAIL | Link lỗi: \`${ERR_LINE}\` |" >> "$GITHUB_STEP_SUMMARY"
+              FAIL_COUNT=$((FAIL_COUNT + 1))
+              continue
+            fi
+
+            "$BUILD_TOOLS/zipalign" -f -p 4 "$WORK_DIR/unsigned.apk" "$WORK_DIR/aligned.apk"
+            "$BUILD_TOOLS/apksigner" sign \
+              --ks "$KEYSTORE" \
+              --ks-key-alias rro \
+              --ks-pass pass:123456 \
+              --key-pass pass:123456 \
+              --v4-signing-enabled false \
+              --out "$OVERLAY_OUT/ViRRO_${SAFE_NAME}.apk" \
+              "$WORK_DIR/aligned.apk"
+
+            echo "| \`$TARGET_PKG\` | ✅ OK | \`ViRRO_${SAFE_NAME}.apk\` |" >> "$GITHUB_STEP_SUMMARY"
+            OK_COUNT=$((OK_COUNT + 1))
+          done
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Tổng kết:** Thành công: \`$OK_COUNT\` | Lỗi: \`$FAIL_COUNT\` | Bỏ qua: \`$SKIP_COUNT\`" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$OK_COUNT" -eq 0 ]; then
+            echo "::error::Không có gói RRO nào build thành công!"
+            exit 1
+          fi
+
+          # 5. Tạo metadata module chuẩn APatch / KernelSU
+          VER_CODE=$(date +%Y%m%d%H)
+          cat << EOF > "$MOD_DIR/module.prop"
+          id=myron_vi_rro
+          name=Viet Hoa RRO (HyperOS 4)
+          version=v${MOD_VERSION}
+          versionCode=${VER_CODE}
+          author=Phat
+          description=Bo RRO Overlay thuan ngon ngu tieng Viet (${OK_COUNT} goi) cho Stock CN.
+          EOF
+
+          cat << 'EOF' > "$MOD_DIR/customize.sh"
+          ui_print "*****************************************"
+          ui_print "  Cai dat Viet Hoa RRO cho HyperOS 4"
+          ui_print "  Luu y: Nen dung magic_mount trong APatch"
+          ui_print "*****************************************"
+          set_perm_recursive "$MODPATH/system/product/overlay" 0 0 0755 0644
+          EOF
+
+          ZIP_NAME="VietHoa_RRO_v${MOD_VERSION}_${VER_CODE}.zip"
+          (cd "$MOD_DIR" && zip -r9 "$GITHUB_WORKSPACE/$ZIP_NAME" .)
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+
+      - name: Upload APatch Module ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.ZIP_NAME }}
+          archive: false
+          retention-days: 30
