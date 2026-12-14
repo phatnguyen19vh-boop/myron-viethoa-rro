@@ -26,14 +26,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq aria2 erofs-utils default-jre-headless unzip
 
-          curl -sL "https://github.com/ssut/payload-dumper-go/releases/download/v2.1.0/payload-dumper-go_2.1.0_linux_amd64.tar.gz" -o pd.tar.gz
+          curl -fsSL "https://github.com/ssut/payload-dumper-go/releases/download/2.1.0/payload-dumper-go_2.1.0_linux_amd64.tar.gz" -o pd.tar.gz
           tar -xzf pd.tar.gz payload-dumper-go
           chmod +x payload-dumper-go
           sudo mv payload-dumper-go /usr/local/bin/
           rm -f pd.tar.gz
 
-          APKTOOL_URL=$(curl -s https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | grep browser_download_url | grep '\.jar"' | cut -d '"' -f 4 | head -n 1)
-          curl -sL "$APKTOOL_URL" -o apktool.jar
+          APKTOOL_URL=$(curl -fsSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | grep browser_download_url | grep '\.jar"' | cut -d '"' -f 4 | head -n 1)
+          curl -fsSL "$APKTOOL_URL" -o apktool.jar
           sudo mv apktool.jar /usr/local/bin/apktool.jar
 
       - name: 3. Tải ROM Global và xả phân vùng cần thiết
