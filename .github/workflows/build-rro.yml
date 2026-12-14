@@ -1,470 +1,237 @@
-name: Build 2 APatch Vietnamese RRO Modules
+name: Build APatch RRO Module
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - '*.apk'
-      - 'raw_apks/**'
-      - 'overlays/**'
-      - 'frameworks/**'
-      - '.github/workflows/build-rro.yml'
   workflow_dispatch:
     inputs:
       module_version:
-        description: 'Phiên bản module (vd: 1.0)'
-        required: false
-        default: '1.0'
-      priority:
-        description: 'Độ ưu tiên RRO (priority)'
-        required: false
-        default: '99'
+        description: 'Phiên bản module (ví dụ: v1.0, v1.1)'
+        required: true
+        default: 'v1.0'
+      use_extract_artifact:
+        description: 'Tự lấy dữ liệu từ lần chạy Extract Vietnamese Strings gần nhất'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  build-rro:
+  build-rro-module:
     runs-on: ubuntu-latest
-    env:
-      MOD_VERSION: ${{ inputs.module_version || '1.0' }}
-      RRO_PRIORITY: ${{ inputs.priority || '99' }}
-
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v7
+      - name: 1. Checkout repo
+        uses: actions/checkout@v4
 
-      - name: Setup Apktool
-        shell: bash
+      - name: 2. Tải dữ liệu values-vi từ workflow extract-vi (nếu bật)
+        if: ${{ github.event.inputs.use_extract_artifact == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          APKTOOL_URL=$(curl -sL https://api.github.com/repos/iBotPeaches/Apktool/releases/latest \
-            | grep "browser_download_url.*apktool_.*\.jar" | head -n 1 | cut -d '"' -f 4 || true)
-          if [ -z "$APKTOOL_URL" ]; then
-            APKTOOL_URL="https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar"
+          mkdir -p extracted_artifact
+          RUN_ID=$(gh run list --workflow=extract-vi.yml --status=success --limit=1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$RUN_ID" ] && [ "$RUN_ID" != "null" ]; then
+            echo "Đang tải artifact từ Run ID: $RUN_ID"
+            gh run download "$RUN_ID" -n values-vi-myron-global -D extracted_artifact || true
+          else
+            echo "Chưa có lần chạy extract-vi.yml thành công nào, sẽ tìm thư mục overlays/ trong repo."
           fi
-          curl -fSL "$APKTOOL_URL" -o "$RUNNER_TEMP/apktool.jar"
 
-      - name: Extract, Sanitize XML & Build 2 RRO ZIPs
-        shell: bash
+      - name: 3. Chuẩn hóa XML và tạo AndroidManifest.xml cho từng gói
         run: |
-          set -uo pipefail
-          shopt -s nullglob
-
-          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools"/* | sort -V | tail -n 1)
-          PLATFORM_DIR=$(ls -d "$ANDROID_HOME/platforms"/android-* | grep -E '/android-[0-9]+$' | sort -V | tail -n 1 || true)
-          if [ -z "$PLATFORM_DIR" ]; then
-            PLATFORM_DIR=$(ls -d "$ANDROID_HOME/platforms"/android-* | sort -V | tail -n 1)
-          fi
-          ANDROID_JAR="$PLATFORM_DIR/android.jar"
-          API_LEVEL=$(basename "$PLATFORM_DIR" | sed -E 's/^android-([0-9]+).*/\1/')
-
-          echo "Using Build-Tools: $BUILD_TOOLS"
-          echo "Using Platform: $ANDROID_JAR (API $API_LEVEL)"
-
-          EXTRA_I=()
-          if [ -d "frameworks" ]; then
-            for fw in frameworks/*.apk; do
-              java -jar "$RUNNER_TEMP/apktool.jar" if "$fw" >/dev/null 2>&1 || true
-              EXTRA_I+=("-I" "$fw")
-            done
-          fi
-
-          cat << 'PYEOF' > "$RUNNER_TEMP/sanitize_xml.py"
-          import os, re, sys
+          python3 - << 'EOF'
+          import os, re, shutil
           import xml.etree.ElementTree as ET
 
-          ET.register_namespace("xliff", "urn:oasis:names:tc:xliff:document:1.2")
+          ET.register_namespace('xliff', 'urn:oasis:names:tc:xliff:document:1.2')
+          ALLOWED_FILES = {'strings.xml', 'plurals.xml', 'arrays.xml'}
+          packages = {}  # pkg_name -> { qualifier: [xml_path, ...] }
 
-          ALLOWED_TAGS = {"string", "string-array", "array", "plurals"}
-          BAD_PREFIXES = ("@miui:", "@*", "@com.miui", "?miui:", "?com.miui", "@+")
-          FMT_RE = re.compile(r'%(?:(\d+)\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z]')
+          def add_source_dir(base_dir, pkg_name):
+              if not pkg_name or pkg_name == 'unknown.pkg':
+                  return
+              for root, dirs, files in os.walk(base_dir):
+                  folder = os.path.basename(root)
+                  if folder.startswith('values-vi'):
+                      xmls = [os.path.join(root, f) for f in files if f in ALLOWED_FILES]
+                      if xmls:
+                          packages.setdefault(pkg_name, {}).setdefault(folder, []).extend(xmls)
 
-          def is_bad_ref(val):
-              if not val:
-                  return True
-              v = val.strip()
-              if v.startswith(BAD_PREFIXES):
-                  return True
-              if re.match(r'^@[a-zA-Z0-9_.-]+:.*0x[0-9a-fA-F]+', v):
-                  return True
-              return False
+          # Nguồn 1: Từ artifact của extract-vi.yml (<pkg_name>__<apk_base>/values-vi*)
+          if os.path.isdir('extracted_artifact'):
+              for entry in sorted(os.listdir('extracted_artifact')):
+                  full = os.path.join('extracted_artifact', entry)
+                  if os.path.isdir(full) and '__' in entry:
+                      pkg = entry.split('__', 1)[0].strip()
+                      add_source_dir(full, pkg)
 
-          def fix_string_formatting(elem):
-              full_text = "".join(elem.itertext())
-              cleaned = full_text.replace("%%", "")
-              matches = list(FMT_RE.finditer(cleaned))
-              if len(matches) >= 2 and any(m.group(1) is None for m in matches):
-                  elem.set("formatted", "false")
+          # Nguồn 2: Từ thư mục overlays/<pkg_name>/ trong repo (nếu đại ca có tự thêm/sửa)
+          if os.path.isdir('overlays'):
+              for entry in sorted(os.listdir('overlays')):
+                  full = os.path.join('overlays', entry)
+                  if os.path.isdir(full):
+                      add_source_dir(full, entry.strip())
 
-          def main():
-              if len(sys.argv) < 3:
-                  sys.exit(1)
-              out_dir = sys.argv[1]
-              in_dirs = sys.argv[2:]
-              collected = {}
+          print(f"Tổng số gói tìm thấy để chuẩn bị build: {len(packages)}")
+          os.makedirs('work', exist_ok=True)
 
-              for d in in_dirs:
-                  if not os.path.isdir(d):
-                      continue
-                  for fname in sorted(os.listdir(d)):
-                      if not fname.endswith(".xml"):
-                          continue
-                      fpath = os.path.join(d, fname)
+          for pkg, qual_map in sorted(packages.items()):
+              safe_pkg = re.sub(r'[^a-zA-Z0-9_.]', '_', pkg)
+              pkg_work = os.path.join('work', pkg)
+              res_dir = os.path.join(pkg_work, 'res')
+              os.makedirs(res_dir, exist_ok=True)
+
+              manifest = f'''<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="vi.rro.hyperos.{safe_pkg}"
+              android:versionCode="1"
+              android:versionName="1.0">
+              <application android:hasCode="false" />
+              <overlay
+                  android:targetPackage="{pkg}"
+                  android:isStatic="true"
+                  android:priority="999" />
+          </manifest>
+          '''
+              with open(os.path.join(pkg_work, 'AndroidManifest.xml'), 'w', encoding='utf-8') as mf:
+                  mf.write(manifest)
+
+              for qual, xml_list in qual_map.items():
+                  q_dir = os.path.join(res_dir, qual)
+                  os.makedirs(q_dir, exist_ok=True)
+                  seen_keys = set()
+                  merged_root = ET.Element('resources')
+
+                  for xp in xml_list:
                       try:
-                          tree = ET.parse(fpath)
+                          tree = ET.parse(xp)
                           root = tree.getroot()
-                      except ET.ParseError:
+                      except Exception as e:
+                          print(f"[Bỏ qua file lỗi cú pháp] {xp}: {e}")
                           continue
 
-                      if root.tag != "resources":
-                          continue
-
-                      for elem in list(root):
-                          if elem.tag not in ALLOWED_TAGS:
-                              continue
-                          name = elem.get("name")
+                      for elem in root:
+                          name = elem.attrib.get('name')
                           if not name:
                               continue
+                          key = (elem.tag, name)
+                          if key in seen_keys:
+                              continue
 
-                          if elem.tag == "string":
-                              txt = "".join(elem.itertext())
-                              if is_bad_ref(txt):
-                                  continue
-                              fix_string_formatting(elem)
-                              collected[("string", name)] = elem
-                          else:
-                              valid_items = []
-                              bad = False
-                              for item in elem.findall("item"):
-                                  itxt = "".join(item.itertext())
-                                  if is_bad_ref(itxt):
-                                      bad = True
-                                      break
-                                  valid_items.append(item)
-                              if bad or not valid_items:
-                                  continue
-                              collected[(elem.tag, name)] = elem
+                          # Loại bỏ tham chiếu chéo @string/... hoặc @miui:... gây lỗi aapt2 link
+                          txt = (elem.text or '').strip()
+                          if txt.startswith('@'):
+                              continue
+                          bad_child = False
+                          for child in elem:
+                              if (child.text or '').strip().startswith('@'):
+                                  bad_child = True
+                                  break
+                          if bad_child:
+                              continue
 
-              defined_strings = {n for (t, n) in collected if t == "string"}
-              defined_arrays = {n for (t, n) in collected if t in ("array", "string-array")}
-              defined_plurals = {n for (t, n) in collected if t == "plurals"}
+                          seen_keys.add(key)
+                          merged_root.append(elem)
 
-              def ref_missing(val):
-                  v = val.strip()
-                  if v.startswith("@string/") and v[8:] not in defined_strings:
-                      return True
-                  if v.startswith("@array/") and v[7:] not in defined_arrays:
-                      return True
-                  if v.startswith("@plurals/") and v[9:] not in defined_plurals:
-                      return True
-                  return False
-
-              final_items = {}
-              for (tag, name), elem in collected.items():
-                  if tag == "string":
-                      if ref_missing("".join(elem.itertext())):
-                          continue
-                  else:
-                      if any(ref_missing("".join(it.itertext())) for it in elem.findall("item")):
-                          continue
-                  final_items[(tag, name)] = elem
-
-              if not final_items:
-                  sys.exit(2)
-
-              os.makedirs(out_dir, exist_ok=True)
-              buckets = {"strings.xml": [], "arrays.xml": [], "plurals.xml": []}
-              for (tag, _), elem in sorted(final_items.items(), key=lambda x: x[0][1]):
-                  if tag == "string":
-                      buckets["strings.xml"].append(elem)
-                  elif tag in ("array", "string-array"):
-                      buckets["arrays.xml"].append(elem)
-                  elif tag == "plurals":
-                      buckets["plurals.xml"].append(elem)
-
-              for out_name, elems in buckets.items():
-                  if not elems:
-                      continue
-                  res_root = ET.Element("resources")
-                  for e in elems:
-                      res_root.append(e)
-                  ET.indent(res_root, space="  ")
-                  out_path = os.path.join(out_dir, out_name)
-                  ET.ElementTree(res_root).write(out_path, encoding="utf-8", xml_declaration=True)
-
-              print(f"Kept {len(final_items)} clean entries")
-
-          if __name__ == "__main__":
-              main()
-          PYEOF
-
-          PREP_DIR="$RUNNER_TEMP/prepared"
-          mkdir -p "$PREP_DIR"
-
-          IDX=0
-          while IFS= read -r apk; do
-            [ -f "$apk" ] || continue
-            IDX=$((IDX + 1))
-            DEC_DIR="$RUNNER_TEMP/dec_$IDX"
-            if ! java -jar "$RUNNER_TEMP/apktool.jar" d -f -s "$apk" -o "$DEC_DIR" >/dev/null 2>&1; then
-              echo "Skip (decode fail): $apk"
-              continue
-            fi
-
-            TARGET_PKG=$(python3 -c '
-          import sys, xml.etree.ElementTree as ET
-          try:
-              root = ET.parse(sys.argv[1]).getroot()
-              ov = root.find("overlay")
-              pkg = ""
-              if ov is not None:
-                  for k, v in ov.attrib.items():
-                      if k.endswith("targetPackage"):
-                          pkg = v.strip()
-                          break
-              if not pkg:
-                  pkg = root.attrib.get("package", "").strip()
-              if pkg:
-                  print(pkg)
-          except Exception:
-              pass
-          ' "$DEC_DIR/AndroidManifest.xml")
-
-            if [ -z "$TARGET_PKG" ]; then
-              echo "Skip (no targetPackage): $apk"
-              continue
-            fi
-
-            echo "Decoded [$IDX]: $apk -> $TARGET_PKG"
-            DEST_PKG_DIR="$PREP_DIR/$TARGET_PKG"
-            mkdir -p "$DEST_PKG_DIR"
-            [ -d "$DEC_DIR/res/values-vi" ] && cp -r "$DEC_DIR/res/values-vi" "$DEST_PKG_DIR/src_${IDX}_vi"
-            [ -d "$DEC_DIR/res/values-vi-rVN" ] && cp -r "$DEC_DIR/res/values-vi-rVN" "$DEST_PKG_DIR/src_${IDX}_virvn"
-          done < <(find . -maxdepth 3 -type f -name '*.apk' ! -path './frameworks/*' | sort)
-
-          echo "Total APK files found: $IDX"
-
-          if [ -d "overlays" ]; then
-            for dir in overlays/*/; do
-              [ -d "$dir" ] || continue
-              TARGET_PKG=$(basename "$dir")
-              DEST_PKG_DIR="$PREP_DIR/$TARGET_PKG"
-              mkdir -p "$DEST_PKG_DIR"
-              if [ -d "$dir/res/values-vi" ]; then
-                cp -r "$dir/res/values-vi" "$DEST_PKG_DIR/manual_vi"
-              elif [ -d "$dir/values-vi" ]; then
-                cp -r "$dir/values-vi" "$DEST_PKG_DIR/manual_vi"
-              elif compgen -G "$dir/*.xml" >/dev/null; then
-                mkdir -p "$DEST_PKG_DIR/manual_vi"
-                cp "$dir"/*.xml "$DEST_PKG_DIR/manual_vi/"
-              fi
-            done
-          fi
-
-          KEYSTORE="$RUNNER_TEMP/rro.jks"
-          keytool -genkeypair -v -keystore "$KEYSTORE" \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -alias rro -storepass 123456 -keypass 123456 \
-            -dname "CN=MyronViRRO, OU=Planning, O=Personal, C=VN" >/dev/null 2>&1
-
-          CORE_DIR="$RUNNER_TEMP/mod_core"
-          SYS_DIR="$RUNNER_TEMP/mod_sys"
-          CORE_OVERLAY="$CORE_DIR/system/product/overlay"
-          SYS_OVERLAY="$SYS_DIR/system/product/overlay"
-          mkdir -p "$CORE_OVERLAY" "$SYS_OVERLAY"
-
-          CORE_COUNT=0
-          SYS_COUNT=0
-          FAIL_COUNT=0
-          SKIP_COUNT=0
-
-          REPORT="$RUNNER_TEMP/release_notes.md"
-          {
-            echo "## Kết quả Build 2 Module RRO Tiếng Việt"
-            echo "| Target Package | Phân nhóm ZIP | Trạng thái | Ghi chú |"
-            echo "| :--- | :---: | :---: | :--- |"
-          } > "$REPORT"
-
-          for pkg_dir in "$PREP_DIR"/*/; do
-            [ -d "$pkg_dir" ] || continue
-            TARGET_PKG=$(basename "$pkg_dir")
-
-            if ! [[ "$TARGET_PKG" =~ ^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)*$ ]]; then
-              SKIP_COUNT=$((SKIP_COUNT + 1))
-              continue
-            fi
-
-            if [[ "$TARGET_PKG" == "android" || "$TARGET_PKG" == "com.android.systemui" ]]; then
-              GROUP_LABEL="SystemUI & Framework"
-              OUT_TARGET_DIR="$SYS_OVERLAY"
-            else
-              GROUP_LABEL="Core Apps"
-              OUT_TARGET_DIR="$CORE_OVERLAY"
-            fi
-
-            WORK_DIR="$RUNNER_TEMP/work/$TARGET_PKG"
-            rm -rf "$WORK_DIR"
-            mkdir -p "$WORK_DIR/res/values-vi"
-
-            SRC_DIRS=("$pkg_dir"/*)
-            if [ ${#SRC_DIRS[@]} -eq 0 ]; then
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ⚠️ SKIP | Không có thư mục values-vi |" >> "$REPORT"
-              SKIP_COUNT=$((SKIP_COUNT + 1))
-              continue
-            fi
-
-            SAN_OUT=$(python3 "$RUNNER_TEMP/sanitize_xml.py" "$WORK_DIR/res/values-vi" "${SRC_DIRS[@]}" 2>&1)
-            SAN_CODE=$?
-            if [ $SAN_CODE -ne 0 ]; then
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ⚠️ SKIP | Không có chuỗi tiếng Việt hợp lệ |" >> "$REPORT"
-              SKIP_COUNT=$((SKIP_COUNT + 1))
-              continue
-            fi
-
-            OVERLAY_PKG="vi.rro.${TARGET_PKG}"
-            SAFE_NAME="${TARGET_PKG//./_}"
-
-            cat << EOF > "$WORK_DIR/AndroidManifest.xml"
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              package="${OVERLAY_PKG}">
-              <overlay
-                  android:targetPackage="${TARGET_PKG}"
-                  android:isStatic="true"
-                  android:priority="${RRO_PRIORITY}" />
-              <application android:hasCode="false" />
-          </manifest>
+                  if len(merged_root) > 0:
+                      out_xml = os.path.join(q_dir, 'strings_merged.xml')
+                      ET.ElementTree(merged_root).write(out_xml, encoding='utf-8', xml_declaration=True)
           EOF
 
-            if ! "$BUILD_TOOLS/aapt2" compile --dir "$WORK_DIR/res" -o "$WORK_DIR/compiled.flata" 2>"$WORK_DIR/err.log"; then
-              ERR_LINE=$(head -n 1 "$WORK_DIR/err.log" | tr '|' '/')
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ❌ FAIL | Compile: \`${ERR_LINE}\` |" >> "$REPORT"
-              FAIL_COUNT=$((FAIL_COUNT + 1))
+      - name: 4. Biên dịch RRO bằng aapt2 và ký APK
+        run: |
+          BUILD_TOOLS=$(find /usr/local/lib/android/sdk/build-tools -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
+          ANDROID_JAR=$(find /usr/local/lib/android/sdk/platforms -name "android.jar" | sort -V | tail -n 1)
+          echo "Dùng Build-Tools: $BUILD_TOOLS"
+          echo "Dùng Android JAR: $ANDROID_JAR"
+
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+
+          mkdir -p module_build/system/product/overlay
+          SUCCESS=0
+          FAILED=0
+
+          for pkg_dir in work/*; do
+            [ -d "$pkg_dir" ] || continue
+            pkg=$(basename "$pkg_dir")
+
+            if ! "$BUILD_TOOLS/aapt2" compile --dir "$pkg_dir/res" -o "$pkg_dir/compiled.flata" >/dev/null 2>&1; then
+              echo "❌ Lỗi compile: $pkg"
+              FAILED=$((FAILED + 1))
               continue
             fi
 
             if ! "$BUILD_TOOLS/aapt2" link \
-              -o "$WORK_DIR/unsigned.apk" \
-              -I "$ANDROID_JAR" "${EXTRA_I[@]}" \
-              --manifest "$WORK_DIR/AndroidManifest.xml" \
-              --min-sdk-version 30 \
-              --target-sdk-version "$API_LEVEL" \
+              -o "$pkg_dir/unsigned.apk" \
+              -I "$ANDROID_JAR" \
+              --manifest "$pkg_dir/AndroidManifest.xml" \
               --auto-add-overlay \
-              "$WORK_DIR/compiled.flata" 2>"$WORK_DIR/err.log"; then
-              ERR_LINE=$(head -n 1 "$WORK_DIR/err.log" | tr '|' '/')
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ❌ FAIL | Link: \`${ERR_LINE}\` |" >> "$REPORT"
-              FAIL_COUNT=$((FAIL_COUNT + 1))
+              "$pkg_dir/compiled.flata" >/dev/null 2>&1; then
+              echo "❌ Lỗi link: $pkg"
+              FAILED=$((FAILED + 1))
               continue
             fi
 
-            "$BUILD_TOOLS/zipalign" -f -p 4 "$WORK_DIR/unsigned.apk" "$WORK_DIR/aligned.apk"
+            "$BUILD_TOOLS/zipalign" -p -f 4 "$pkg_dir/unsigned.apk" "$pkg_dir/aligned.apk"
             "$BUILD_TOOLS/apksigner" sign \
-              --ks "$KEYSTORE" \
-              --ks-key-alias rro \
-              --ks-pass pass:123456 \
-              --key-pass pass:123456 \
-              --v4-signing-enabled false \
-              --out "$OUT_TARGET_DIR/ViRRO_${SAFE_NAME}.apk" \
-              "$WORK_DIR/aligned.apk"
+              --ks debug.keystore \
+              --ks-pass pass:android \
+              --key-pass pass:android \
+              --out "module_build/system/product/overlay/vi.rro.${pkg}.apk" \
+              "$pkg_dir/aligned.apk"
 
-            echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ✅ OK | $SAN_OUT |" >> "$REPORT"
-            if [[ "$TARGET_PKG" == "android" || "$TARGET_PKG" == "com.android.systemui" ]]; then
-              SYS_COUNT=$((SYS_COUNT + 1))
-            else
-              CORE_COUNT=$((CORE_COUNT + 1))
-            fi
+            echo "✅ Build thành công: vi.rro.${pkg}.apk"
+            SUCCESS=$((SUCCESS + 1))
           done
 
-          {
-            echo ""
-            echo "**Tổng kết:** Core Apps: \`$CORE_COUNT\` | SystemUI & Framework: \`$SYS_COUNT\` | Lỗi: \`$FAIL_COUNT\` | Bỏ qua: \`$SKIP_COUNT\`"
-          } >> "$REPORT"
+          echo "=========================================="
+          echo "TỔNG KẾT: Thành công $SUCCESS gói | Lỗi $FAILED gói"
+          echo "=========================================="
 
-          cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
-
-          if [ $((CORE_COUNT + SYS_COUNT)) -eq 0 ]; then
-            echo "::error::Không có gói RRO nào build thành công!"
+          if [ "$SUCCESS" -eq 0 ]; then
+            echo "Không có gói RRO nào build thành công!"
             exit 1
           fi
 
-          VER_CODE=$(date +%Y%m%d%H)
-
-          if [ "$CORE_COUNT" -gt 0 ]; then
-            cat << EOF > "$CORE_DIR/module.prop"
-          id=myron_vi_rro_core
-          name=Viet Hoa RRO - Core Apps (HyperOS 4)
-          version=v${MOD_VERSION}
-          versionCode=${VER_CODE}
-          author=Phat
-          description=Bo RRO thuan tieng Viet cho cac ung dung he thong (${CORE_COUNT} goi).
+      - name: 5. Đóng gói cấu trúc module APatch
+        run: |
+          VER="${{ github.event.inputs.module_version }}"
+          cat << EOF > module_build/module.prop
+          id=myron_viethoa_rro
+          name=HyperOS 4 Viet Hoa RRO (myron)
+          version=${VER}
+          versionCode=100
+          author=DaiCaPhat
+          description=Module RRO Tieng Viet trich xuat tu ROM Global cho Redmi K90 Pro Max (myron) - APatch
           EOF
 
-            cat << 'EOF' > "$CORE_DIR/customize.sh"
-          ui_print "*****************************************"
-          ui_print "  Cai dat Viet Hoa RRO - Core Apps"
-          ui_print "  Uu tien dung magic_mount trong APatch"
-          ui_print "*****************************************"
-          set_perm_recursive "$MODPATH/system/product/overlay" 0 0 0755 0644
-          EOF
-
-            CORE_ZIP="VietHoa_CoreApps_v${MOD_VERSION}_${VER_CODE}.zip"
-            (cd "$CORE_DIR" && zip -r9 "$GITHUB_WORKSPACE/$CORE_ZIP" .)
-            echo "CORE_ZIP=$CORE_ZIP" >> "$GITHUB_ENV"
+          cat << 'EOF' > module_build/post-fs-data.sh
+          #!/system/bin/sh
+          MODDIR=${0%/*}
+          if [ ! -f "$MODDIR/.cache_cleaned" ]; then
+            rm -rf /data/resource-cache/*
+            touch "$MODDIR/.cache_cleaned"
           fi
-
-          if [ "$SYS_COUNT" -gt 0 ]; then
-            cat << EOF > "$SYS_DIR/module.prop"
-          id=myron_vi_rro_sysui
-          name=Viet Hoa RRO - SystemUI & Framework (HyperOS 4)
-          version=v${MOD_VERSION}
-          versionCode=${VER_CODE}
-          author=Phat
-          description=Bo RRO tieng Viet rieng cho android framework va com.android.systemui (${SYS_COUNT} goi).
           EOF
+          chmod 0755 module_build/post-fs-data.sh
 
-            cat << 'EOF' > "$SYS_DIR/customize.sh"
-          ui_print "*****************************************"
-          ui_print "  Cai dat Viet Hoa RRO - SystemUI & FW"
-          ui_print "  Canh bao: Test rieng sau khi Core Apps on"
-          ui_print "*****************************************"
-          set_perm_recursive "$MODPATH/system/product/overlay" 0 0 0755 0644
-          EOF
+          cd module_build
+          zip -r "../myron-viethoa-rro-apatch-${VER}.zip" .
 
-            SYS_ZIP="VietHoa_SystemUI_Framework_v${MOD_VERSION}_${VER_CODE}.zip"
-            (cd "$SYS_DIR" && zip -r9 "$GITHUB_WORKSPACE/$SYS_ZIP" .)
-            echo "SYS_ZIP=$SYS_ZIP" >> "$GITHUB_ENV"
-          fi
-
-      - name: Upload ZIP 1 (Core Apps)
-        if: env.CORE_ZIP != ''
-        uses: actions/upload-artifact@v7
+      - name: 6. Upload Artifact
+        uses: actions/upload-artifact@v4
         with:
-          path: ${{ env.CORE_ZIP }}
-          archive: false
-          if-no-files-found: ignore
+          name: myron-viethoa-rro-apatch
+          path: myron-viethoa-rro-apatch-*.zip
           retention-days: 30
 
-      - name: Upload ZIP 2 (SystemUI & Framework)
-        if: env.SYS_ZIP != ''
-        uses: actions/upload-artifact@v7
-        with:
-          path: ${{ env.SYS_ZIP }}
-          archive: false
-          if-no-files-found: ignore
-          retention-days: 30
-
-      - name: Create GitHub Release
-        if: env.CORE_ZIP != '' || env.SYS_ZIP != ''
+      - name: 7. Tạo bản phát hành trên GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
-          TAG="v${MOD_VERSION}-r${GITHUB_RUN_NUMBER}"
-          FILES=()
-          [ -n "${CORE_ZIP:-}" ] && [ -f "${CORE_ZIP}" ] && FILES+=("${CORE_ZIP}")
-          [ -n "${SYS_ZIP:-}" ] && [ -f "${SYS_ZIP}" ] && FILES+=("${SYS_ZIP}")
-
-          gh release create "$TAG" "${FILES[@]}" \
-            --title "Viet Hoa RRO HyperOS 4 (${TAG})" \
-            --notes-file "$RUNNER_TEMP/release_notes.md"
+          VER="${{ github.event.inputs.module_version }}"
+          FILE="myron-viethoa-rro-apatch-${VER}.zip"
+          gh release delete "$VER" --yes >/dev/null 2>&1 || true
+          gh release create "$VER" "$FILE" \
+            --title "HyperOS 4 Việt Hóa RRO ($VER)" \
+            --notes "Module RRO Tiếng Việt cho Redmi K90 Pro Max (myron) - Flash trực tiếp qua APatch."
