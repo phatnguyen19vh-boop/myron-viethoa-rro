@@ -8,7 +8,7 @@ on:
         required: true
         default: 'v1.0'
       use_extract_artifact:
-        description: 'Tự lấy dữ liệu từ lần chạy Extract Vietnamese Strings gần nhất'
+        description: 'Tự lấy dữ liệu từ gói values-vi-myron-global mới nhất'
         type: boolean
         default: true
 
@@ -23,29 +23,34 @@ jobs:
       - name: 1. Checkout repo
         uses: actions/checkout@v4
 
-      - name: 2. Tải dữ liệu values-vi từ workflow extract-vi (nếu bật)
-        if: ${{ github.event.inputs.use_extract_artifact == true }}
+      - name: 2. Tải dữ liệu values-vi từ Artifact mới nhất
+        if: ${{ inputs.use_extract_artifact != false && github.event.inputs.use_extract_artifact != 'false' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p extracted_artifact
-          RUN_ID=$(gh run list --workflow=extract-vi.yml --status=success --limit=1 --json databaseId --jq '.[0].databaseId')
-          if [ -n "$RUN_ID" ] && [ "$RUN_ID" != "null" ]; then
-            echo "Đang tải artifact từ Run ID: $RUN_ID"
-            gh run download "$RUN_ID" -n values-vi-myron-global -D extracted_artifact || true
+          ARTIFACT_ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=values-vi-myron-global&per_page=10" --jq '[.artifacts[] | select(.expired == false)][0].id')
+
+          if [ -n "$ARTIFACT_ID" ] && [ "$ARTIFACT_ID" != "null" ]; then
+            echo "Tìm thấy Artifact ID: $ARTIFACT_ID. Đang tải về..."
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > artifact.zip
+            unzip -q artifact.zip -d extracted_artifact
+            rm -f artifact.zip
+            echo "Số thư mục giải nén được: $(find extracted_artifact -mindepth 1 -maxdepth 2 -type d | wc -l)"
           else
-            echo "Chưa có lần chạy extract-vi.yml thành công nào, sẽ tìm thư mục overlays/ trong repo."
+            echo "Không tìm thấy artifact values-vi-myron-global còn hạn trong repo, sẽ kiểm tra thư mục overlays/."
           fi
 
       - name: 3. Chuẩn hóa XML và tạo AndroidManifest.xml cho từng gói
         run: |
           python3 - << 'EOF'
-          import os, re, shutil
+          import os, re
           import xml.etree.ElementTree as ET
 
-          ET.register_namespace('xliff', 'urn:oasis:names:tc:xliff:document:1.2')
+          XLIFF_URI = 'urn:oasis:names:tc:xliff:document:1.2'
+          ET.register_namespace('xliff', XLIFF_URI)
           ALLOWED_FILES = {'strings.xml', 'plurals.xml', 'arrays.xml'}
-          packages = {}  # pkg_name -> { qualifier: [xml_path, ...] }
+          packages = {}
 
           def add_source_dir(base_dir, pkg_name):
               if not pkg_name or pkg_name == 'unknown.pkg':
@@ -57,15 +62,13 @@ jobs:
                       if xmls:
                           packages.setdefault(pkg_name, {}).setdefault(folder, []).extend(xmls)
 
-          # Nguồn 1: Từ artifact của extract-vi.yml (<pkg_name>__<apk_base>/values-vi*)
           if os.path.isdir('extracted_artifact'):
-              for entry in sorted(os.listdir('extracted_artifact')):
-                  full = os.path.join('extracted_artifact', entry)
-                  if os.path.isdir(full) and '__' in entry:
-                      pkg = entry.split('__', 1)[0].strip()
-                      add_source_dir(full, pkg)
+              for root, dirs, files in os.walk('extracted_artifact'):
+                  for d in sorted(dirs):
+                      if '__' in d and not d.startswith('values-'):
+                          pkg = d.split('__', 1)[0].strip()
+                          add_source_dir(os.path.join(root, d), pkg)
 
-          # Nguồn 2: Từ thư mục overlays/<pkg_name>/ trong repo (nếu đại ca có tự thêm/sửa)
           if os.path.isdir('overlays'):
               for entry in sorted(os.listdir('overlays')):
                   full = os.path.join('overlays', entry)
@@ -73,7 +76,12 @@ jobs:
                       add_source_dir(full, entry.strip())
 
           print(f"Tổng số gói tìm thấy để chuẩn bị build: {len(packages)}")
+          if len(packages) == 0:
+              print("LỖI: Không tìm thấy thư mục values-vi nào trong extracted_artifact hoặc overlays!")
+              raise SystemExit(1)
+
           os.makedirs('work', exist_ok=True)
+          unnumbered_fmt = re.compile(r'%(?!%)(?!\d+\$)[a-zA-Z]')
 
           for pkg, qual_map in sorted(packages.items()):
               safe_pkg = re.sub(r'[^a-zA-Z0-9_.]', '_', pkg)
@@ -100,12 +108,11 @@ jobs:
                   q_dir = os.path.join(res_dir, qual)
                   os.makedirs(q_dir, exist_ok=True)
                   seen_keys = set()
-                  merged_root = ET.Element('resources')
+                  merged_root = ET.Element('resources', {'xmlns:xliff': XLIFF_URI})
 
                   for xp in xml_list:
                       try:
-                          tree = ET.parse(xp)
-                          root = tree.getroot()
+                          root = ET.parse(xp).getroot()
                       except Exception as e:
                           print(f"[Bỏ qua file lỗi cú pháp] {xp}: {e}")
                           continue
@@ -118,17 +125,16 @@ jobs:
                           if key in seen_keys:
                               continue
 
-                          # Loại bỏ tham chiếu chéo @string/... hoặc @miui:... gây lỗi aapt2 link
                           txt = (elem.text or '').strip()
                           if txt.startswith('@'):
                               continue
-                          bad_child = False
-                          for child in elem:
-                              if (child.text or '').strip().startswith('@'):
-                                  bad_child = True
-                                  break
-                          if bad_child:
+                          if any((c.text or '').strip().startswith('@') for c in elem):
                               continue
+
+                          if elem.tag == 'string' and 'formatted' not in elem.attrib:
+                              raw_all = ''.join(elem.itertext())
+                              if len(unnumbered_fmt.findall(raw_all)) >= 2:
+                                  elem.set('formatted', 'false')
 
                           seen_keys.add(key)
                           merged_root.append(elem)
@@ -155,19 +161,19 @@ jobs:
             [ -d "$pkg_dir" ] || continue
             pkg=$(basename "$pkg_dir")
 
-            if ! "$BUILD_TOOLS/aapt2" compile --dir "$pkg_dir/res" -o "$pkg_dir/compiled.flata" >/dev/null 2>&1; then
-              echo "❌ Lỗi compile: $pkg"
+            if ! ERR_OUT=$("$BUILD_TOOLS/aapt2" compile --dir "$pkg_dir/res" -o "$pkg_dir/compiled.flata" 2>&1); then
+              echo "❌ Lỗi compile ($pkg): $(echo "$ERR_OUT" | head -n 2)"
               FAILED=$((FAILED + 1))
               continue
             fi
 
-            if ! "$BUILD_TOOLS/aapt2" link \
+            if ! ERR_OUT=$("$BUILD_TOOLS/aapt2" link \
               -o "$pkg_dir/unsigned.apk" \
               -I "$ANDROID_JAR" \
               --manifest "$pkg_dir/AndroidManifest.xml" \
               --auto-add-overlay \
-              "$pkg_dir/compiled.flata" >/dev/null 2>&1; then
-              echo "❌ Lỗi link: $pkg"
+              "$pkg_dir/compiled.flata" 2>&1); then
+              echo "❌ Lỗi link ($pkg): $(echo "$ERR_OUT" | head -n 2)"
               FAILED=$((FAILED + 1))
               continue
             fi
