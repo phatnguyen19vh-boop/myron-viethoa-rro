@@ -1,0 +1,92 @@
+name: Extract Vietnamese Strings (values-vi)
+
+on:
+  workflow_dispatch:
+    inputs:
+      rom_url:
+        description: 'Link tải trực tiếp ROM Recovery (.zip)'
+        required: true
+        default: 'https://bigota.d.miui.com/OS4.0.2.0.XPMMIXM/myron_global-ota_full-OS4.0.2.0.XPMMIXM-user-17.0-d661d9c2e6.zip'
+      extract_all:
+        description: 'Bóc toàn bộ APK hệ thống (tắt = chỉ bóc ~45 APK lõi HyperOS cho nhanh)'
+        type: boolean
+        default: false
+
+jobs:
+  extract-values-vi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Giải phóng dung lượng ổ cứng Runner (~25 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: 2. Cài đặt aria2, erofs-utils, payload-dumper-go và apktool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2 erofs-utils default-jre-headless unzip
+
+          curl -sL "https://github.com/ssut/payload-dumper-go/releases/download/v2.1.0/payload-dumper-go_2.1.0_linux_amd64.tar.gz" -o pd.tar.gz
+          tar -xzf pd.tar.gz payload-dumper-go
+          chmod +x payload-dumper-go
+          sudo mv payload-dumper-go /usr/local/bin/
+          rm -f pd.tar.gz
+
+          APKTOOL_URL=$(curl -s https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | grep browser_download_url | grep '\.jar"' | cut -d '"' -f 4 | head -n 1)
+          curl -sL "$APKTOOL_URL" -o apktool.jar
+          sudo mv apktool.jar /usr/local/bin/apktool.jar
+
+      - name: 3. Tải ROM Global và xả phân vùng cần thiết
+        run: |
+          aria2c -x 16 -s 16 -k 1M --console-log-level=warn -o rom.zip "${{ github.event.inputs.rom_url }}"
+          payload-dumper-go -o partitions -p product,system_ext,system,mi_ext rom.zip
+          rm -f rom.zip
+
+      - name: 4. Giải nén phân vùng EROFS
+        run: |
+          mkdir -p unpacked
+          for img in partitions/*.img; do
+            [ -f "$img" ] || continue
+            name=$(basename "$img" .img)
+            echo "Đang giải nén $name..."
+            sudo fsck.erofs --extract="unpacked/$name" "$img" || true
+            sudo chown -R "$USER:$USER" "unpacked/$name"
+            rm -f "$img"
+          done
+
+      - name: 5. Bóc tách thư mục values-vi từ các APK
+        run: |
+          mkdir -p output_vi tmp_decode
+          EXTRACT_ALL="${{ github.event.inputs.extract_all }}"
+          PATTERN="framework-res|miui|Settings|SystemUI|SecurityCenter|PowerKeeper|Launcher|Home|Theme|Notification|PersonalAssistant|Telecom|Telephony|Contacts|Mms|DeskClock|Weather|Gallery|FileExplorer|Updater|Download|PackageInstaller|Permission|Auth|Provision|Cloud|Account|Vpn|SoundRecorder|Calculator|Compass|Notes|Scanner|ScreenRecorder|MediaEditor|Cast|Share"
+
+          echo "DANH SACH APK DA BOC TIENG VIET (targetPackage -> Thu muc):" > output_vi/SUMMARY.txt
+          echo "==========================================================" >> output_vi/SUMMARY.txt
+
+          find unpacked -type f -name "*.apk" | while read -r apk; do
+            apk_base=$(basename "$apk" .apk)
+            if [ "$EXTRACT_ALL" != "true" ]; then
+              if ! echo "$apk_base" | grep -Eiq "$PATTERN"; then
+                continue
+              fi
+            fi
+
+            rm -rf tmp_decode/*
+            if java -jar /usr/local/bin/apktool.jar d --no-src --force -o tmp_decode/app "$apk" >/dev/null 2>&1; then
+              if compgen -G "tmp_decode/app/res/values-vi*" > /dev/null; then
+                pkg_name=$(grep -oP 'package="\K[^"]+' tmp_decode/app/AndroidManifest.xml | head -n 1 || echo "unknown.pkg")
+                dest_dir="output_vi/${pkg_name}__${apk_base}"
+                mkdir -p "$dest_dir"
+                cp -r tmp_decode/app/res/values-vi* "$dest_dir/"
+                echo "${pkg_name}  -->  ${pkg_name}__${apk_base}" >> output_vi/SUMMARY.txt
+              fi
+            fi
+          done
+          rm -rf unpacked tmp_decode
+
+      - name: 6. Đóng gói kết quả tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: values-vi-myron-global
+          path: output_vi/
+          retention-days: 14
