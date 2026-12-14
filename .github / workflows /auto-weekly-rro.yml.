@@ -1,0 +1,334 @@
+name: Auto Weekly Check & Build RRO
+
+on:
+  schedule:
+    # Chạy tự động mỗi sáng Thứ Hai lúc 09:00 giờ Việt Nam (02:00 UTC)
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: 'Ép build lại ngay cả khi phiên bản ROM này đã có trên Releases'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  check-rom:
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.check.outputs.should_build }}
+      rom_version: ${{ steps.check.outputs.rom_version }}
+      release_tag: ${{ steps.check.outputs.release_tag }}
+      rom_url: ${{ steps.check.outputs.rom_url }}
+    steps:
+      - name: Kiểm tra bản ROM Global mới nhất của myron
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import os, re, subprocess, urllib.request
+
+          tracker_url = "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml"
+          req = urllib.request.Request(tracker_url, headers={"User-Agent": "Mozilla/5.0"})
+          content = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="ignore")
+
+          # Tìm link Recovery ROM Global mới nhất của myron (mã vùng XPMMIXM)
+          matches = re.findall(
+              r'(https://[^\s\'"]*myron_global-ota_full-(OS[0-9.]+\.XPMMIXM)[^\s\'"]*\.zip)',
+              content
+          )
+
+          if not matches:
+              print("Không tìm thấy thông tin ROM myron_global trên tracker.")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("should_build=false\n")
+              raise SystemExit(0)
+
+          # Sắp xếp lấy phiên bản cao nhất
+          def ver_key(item):
+              nums = re.findall(r'\d+', item[1])
+              return [int(x) for x in nums]
+
+          rom_url, rom_ver = sorted(matches, key=ver_key)[-1]
+          # Chuyển OS4.0.2.0.XPMMIXM -> tag v4.0.2.0
+          ver_num = rom_ver.replace("OS", "").split(".XPM")[0]
+          release_tag = f"v{ver_num}"
+
+          print(f"Phiên bản ROM mới nhất phát hiện: {rom_ver} (Tag: {release_tag})")
+          print(f"Link tải: {rom_url}")
+
+          # Kiểm tra xem tag này đã được phát hành trong mục Releases chưa
+          res = subprocess.run(
+              ["gh", "release", "view", release_tag],
+              capture_output=True, text=True
+          )
+          already_released = (res.returncode == 0)
+          force = "${{ github.event.inputs.force_rebuild }}" == "true"
+
+          if already_released and not force:
+              print(f"Tag {release_tag} đã tồn tại trên Releases. Bỏ qua để tiết kiệm tài nguyên.")
+              should_build = "false"
+          else:
+              print(f"Bắt đầu kích hoạt tải ROM và build module RRO cho {rom_ver}...")
+              should_build = "true"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"should_build={should_build}\n")
+              f.write(f"rom_version={rom_ver}\n")
+              f.write(f"release_tag={release_tag}\n")
+              f.write(f"rom_url={rom_url}\n")
+          EOF
+
+  build-and-release:
+    needs: check-rom
+    if: needs.check-rom.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout repo
+        uses: actions/checkout@v4
+
+      - name: 2. Giải phóng dung lượng ổ cứng Runner (~25 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: 3. Cài đặt công cụ giải nén và Apktool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2 erofs-utils default-jre-headless unzip
+
+          curl -fsSL "https://github.com/ssut/payload-dumper-go/releases/download/2.1.0/payload-dumper-go_2.1.0_linux_amd64.tar.gz" -o pd.tar.gz
+          tar -xzf pd.tar.gz payload-dumper-go
+          chmod +x payload-dumper-go
+          sudo mv payload-dumper-go /usr/local/bin/
+          rm -f pd.tar.gz
+
+          APKTOOL_URL=$(curl -fsSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | grep browser_download_url | grep '\.jar"' | cut -d '"' -f 4 | head -n 1)
+          curl -fsSL "$APKTOOL_URL" -o apktool.jar
+          sudo mv apktool.jar /usr/local/bin/apktool.jar
+
+      - name: 4. Tải ROM Global mới và xả phân vùng EROFS
+        run: |
+          RAW_URL="${{ needs.check-rom.outputs.rom_url }}"
+          REL_PATH=$(echo "$RAW_URL" | sed -E 's|^https?://[^/]+/||')
+          MIRRORS=(
+            "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com/$REL_PATH"
+            "https://bn.d.miui.com/$REL_PATH"
+            "https://cdnorg.d.miui.com/$REL_PATH"
+            "$RAW_URL"
+          )
+
+          DOWNLOADED=0
+          for url in "${MIRRORS[@]}"; do
+            echo "Đang tải từ: $url"
+            rm -f rom.zip rom.zip.aria2
+            if aria2c -x 16 -s 16 -k 1M \
+              -U "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+              --header="Referer: https://c.mi.com/" \
+              --console-log-level=warn \
+              -o rom.zip "$url"; then
+              DOWNLOADED=1
+              break
+            fi
+          done
+
+          if [ "$DOWNLOADED" -ne 1 ]; then
+            echo "Không tải được ROM từ tất cả các mirror!"
+            exit 1
+          fi
+
+          payload-dumper-go -o partitions -p product,system_ext,system,mi_ext rom.zip
+          rm -f rom.zip
+
+          mkdir -p unpacked
+          for img in partitions/*.img; do
+            [ -f "$img" ] || continue
+            name=$(basename "$img" .img)
+            sudo fsck.erofs --extract="unpacked/$name" "$img" || true
+            sudo chown -R "$USER:$USER" "unpacked/$name"
+            rm -f "$img"
+          done
+
+      - name: 5. Bóc chuỗi values-vi và tạo AndroidManifest.xml
+        run: |
+          mkdir -p output_vi tmp_decode
+          PATTERN="framework-res|miui|Settings|SystemUI|SecurityCenter|PowerKeeper|Launcher|Home|Theme|Notification|PersonalAssistant|Telecom|Telephony|Contacts|Mms|DeskClock|Weather|Gallery|FileExplorer|Updater|Download|PackageInstaller|Permission|Auth|Provision|Cloud|Account|Vpn|SoundRecorder|Calculator|Compass|Notes|Scanner|ScreenRecorder|MediaEditor|Cast|Share"
+
+          find unpacked -type f -name "*.apk" | while read -r apk; do
+            apk_base=$(basename "$apk" .apk)
+            if ! echo "$apk_base" | grep -Eiq "$PATTERN"; then
+              continue
+            fi
+
+            rm -rf tmp_decode/*
+            if java -jar /usr/local/bin/apktool.jar d --no-src --force -o tmp_decode/app "$apk" >/dev/null 2>&1; then
+              if compgen -G "tmp_decode/app/res/values-vi*" > /dev/null; then
+                pkg_name=$(grep -oP 'package="\K[^"]+' tmp_decode/app/AndroidManifest.xml | head -n 1 || echo "unknown.pkg")
+                dest_dir="output_vi/${pkg_name}__${apk_base}"
+                mkdir -p "$dest_dir"
+                cp -r tmp_decode/app/res/values-vi* "$dest_dir/"
+              fi
+            fi
+          done
+          rm -rf unpacked tmp_decode
+
+          python3 - << 'EOF'
+          import os, re
+          import xml.etree.ElementTree as ET
+
+          ET.register_namespace('xliff', 'urn:oasis:names:tc:xliff:document:1.2')
+          ALLOWED_FILES = {'strings.xml', 'plurals.xml', 'arrays.xml'}
+          packages = {}
+
+          def add_source_dir(base_dir, pkg_name):
+              if not pkg_name or pkg_name == 'unknown.pkg':
+                  return
+              for root, dirs, files in os.walk(base_dir):
+                  folder = os.path.basename(root)
+                  if folder.startswith('values-vi'):
+                      xmls = [os.path.join(root, f) for f in files if f in ALLOWED_FILES]
+                      if xmls:
+                          packages.setdefault(pkg_name, {}).setdefault(folder, []).extend(xmls)
+
+          if os.path.isdir('output_vi'):
+              for entry in sorted(os.listdir('output_vi')):
+                  full = os.path.join('output_vi', entry)
+                  if os.path.isdir(full) and '__' in entry:
+                      pkg = entry.split('__', 1)[0].strip()
+                      add_source_dir(full, pkg)
+
+          if os.path.isdir('overlays'):
+              for entry in sorted(os.listdir('overlays')):
+                  full = os.path.join('overlays', entry)
+                  if os.path.isdir(full):
+                      add_source_dir(full, entry.strip())
+
+          os.makedirs('work', exist_ok=True)
+          for pkg, qual_map in sorted(packages.items()):
+              safe_pkg = re.sub(r'[^a-zA-Z0-9_.]', '_', pkg)
+              pkg_work = os.path.join('work', pkg)
+              res_dir = os.path.join(pkg_work, 'res')
+              os.makedirs(res_dir, exist_ok=True)
+
+              manifest = f'''<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="vi.rro.hyperos.{safe_pkg}"
+              android:versionCode="1"
+              android:versionName="1.0">
+              <application android:hasCode="false" />
+              <overlay
+                  android:targetPackage="{pkg}"
+                  android:isStatic="true"
+                  android:priority="999" />
+          </manifest>
+          '''
+              with open(os.path.join(pkg_work, 'AndroidManifest.xml'), 'w', encoding='utf-8') as mf:
+                  mf.write(manifest)
+
+              for qual, xml_list in qual_map.items():
+                  q_dir = os.path.join(res_dir, qual)
+                  os.makedirs(q_dir, exist_ok=True)
+                  seen_keys = set()
+                  merged_root = ET.Element('resources')
+
+                  for xp in xml_list:
+                      try:
+                          root = ET.parse(xp).getroot()
+                      except Exception:
+                          continue
+                      for elem in root:
+                          name = elem.attrib.get('name')
+                          if not name:
+                              continue
+                          key = (elem.tag, name)
+                          if key in seen_keys:
+                              continue
+                          txt = (elem.text or '').strip()
+                          if txt.startswith('@') or any((c.text or '').strip().startswith('@') for c in elem):
+                              continue
+                          seen_keys.add(key)
+                          merged_root.append(elem)
+
+                  if len(merged_root) > 0:
+                      ET.ElementTree(merged_root).write(
+                          os.path.join(q_dir, 'strings_merged.xml'),
+                          encoding='utf-8',
+                          xml_declaration=True
+                      )
+          EOF
+
+      - name: 6. Biên dịch RRO bằng aapt2 và ký APK
+        run: |
+          BUILD_TOOLS=$(find /usr/local/lib/android/sdk/build-tools -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
+          ANDROID_JAR=$(find /usr/local/lib/android/sdk/platforms -name "android.jar" | sort -V | tail -n 1)
+
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+
+          mkdir -p module_build/system/product/overlay
+          SUCCESS=0
+
+          for pkg_dir in work/*; do
+            [ -d "$pkg_dir" ] || continue
+            pkg=$(basename "$pkg_dir")
+
+            "$BUILD_TOOLS/aapt2" compile --dir "$pkg_dir/res" -o "$pkg_dir/compiled.flata" >/dev/null 2>&1 || continue
+            "$BUILD_TOOLS/aapt2" link \
+              -o "$pkg_dir/unsigned.apk" \
+              -I "$ANDROID_JAR" \
+              --manifest "$pkg_dir/AndroidManifest.xml" \
+              --auto-add-overlay \
+              "$pkg_dir/compiled.flata" >/dev/null 2>&1 || continue
+
+            "$BUILD_TOOLS/zipalign" -p -f 4 "$pkg_dir/unsigned.apk" "$pkg_dir/aligned.apk"
+            "$BUILD_TOOLS/apksigner" sign \
+              --ks debug.keystore \
+              --ks-pass pass:android \
+              --key-pass pass:android \
+              --out "module_build/system/product/overlay/vi.rro.${pkg}.apk" \
+              "$pkg_dir/aligned.apk"
+
+            echo "✅ Build thành công: vi.rro.${pkg}.apk"
+            SUCCESS=$((SUCCESS + 1))
+          done
+
+          echo "Tổng số gói RRO build thành công: $SUCCESS"
+          [ "$SUCCESS" -gt 0 ]
+
+      - name: 7. Đóng gói module APatch và xuất bản Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ needs.check-rom.outputs.release_tag }}"
+          ROM_VER="${{ needs.check-rom.outputs.rom_version }}"
+          VER_CODE=$(echo "$TAG" | tr -cd '0-9')
+
+          cat << EOF > module_build/module.prop
+          id=myron_viethoa_rro
+          name=HyperOS 4 Viet Hoa RRO (myron)
+          version=${TAG}
+          versionCode=${VER_CODE:-100}
+          author=DaiCaPhat
+          description=Module RRO Tieng Viet tu dong trich xuat tu ROM ${ROM_VER} cho Redmi K90 Pro Max (myron)
+          EOF
+
+          cat << 'EOF' > module_build/post-fs-data.sh
+          #!/system/bin/sh
+          MODDIR=${0%/*}
+          if [ ! -f "$MODDIR/.cache_cleaned" ]; then
+            rm -rf /data/resource-cache/*
+            touch "$MODDIR/.cache_cleaned"
+          fi
+          EOF
+          chmod 0755 module_build/post-fs-data.sh
+
+          FILE="myron-viethoa-rro-${TAG}.zip"
+          (cd module_build && zip -r "../${FILE}" .)
+
+          gh release delete "$TAG" --yes >/dev/null 2>&1 || true
+          gh release create "$TAG" "$FILE" \
+            --title "HyperOS 4 Việt Hóa RRO (${ROM_VER})" \
+            --notes "Tự động trích xuất và biên dịch từ ROM Global ${ROM_VER} cho Redmi K90 Pro Max (myron). Cài trực tiếp qua APatch."
