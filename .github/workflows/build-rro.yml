@@ -21,7 +21,7 @@ on:
         default: '99'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-rro:
@@ -279,11 +279,12 @@ jobs:
           FAIL_COUNT=0
           SKIP_COUNT=0
 
+          REPORT="$RUNNER_TEMP/release_notes.md"
           {
             echo "## Kết quả Build 2 Module RRO Tiếng Việt"
             echo "| Target Package | Phân nhóm ZIP | Trạng thái | Ghi chú |"
             echo "| :--- | :---: | :---: | :--- |"
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > "$REPORT"
 
           for pkg_dir in "$PREP_DIR"/*/; do
             [ -d "$pkg_dir" ] || continue
@@ -308,7 +309,7 @@ jobs:
 
             SRC_DIRS=("$pkg_dir"/*)
             if [ ${#SRC_DIRS[@]} -eq 0 ]; then
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ⚠️ SKIP | Không có thư mục values-vi |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ⚠️ SKIP | Không có thư mục values-vi |" >> "$REPORT"
               SKIP_COUNT=$((SKIP_COUNT + 1))
               continue
             fi
@@ -316,7 +317,7 @@ jobs:
             SAN_OUT=$(python3 "$RUNNER_TEMP/sanitize_xml.py" "$WORK_DIR/res/values-vi" "${SRC_DIRS[@]}" 2>&1)
             SAN_CODE=$?
             if [ $SAN_CODE -ne 0 ]; then
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ⚠️ SKIP | Không có chuỗi tiếng Việt hợp lệ |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ⚠️ SKIP | Không có chuỗi tiếng Việt hợp lệ |" >> "$REPORT"
               SKIP_COUNT=$((SKIP_COUNT + 1))
               continue
             fi
@@ -338,7 +339,7 @@ jobs:
 
             if ! "$BUILD_TOOLS/aapt2" compile --dir "$WORK_DIR/res" -o "$WORK_DIR/compiled.flata" 2>"$WORK_DIR/err.log"; then
               ERR_LINE=$(head -n 1 "$WORK_DIR/err.log" | tr '|' '/')
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ❌ FAIL | Compile: \`${ERR_LINE}\` |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ❌ FAIL | Compile: \`${ERR_LINE}\` |" >> "$REPORT"
               FAIL_COUNT=$((FAIL_COUNT + 1))
               continue
             fi
@@ -352,7 +353,7 @@ jobs:
               --auto-add-overlay \
               "$WORK_DIR/compiled.flata" 2>"$WORK_DIR/err.log"; then
               ERR_LINE=$(head -n 1 "$WORK_DIR/err.log" | tr '|' '/')
-              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ❌ FAIL | Link: \`${ERR_LINE}\` |" >> "$GITHUB_STEP_SUMMARY"
+              echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ❌ FAIL | Link: \`${ERR_LINE}\` |" >> "$REPORT"
               FAIL_COUNT=$((FAIL_COUNT + 1))
               continue
             fi
@@ -367,7 +368,7 @@ jobs:
               --out "$OUT_TARGET_DIR/ViRRO_${SAFE_NAME}.apk" \
               "$WORK_DIR/aligned.apk"
 
-            echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ✅ OK | $SAN_OUT |" >> "$GITHUB_STEP_SUMMARY"
+            echo "| \`$TARGET_PKG\` | $GROUP_LABEL | ✅ OK | $SAN_OUT |" >> "$REPORT"
             if [[ "$TARGET_PKG" == "android" || "$TARGET_PKG" == "com.android.systemui" ]]; then
               SYS_COUNT=$((SYS_COUNT + 1))
             else
@@ -375,8 +376,12 @@ jobs:
             fi
           done
 
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "**Tổng kết:** Core Apps: \`$CORE_COUNT\` | SystemUI & Framework: \`$SYS_COUNT\` | Lỗi: \`$FAIL_COUNT\` | Bỏ qua: \`$SKIP_COUNT\`" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo ""
+            echo "**Tổng kết:** Core Apps: \`$CORE_COUNT\` | SystemUI & Framework: \`$SYS_COUNT\` | Lỗi: \`$FAIL_COUNT\` | Bỏ qua: \`$SKIP_COUNT\`"
+          } >> "$REPORT"
+
+          cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
 
           if [ $((CORE_COUNT + SYS_COUNT)) -eq 0 ]; then
             echo "::error::Không có gói RRO nào build thành công!"
@@ -448,3 +453,18 @@ jobs:
           archive: false
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Create GitHub Release
+        if: env.CORE_ZIP != '' || env.SYS_ZIP != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="v${MOD_VERSION}-r${GITHUB_RUN_NUMBER}"
+          FILES=()
+          [ -n "${CORE_ZIP:-}" ] && [ -f "${CORE_ZIP}" ] && FILES+=("${CORE_ZIP}")
+          [ -n "${SYS_ZIP:-}" ] && [ -f "${SYS_ZIP}" ] && FILES+=("${SYS_ZIP}")
+
+          gh release create "$TAG" "${FILES[@]}" \
+            --title "Viet Hoa RRO HyperOS 4 (${TAG})" \
+            --notes-file "$RUNNER_TEMP/release_notes.md"
