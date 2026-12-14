@@ -6,7 +6,7 @@ on:
       rom_url:
         description: 'Link tải trực tiếp ROM Recovery (.zip)'
         required: true
-        default: 'https://bigota.d.miui.com/OS4.0.2.0.XPMMIXM/myron_global-ota_full-OS4.0.2.0.XPMMIXM-user-17.0-d661d9c2e6.zip'
+        default: 'https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com/OS4.0.2.0.XPMMIXM/myron_global-ota_full-OS4.0.2.0.XPMMIXM-user-17.0-d661d9c2e6.zip'
       extract_all:
         description: 'Bóc toàn bộ APK hệ thống (tắt = chỉ bóc ~45 APK lõi HyperOS cho nhanh)'
         type: boolean
@@ -36,9 +36,36 @@ jobs:
           curl -fsSL "$APKTOOL_URL" -o apktool.jar
           sudo mv apktool.jar /usr/local/bin/apktool.jar
 
-      - name: 3. Tải ROM Global và xả phân vùng cần thiết
+      - name: 3. Tải ROM Global (tự đổi mirror nếu gặp 403) và xả phân vùng
         run: |
-          aria2c -x 16 -s 16 -k 1M --console-log-level=warn -o rom.zip "${{ github.event.inputs.rom_url }}"
+          RAW_URL="${{ github.event.inputs.rom_url }}"
+          REL_PATH=$(echo "$RAW_URL" | sed -E 's|^https?://[^/]+/||')
+          MIRRORS=(
+            "$RAW_URL"
+            "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com/$REL_PATH"
+            "https://bn.d.miui.com/$REL_PATH"
+            "https://cdnorg.d.miui.com/$REL_PATH"
+          )
+
+          DOWNLOADED=0
+          for url in "${MIRRORS[@]}"; do
+            echo "Đang thử tải từ: $url"
+            rm -f rom.zip rom.zip.aria2
+            if aria2c -x 16 -s 16 -k 1M \
+              -U "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+              --header="Referer: https://c.mi.com/" \
+              --console-log-level=warn \
+              -o rom.zip "$url"; then
+              DOWNLOADED=1
+              break
+            fi
+          done
+
+          if [ "$DOWNLOADED" -ne 1 ]; then
+            echo "Không tải được ROM từ tất cả mirror!"
+            exit 1
+          fi
+
           payload-dumper-go -o partitions -p product,system_ext,system,mi_ext rom.zip
           rm -f rom.zip
 
