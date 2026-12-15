@@ -50,6 +50,8 @@ jobs:
           BUILD_TOOLS = os.environ["BUILD_TOOLS"]
           INCLUDE_FLAGS = os.environ["INCLUDE_FLAGS"].split()
 
+          REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
+
           def sanitize_and_copy(src_xml, dst_xml):
               try:
                   root = ET.parse(src_xml).getroot()
@@ -64,11 +66,15 @@ jobs:
                   if not name or elem.attrib.get("translatable") == "false":
                       continue
                   if elem.tag == "string":
-                      txt = elem.text or ""
-                      if txt.strip().startswith(("@miui:", "@*", "@com.miui")):
+                      txt = "".join(elem.itertext()) if len(elem) > 0 else (elem.text or "")
+                      stripped = txt.strip()
+                      if stripped.startswith(("@miui:", "@*", "@com.miui")) or REF_RE.match(stripped):
                           continue
                       txt = re.sub(r"(?<!\\)'", r"\'", txt)
-                      new_el = ET.SubElement(clean_root, "string", name=name)
+                      attrib = {"name": name}
+                      if "%" in txt or elem.attrib.get("formatted") == "false":
+                          attrib["formatted"] = "false"
+                      new_el = ET.SubElement(clean_root, "string", attrib)
                       new_el.text = txt
                       valid += 1
               if valid > 0:
@@ -117,10 +123,14 @@ jobs:
                   aligned_apk = os.path.join(work, "aligned.apk")
                   signed_apk = os.path.join(work, f"VietHoa_{tag}_{pkg}.apk")
 
-                  subprocess.run([f"{BUILD_TOOLS}/aapt2", "compile", "--dir", clean_res, "-o", res_zip], check=True)
-                  subprocess.run([f"{BUILD_TOOLS}/aapt2", "link", "-o", unsigned_apk] + INCLUDE_FLAGS + ["--manifest", manifest_path, res_zip, "--auto-add-overlay"], check=True)
-                  subprocess.run([f"{BUILD_TOOLS}/zipalign", "-f", "-p", "4", unsigned_apk, aligned_apk], check=True)
-                  subprocess.run([f"{BUILD_TOOLS}/apksigner", "sign", "--ks", "debug.keystore", "--ks-pass", "pass:android", "--out", signed_apk, aligned_apk], check=True)
+                  try:
+                      subprocess.run([f"{BUILD_TOOLS}/aapt2", "compile", "--dir", clean_res, "-o", res_zip], check=True)
+                      subprocess.run([f"{BUILD_TOOLS}/aapt2", "link", "-o", unsigned_apk] + INCLUDE_FLAGS + ["--manifest", manifest_path, res_zip, "--auto-add-overlay"], check=True)
+                      subprocess.run([f"{BUILD_TOOLS}/zipalign", "-f", "-p", "4", unsigned_apk, aligned_apk], check=True)
+                      subprocess.run([f"{BUILD_TOOLS}/apksigner", "sign", "--ks", "debug.keystore", "--ks-pass", "pass:android", "--out", signed_apk, aligned_apk], check=True)
+                  except subprocess.CalledProcessError as e:
+                      print(f"[FAIL] Bỏ qua gói lỗi {tag}/{pkg}: {e}")
+                      continue
 
                   dest = "out_sysui/system/product/overlay" if pkg in ("android", "com.android.systemui") else "out_apps/system/product/overlay"
                   os.makedirs(dest, exist_ok=True)
