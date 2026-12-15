@@ -168,7 +168,7 @@ jobs:
         run: |
           pip3 install -q deep-translator requests
           python3 -u - << 'EOF'
-          import os, re, glob, json, time, socket, requests
+          import os, re, glob, json, time, socket, shutil, requests
           import xml.etree.ElementTree as ET
           from deep_translator import GoogleTranslator
 
@@ -184,7 +184,6 @@ jobs:
           FORCE_RETRANS = os.environ.get("FORCE_INPUT", "false").lower() == "true"
           REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
 
-          # Bỏ qua các app rác nội địa Trung Quốc để tiết kiệm quota và tránh vỡ JSON
           SKIP_PACKAGES = {
               "com.android.browser",
               "com.miui.video",
@@ -379,6 +378,13 @@ jobs:
 
           print(f"[MODE] Chế độ dịch: {'Gemini AI (Lô 25 câu + Tự bẻ nhỏ)' if GEMINI_KEY else 'Từ điển HyperOS'}")
 
+          # Dọn sạch thư mục app rác cũ nếu lỡ tồn tại từ lượt chạy trước
+          for sp in sorted(SKIP_PACKAGES):
+              old_spam_dir = f"overlays-cn/{sp}"
+              if os.path.isdir(old_spam_dir):
+                  shutil.rmtree(old_spam_dir, ignore_errors=True)
+                  print(f"[CLEAN] Đã xóa thư mục app rác cũ: {old_spam_dir}")
+
           for pkg in sorted(os.listdir("raw_cn")):
               if pkg in SKIP_PACKAGES:
                   print(f"[SKIP-APP] Bỏ qua app rác nội địa: {pkg}")
@@ -524,8 +530,8 @@ jobs:
           rm -rf raw_cn apktool.jar payload-dumper-go*
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add overlays-cn
-          git diff --staged --quiet || git commit -m "chore(cn): update full overlays-cn to ${{ steps.check.outputs.latest_ver }}"
+          git add -A overlays-cn
+          git diff --staged --quiet || git commit -m "chore(cn): update clean overlays-cn to ${{ steps.check.outputs.latest_ver }}"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push && break
             sleep 3
