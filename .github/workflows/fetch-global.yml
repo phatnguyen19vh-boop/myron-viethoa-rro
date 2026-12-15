@@ -35,62 +35,77 @@ jobs:
         env:
           FORCE_INPUT: ${{ inputs.force }}
         run: |
-          pip3 install -q requests
+          pip3 install -q requests pyyaml
           python3 - << 'EOF'
-          import os, re, sys, requests
+          import os, re, sys, yaml, requests
+          import xml.etree.ElementTree as ET
 
-          MIRROR = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com"
-          HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"}
+          MIRROR_1 = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com"
+          MIRROR_2 = "https://cdnorg.d.miui.com"
+          TARGET_CODENAMES = ("myron_tw_global", "myron_global", "myron_id_global", "myron_eea_global")
+
           cur_ver = open("overlays/.version").read().strip() if os.path.isfile("overlays/.version") else ""
           force = os.environ.get("FORCE_INPUT", "false").lower() == "true"
 
-          latest_ver, zip_url = "", ""
+          candidates = []
 
-          # Nguồn 1: Feed JSON chính thức của XiaomiFirmwareUpdater trên GitHub
+          # Nguồn 1: Feed YAML chính thức (data/latest.yml) từ XiaomiFirmwareUpdater
           try:
-              data = requests.get(
-                  "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/stable_recovery/stable_recovery.json",
-                  timeout=25
-              ).json()
-              gl_items = [
-                  x for x in data
-                  if x.get("codename") in ("myron_tw_global", "myron_global", "myron_id_global")
-                  and str(x.get("version", "")).startswith("OS4.")
-              ]
-              if gl_items:
-                  gl_items.sort(key=lambda x: x.get("date", ""), reverse=True)
-                  latest_ver = gl_items[0]["version"]
-                  fname = gl_items[0].get("filename") or os.path.basename(gl_items[0].get("download", ""))
-                  if fname:
-                      zip_url = f"{MIRROR}/{latest_ver}/{fname}"
+              r = requests.get(
+                  "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml",
+                  timeout=30
+              )
+              r.raise_for_status()
+              items = yaml.safe_load(r.text) or []
+              for x in items:
+                  if not isinstance(x, dict):
+                      continue
+                  code = str(x.get("codename", ""))
+                  ver = str(x.get("version", ""))
+                  raw_blob = " ".join(str(x.get(k, "")) for k in ("filename", "download", "link"))
+                  m = re.search(r'(myron_[a-z0-9_]+-ota_full-' + re.escape(ver) + r'-[a-zA-Z0-9._-]+\.zip)', raw_blob)
+                  if code in TARGET_CODENAMES and ver.startswith("OS4.") and m:
+                      candidates.append((str(x.get("date", "")), ver, m.group(1)))
           except Exception as e:
-              print(f"[INFO] Nguồn 1 (JSON) chưa lấy được: {e}")
+              print(f"[INFO] Nguồn 1 (YAML) chưa lấy được: {e}")
 
-          # Nguồn 2 (Dự phòng): Bắt thẳng mã XPMTWXM / XPMMIXM / XPMIDXM trên trang xmfirmwareupdater
-          if not (latest_ver and zip_url):
-              try:
-                  html = requests.get("https://xmfirmwareupdater.com/hyperos/myron/", headers=HEADERS, timeout=25).text
-                  vers = sorted(set(re.findall(r'OS4\.\d+\.\d+\.\d+\.XPM(?:TW|MI|ID)XM', html)), reverse=True)
-                  if vers:
-                      latest_ver = vers[0]
-                      page = requests.get(f"https://xmfirmwareupdater.com/hyperos/myron/stable/{latest_ver}/", headers=HEADERS, timeout=25).text
-                      m = re.search(r'(myron_[a-z_]+-ota_full-' + re.escape(latest_ver) + r'-[a-zA-Z0-9._-]+\.zip)', page)
-                      if m:
-                          zip_url = f"{MIRROR}/{latest_ver}/{m.group(1)}"
-              except Exception as e:
-                  print(f"[WARN] Nguồn 2 (HTML) lỗi: {e}")
+          # Nguồn 2 (Dự phòng): Feed RSS từng vùng trên GitHub
+          if not candidates:
+              for code in TARGET_CODENAMES:
+                  try:
+                      r = requests.get(
+                          f"https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/rss/{code}.xml",
+                          timeout=20
+                      )
+                      if r.status_code != 200:
+                          continue
+                      root = ET.fromstring(r.text)
+                      for item in root.findall(".//item"):
+                          blob = " ".join((el.text or "") for el in item)
+                          m = re.search(r'(myron_[a-z0-9_]+-ota_full-(OS4\.[0-9.]+)-[a-zA-Z0-9._-]+\.zip)', blob)
+                          if m:
+                              candidates.append(("", m.group(2), m.group(1)))
+                              break
+                  except Exception as e:
+                      print(f"[INFO] RSS {code} lỗi: {e}")
 
-          if not (latest_ver and zip_url):
+          if not candidates:
               print("[ERROR] Không tìm thấy phiên bản hoặc link tải ROM Global/TW!")
               sys.exit(1)
 
+          candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
+          _, latest_ver, fname = candidates[0]
+          zip_url = f"{MIRROR_1}/{latest_ver}/{fname}"
+          zip_url_alt = f"{MIRROR_2}/{latest_ver}/{fname}"
+
           should_run = (latest_ver != cur_ver) or force
-          print(f"Global hiện tại: {cur_ver or 'Chưa có'} | Mới nhất: {latest_ver} | Link: {zip_url} | Chạy: {should_run}")
+          print(f"Global hiện tại: {cur_ver or 'Chưa có'} | Mới nhất: {latest_ver} ({fname}) | Chạy: {should_run}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"should_run={'true' if should_run else 'false'}\n")
               out.write(f"latest_ver={latest_ver}\n")
               out.write(f"zip_url={zip_url}\n")
+              out.write(f"zip_url_alt={zip_url_alt}\n")
           EOF
 
       - name: Tải và trích xuất vào overlays/<pkg>/res/values-vi
@@ -105,7 +120,7 @@ jobs:
           TARGET_APKS="framework-res.apk MiuiSystemUI.apk Settings.apk SecurityCenter.apk MiuiHome.apk PowerKeeper.apk InCallUI.apk Mms.apk"
           mkdir -p work_ext raw_apks
 
-          aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}"
+          aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
           unzip -q rom.zip payload.bin -d work_ext/
           rm -f rom.zip
           ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
