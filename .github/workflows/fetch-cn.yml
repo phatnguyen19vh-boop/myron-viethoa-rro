@@ -118,27 +118,38 @@ jobs:
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
           wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
 
-          TARGET_APKS="framework-res.apk MiuiSystemUI.apk Settings.apk SecurityCenter.apk MiuiHome.apk PowerKeeper.apk InCallUI.apk Mms.apk"
-          mkdir -p work_ext raw_cn
+          BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
+          mkdir -p work_ext raw_cn raw_tmp
 
           aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
           unzip -q rom.zip payload.bin -d work_ext/
           rm -f rom.zip
-          ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
+          ./payload-dumper-go -p system,product,system_ext,mi_ext -o work_ext/imgs work_ext/payload.bin || \
+            ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
           rm -f work_ext/payload.bin
 
-          for img in work_ext/imgs/*.img; do
+          for part in system system_ext product mi_ext; do
+            img="work_ext/imgs/${part}.img"
+            [ -f "$img" ] || continue
             mkdir -p mnt_tmp
             sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
-            for apk in $TARGET_APKS; do
-              FOUND=$(find mnt_tmp -name "$apk" 2>/dev/null | head -n 1)
-              if [ -n "$FOUND" ]; then
-                java -jar apktool.jar d -f -s "$FOUND" -o "raw_cn/${apk%.apk}" >/dev/null 2>&1 || true
-              fi
+            find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null | while read -r apk; do
+              echo "$apk" | grep -qi "overlay" && continue
+              PKG=$("$BUILD_TOOLS/aapt2" dump packagename "$apk" </dev/null 2>/dev/null || true)
+              case "$PKG" in
+                android|com.android.*|com.miui.*|com.xiaomi.*|miui.*)
+                  rm -rf raw_tmp/cur
+                  java -jar apktool.jar d -f -s "$apk" -o raw_tmp/cur </dev/null >/dev/null 2>&1 || true
+                  if [ -d "raw_tmp/cur/res/values" ]; then
+                    rm -rf "raw_cn/$PKG"
+                    mv raw_tmp/cur "raw_cn/$PKG"
+                  fi
+                  ;;
+              esac
             done
             sudo umount mnt_tmp
           done
-          rm -rf work_ext mnt_tmp
+          rm -rf work_ext mnt_tmp raw_tmp
 
           python3 - << 'EOF'
           import os, re, glob, json, time, requests
@@ -148,6 +159,7 @@ jobs:
           GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
           FORCE_RETRANS = os.environ.get("FORCE_INPUT", "false").lower() == "true"
           gt = GoogleTranslator(source="zh-CN", target="vi")
+          REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
 
           HYPEROS_GLOSSARY = [
               ("息屏显示", "Màn hình luôn bật"),
@@ -192,6 +204,10 @@ jobs:
               "设置": "Cài đặt", "权限": "Quyền", "允许": "Cho phép", "拒绝": "Từ chối"
           }
 
+          def is_invalid_ref(txt):
+              s = txt.strip()
+              return s.startswith(("@miui:", "@*", "@com.miui")) or bool(REF_RE.match(s))
+
           def protect_placeholders(text):
               tokens = []
               def repl(m):
@@ -231,7 +247,7 @@ jobs:
                       "Bạn là chuyên gia Việt hóa ROM Xiaomi HyperOS (Android). "
                       "Dịch danh sách JSON sau từ tiếng Trung sang tiếng Việt chuẩn ngôn ngữ giao diện hệ thống Xiaomi Global "
                       "(开启=Bật, 关闭=Tắt, 桌面=Màn hình chính, 小窗=Cửa sổ nổi, 息屏显示=Màn hình luôn bật, 后台=chạy ngầm, 刷新率=Tần số quét). "
-                      "Dựa vào khóa 'k' (tên resource Android) để chọn đúng ngữ cảnh tiêu đề, nút bấm hoặc mô tả. "
+                      "Dựa vào khóa 'k' để chọn đúng ngữ cảnh tiêu đề, nút bấm hoặc mô tả. "
                       "BẮT BUỘC: Giữ nguyên 100% biến %s, %d, %1$s, \\n và thẻ HTML. "
                       "Chỉ trả về mảng JSON dạng [{\"k\": \"...\", \"vi\": \"...\"}], không giải thích.\n\n"
                       + json.dumps(batch, ensure_ascii=False)
@@ -255,15 +271,15 @@ jobs:
           def translate_batch_glossary(items):
               res = {}
               to_api = []
-              for name, zh in items:
+              for key, zh in items:
                   if zh in EXACT_UI_MAP:
-                      res[name] = EXACT_UI_MAP[zh]
+                      res[key] = EXACT_UI_MAP[zh]
                   else:
                       pre = zh
                       for cn_term, vi_term in HYPEROS_GLOSSARY:
                           pre = pre.replace(cn_term, f" {vi_term} ")
                       prot, toks = protect_placeholders(pre)
-                      to_api.append((name, prot, toks))
+                      to_api.append((key, prot, toks))
 
               CHUNK = 20
               for i in range(0, len(to_api), CHUNK):
@@ -272,36 +288,32 @@ jobs:
                   try:
                       out_lines = gt.translate(joined).split("###")
                       if len(out_lines) == len(batch):
-                          for (name, _, toks), vi_raw in zip(batch, out_lines):
-                              res[name] = restore_and_polish_ui(vi_raw, toks)
+                          for (key, _, toks), vi_raw in zip(batch, out_lines):
+                              res[key] = restore_and_polish_ui(vi_raw, toks)
                           time.sleep(0.5)
                           continue
                   except Exception:
                       pass
-                  for name, prot, toks in batch:
+                  for key, prot, toks in batch:
                       try:
-                          res[name] = restore_and_polish_ui(gt.translate(prot), toks)
+                          res[key] = restore_and_polish_ui(gt.translate(prot), toks)
                       except Exception:
                           pass
               return res
 
-          print(f"[MODE] Chế độ dịch: {'Gemini AI + Ngữ cảnh Resource' if GEMINI_KEY else 'Từ điển HyperOS + Chuẩn hóa UI'}")
+          print(f"[MODE] Chế độ dịch: {'Gemini AI' if GEMINI_KEY else 'Từ điển HyperOS + Chuẩn hóa UI'}")
 
-          for folder in os.listdir("raw_cn"):
-              manifest = f"raw_cn/{folder}/AndroidManifest.xml"
-              cn_base = f"raw_cn/{folder}/res/values/strings.xml"
-              if not (os.path.isfile(manifest) and os.path.isfile(cn_base)):
-                  continue
-              pkg = ET.parse(manifest).getroot().attrib.get("package")
-              if not pkg:
+          for pkg in sorted(os.listdir("raw_cn")):
+              val_dir = os.path.join("raw_cn", pkg, "res", "values")
+              if not os.path.isdir(val_dir):
                   continue
 
-              existing_names = set()
+              existing_keys = set()
               for g_xml in glob.glob(f"overlays/{pkg}/res/values-vi/*.xml"):
                   try:
-                      for el in ET.parse(g_xml).getroot().findall("string"):
+                      for el in ET.parse(g_xml).getroot():
                           if el.attrib.get("name"):
-                              existing_names.add(el.attrib["name"])
+                              existing_keys.add((el.tag, el.attrib["name"]))
                   except Exception:
                       pass
 
@@ -309,54 +321,122 @@ jobs:
               old_cn = f"overlays-cn/{pkg}/res/values-vi/strings.xml"
               if not FORCE_RETRANS and os.path.isfile(old_cn):
                   try:
-                      for el in ET.parse(old_cn).getroot().findall("string"):
-                          if el.attrib.get("name") and el.text:
-                              cached_cn[el.attrib["name"]] = el.text
+                      for el in ET.parse(old_cn).getroot():
+                          nm = el.attrib.get("name")
+                          if not nm:
+                              continue
+                          if el.tag == "string" and el.text:
+                              cached_cn[f"s:{nm}"] = el.text
+                          elif el.tag == "plurals":
+                              for idx, it in enumerate(el.findall("item")):
+                                  if it.text:
+                                      cached_cn[f"p:{nm}:{it.attrib.get('quantity','other')}:{idx}"] = it.text
+                          elif el.tag == "string-array":
+                              for idx, it in enumerate(el.findall("item")):
+                                  if it.text:
+                                      cached_cn[f"a:{nm}:{idx}"] = it.text
                   except Exception:
                       pass
 
-              pending_items = []
-              final_entries = []
+              pending = []
+              structures = []
 
-              for el in ET.parse(cn_base).getroot().findall("string"):
-                  name = el.attrib.get("name")
-                  if not name or name in existing_names or el.attrib.get("translatable") == "false" or not el.text:
+              for xf in sorted(glob.glob(os.path.join(val_dir, "*.xml"))):
+                  try:
+                      root = ET.parse(xf).getroot()
+                  except Exception:
                       continue
-                  raw = el.text.strip()
-                  if raw.startswith(("@miui:", "@*", "@com.miui")):
-                      continue
-                  if name in cached_cn:
-                      final_entries.append((name, cached_cn[name]))
-                      continue
-                  if not re.search(r'[\u4e00-\u9fff]', raw):
-                      continue
-                  pending_items.append((name, raw))
+                  for el in root:
+                      nm = el.attrib.get("name")
+                      if not nm or el.attrib.get("translatable") == "false":
+                          continue
+                      if (el.tag, nm) in existing_keys:
+                          continue
 
-              translated_map = {}
-              if pending_items:
+                      if el.tag == "string":
+                          raw = ("".join(el.itertext()) if len(el) > 0 else (el.text or "")).strip()
+                          if not raw or is_invalid_ref(raw):
+                              continue
+                          k = f"s:{nm}"
+                          if k in cached_cn:
+                              structures.append(("string", nm, k))
+                          elif re.search(r'[\u4e00-\u9fff]', raw):
+                              pending.append((k, raw))
+                              structures.append(("string", nm, k))
+
+                      elif el.tag == "plurals":
+                          items_meta = []
+                          valid_p = True
+                          for idx, it in enumerate(el.findall("item")):
+                              raw = ("".join(it.itertext()) if len(it) > 0 else (it.text or "")).strip()
+                              if not raw or is_invalid_ref(raw):
+                                  valid_p = False
+                                  break
+                              q = it.attrib.get("quantity", "other")
+                              k = f"p:{nm}:{q}:{idx}"
+                              if k not in cached_cn:
+                                  if re.search(r'[\u4e00-\u9fff]', raw):
+                                      pending.append((k, raw))
+                                  else:
+                                      cached_cn[k] = raw
+                              items_meta.append((q, k))
+                          if valid_p and items_meta:
+                              structures.append(("plurals", nm, items_meta))
+
+                      elif el.tag == "string-array":
+                          items_meta = []
+                          valid_a = True
+                          for idx, it in enumerate(el.findall("item")):
+                              raw = ("".join(it.itertext()) if len(it) > 0 else (it.text or "")).strip()
+                              if not raw or is_invalid_ref(raw):
+                                  valid_a = False
+                                  break
+                              k = f"a:{nm}:{idx}"
+                              if k not in cached_cn:
+                                  if re.search(r'[\u4e00-\u9fff]', raw):
+                                      pending.append((k, raw))
+                                  else:
+                                      cached_cn[k] = raw
+                              items_meta.append(k)
+                          if valid_a and items_meta:
+                              structures.append(("string-array", nm, items_meta))
+
+              if pending:
                   if GEMINI_KEY:
                       try:
-                          translated_map = translate_batch_gemini(pending_items)
+                          cached_cn.update(translate_batch_gemini(pending))
                       except Exception as e:
                           print(f"[WARN] Gemini lỗi ({e}), chuyển sang Từ điển HyperOS...")
-                          translated_map = translate_batch_glossary(pending_items)
+                          cached_cn.update(translate_batch_glossary(pending))
                   else:
-                      translated_map = translate_batch_glossary(pending_items)
+                      cached_cn.update(translate_batch_glossary(pending))
 
-              for name, _ in pending_items:
-                  if name in translated_map and translated_map[name]:
-                      final_entries.append((name, translated_map[name]))
+              out_root = ET.Element("resources")
+              written = 0
+              for kind, nm, meta in structures:
+                  if kind == "string" and meta in cached_cn:
+                      sub = ET.SubElement(out_root, "string", name=nm)
+                      sub.text = cached_cn[meta]
+                      written += 1
+                  elif kind == "plurals" and all(k in cached_cn for _, k in meta):
+                      p_el = ET.SubElement(out_root, "plurals", name=nm)
+                      for q, k in meta:
+                          it_el = ET.SubElement(p_el, "item", quantity=q)
+                          it_el.text = cached_cn[k]
+                      written += 1
+                  elif kind == "string-array" and all(k in cached_cn for k in meta):
+                      a_el = ET.SubElement(out_root, "string-array", name=nm)
+                      for k in meta:
+                          it_el = ET.SubElement(a_el, "item")
+                          it_el.text = cached_cn[k]
+                      written += 1
 
-              if final_entries:
-                  out_root = ET.Element("resources")
-                  for name, vi_txt in final_entries:
-                      sub = ET.SubElement(out_root, "string", name=name)
-                      sub.text = vi_txt
+              if written > 0:
                   dst_dir = f"overlays-cn/{pkg}/res/values-vi"
                   os.makedirs(dst_dir, exist_ok=True)
                   ET.indent(out_root, space="    ")
                   ET.ElementTree(out_root).write(f"{dst_dir}/strings.xml", encoding="utf-8", xml_declaration=True)
-                  print(f"[CN] {pkg}: giữ {len(final_entries) - len(translated_map)} cũ, dịch chuẩn UI {len(translated_map)} câu mới")
+                  print(f"[CN] {pkg}: xuất {written} mục (mới dịch {len(pending)})")
           EOF
 
           mkdir -p overlays-cn
@@ -369,7 +449,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add overlays-cn
-          git diff --staged --quiet || git commit -m "chore(cn): update overlays-cn to ${{ steps.check.outputs.latest_ver }}"
+          git diff --staged --quiet || git commit -m "chore(cn): update full overlays-cn to ${{ steps.check.outputs.latest_ver }}"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push && break
             sleep 3
