@@ -24,6 +24,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     outputs:
       updated: ${{ steps.check.outputs.should_run }}
     steps:
@@ -32,13 +33,13 @@ jobs:
         with:
           ref: main
 
-      - name: Kiểm tra phiên bản China mới nhất
+      - name: 1. Kiểm tra phiên bản China mới nhất
         id: check
         env:
           FORCE_INPUT: ${{ inputs.force }}
         run: |
           pip3 install -q requests pyyaml
-          python3 - << 'EOF'
+          python3 -u - << 'EOF'
           import os, re, sys, yaml, requests
           import xml.etree.ElementTree as ET
 
@@ -105,15 +106,19 @@ jobs:
               out.write(f"zip_url_alt={zip_url_alt}\n")
           EOF
 
-      - name: Tải ROM CN, lọc dòng độc quyền và dịch chuẩn ngôn ngữ HyperOS
+      - name: 2. Tải ROM China (chống treo mạng)
         if: steps.check.outputs.should_run == 'true'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FORCE_INPUT: ${{ inputs.force }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq aria2 unzip openjdk-17-jdk wget
-          pip3 install -q deep-translator requests
+          aria2c -x 16 -s 16 -k 1M \
+            --connect-timeout=15 --timeout=30 --max-tries=5 --retry-wait=3 \
+            --summary-interval=15 \
+            -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
+
+      - name: 3. Bung payload.bin & Giải mã APK hệ thống
+        if: steps.check.outputs.should_run == 'true'
+        run: |
           wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
           wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
@@ -121,9 +126,11 @@ jobs:
           BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
           mkdir -p work_ext raw_cn raw_tmp
 
-          aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
+          echo "[STEP] Giải nén payload.bin..."
           unzip -q rom.zip payload.bin -d work_ext/
           rm -f rom.zip
+
+          echo "[STEP] Trích xuất phân vùng system, product, system_ext, mi_ext..."
           ./payload-dumper-go -p system,product,system_ext,mi_ext -o work_ext/imgs work_ext/payload.bin || \
             ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
           rm -f work_ext/payload.bin
@@ -131,6 +138,7 @@ jobs:
           for part in system system_ext product mi_ext; do
             img="work_ext/imgs/${part}.img"
             [ -f "$img" ] || continue
+            echo "[STEP] Quét APK trong ${part}.img..."
             mkdir -p mnt_tmp
             sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
             find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null | while read -r apk; do
@@ -150,16 +158,36 @@ jobs:
             sudo umount mnt_tmp
           done
           rm -rf work_ext mnt_tmp raw_tmp
+          echo "[DONE] Đã giải mã xong $(ls -1 raw_cn | wc -l) gói APK."
 
-          python3 - << 'EOF'
-          import os, re, glob, json, time, requests
+      - name: 4. Lọc dòng độc quyền & Dịch chuẩn HyperOS (Timeout cứng 15s)
+        if: steps.check.outputs.should_run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_INPUT: ${{ inputs.force }}
+        run: |
+          pip3 install -q deep-translator requests
+          python3 -u - << 'EOF'
+          import os, re, glob, json, time, socket, requests
           import xml.etree.ElementTree as ET
           from deep_translator import GoogleTranslator
 
+          # Ép timeout cứng 15 giây cho mọi socket & requests để chống treo vĩnh viễn
+          socket.setdefaulttimeout(15)
+          _orig_send = requests.Session.send
+          def _timed_send(self, request, **kwargs):
+              if kwargs.get("timeout") is None:
+                  kwargs["timeout"] = 15
+              return _orig_send(self, request, **kwargs)
+          requests.Session.send = _timed_send
+
           GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
           FORCE_RETRANS = os.environ.get("FORCE_INPUT", "false").lower() == "true"
-          gt = GoogleTranslator(source="zh-CN", target="vi")
           REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
+          SKIP_PREFIXES = (
+              "abc_", "m3_", "material_", "androidx_", "common_google_",
+              "exo_", "gm3_", "sud_", "suw_", "preference_", "status_bar_notification_"
+          )
 
           HYPEROS_GLOSSARY = [
               ("息屏显示", "Màn hình luôn bật"),
@@ -239,7 +267,7 @@ jobs:
 
           def translate_batch_gemini(items):
               res = {}
-              CHUNK = 40
+              CHUNK = 50
               url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_KEY}"
               for i in range(0, len(items), CHUNK):
                   batch = [{"k": k, "zh": zh} for k, zh in items[i:i+CHUNK]]
@@ -258,17 +286,18 @@ jobs:
                           "contents": [{"parts": [{"text": prompt}]}],
                           "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
                       },
-                      timeout=60,
+                      timeout=30,
                   )
                   resp.raise_for_status()
                   raw_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
                   for obj in json.loads(raw_out):
                       if "k" in obj and "vi" in obj:
                           res[obj["k"]] = re.sub(r"(?<!\\)'", r"\'", str(obj["vi"]).strip())
-                  time.sleep(4)
+                  time.sleep(2)
               return res
 
           def translate_batch_glossary(items):
+              gt = GoogleTranslator(source="zh-CN", target="vi")
               res = {}
               to_api = []
               for key, zh in items:
@@ -281,27 +310,30 @@ jobs:
                       prot, toks = protect_placeholders(pre)
                       to_api.append((key, prot, toks))
 
-              CHUNK = 20
+              CHUNK = 30
+              fail_streak = 0
               for i in range(0, len(to_api), CHUNK):
+                  if fail_streak >= 3:
+                      print("[WARN] Google Translate đang giới hạn IP, lưu tạm các câu đã dịch xong.")
+                      break
                   batch = to_api[i:i+CHUNK]
-                  joined = "\n###\n".join(x[1] for x in batch)
+                  joined = "\n".join(f"@{idx}@ {x[1]}" for idx, x in enumerate(batch))
                   try:
-                      out_lines = gt.translate(joined).split("###")
-                      if len(out_lines) == len(batch):
-                          for (key, _, toks), vi_raw in zip(batch, out_lines):
-                              res[key] = restore_and_polish_ui(vi_raw, toks)
-                          time.sleep(0.5)
+                      lines = gt.translate(joined).splitlines()
+                      if len(lines) == len(batch):
+                          for (key, _, toks), line in zip(batch, lines):
+                              cleaned = re.sub(r'^@\d+@\s*', '', line)
+                              res[key] = restore_and_polish_ui(cleaned, toks)
+                          fail_streak = 0
+                          time.sleep(0.8)
                           continue
-                  except Exception:
-                      pass
-                  for key, prot, toks in batch:
-                      try:
-                          res[key] = restore_and_polish_ui(gt.translate(prot), toks)
-                      except Exception:
-                          pass
+                  except Exception as e:
+                      fail_streak += 1
+                      print(f"[WARN] Lô {i//CHUNK + 1} lỗi/timeout ({e}), bỏ qua nhanh...")
+                      time.sleep(2)
               return res
 
-          print(f"[MODE] Chế độ dịch: {'Gemini AI' if GEMINI_KEY else 'Từ điển HyperOS + Chuẩn hóa UI'}")
+          print(f"[MODE] Chế độ dịch: {'Gemini AI' if GEMINI_KEY else 'Từ điển HyperOS (Lô 30 câu + Timeout 15s)'}")
 
           for pkg in sorted(os.listdir("raw_cn")):
               val_dir = os.path.join("raw_cn", pkg, "res", "values")
@@ -348,7 +380,7 @@ jobs:
                       continue
                   for el in root:
                       nm = el.attrib.get("name")
-                      if not nm or el.attrib.get("translatable") == "false":
+                      if not nm or nm.startswith(SKIP_PREFIXES) or el.attrib.get("translatable") == "false":
                           continue
                       if (el.tag, nm) in existing_keys:
                           continue
@@ -402,6 +434,7 @@ jobs:
                               structures.append(("string-array", nm, items_meta))
 
               if pending:
+                  print(f"[DỊCH] {pkg}: {len(pending)} câu...")
                   if GEMINI_KEY:
                       try:
                           cached_cn.update(translate_batch_gemini(pending))
@@ -436,13 +469,13 @@ jobs:
                   os.makedirs(dst_dir, exist_ok=True)
                   ET.indent(out_root, space="    ")
                   ET.ElementTree(out_root).write(f"{dst_dir}/strings.xml", encoding="utf-8", xml_declaration=True)
-                  print(f"[CN] {pkg}: xuất {written} mục (mới dịch {len(pending)})")
+                  print(f"[OK] {pkg}: lưu {written} mục")
           EOF
 
           mkdir -p overlays-cn
           echo "${{ steps.check.outputs.latest_ver }}" > overlays-cn/.version
 
-      - name: Commit overlays-cn mới lên repo
+      - name: 5. Commit overlays-cn mới lên repo
         if: steps.check.outputs.should_run == 'true'
         run: |
           rm -rf raw_cn apktool.jar payload-dumper-go*
