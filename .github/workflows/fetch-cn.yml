@@ -35,34 +35,53 @@ jobs:
         env:
           FORCE_INPUT: ${{ inputs.force }}
         run: |
-          pip3 install -q requests beautifulsoup4
+          pip3 install -q requests
           python3 - << 'EOF'
-          import os, re, requests
-          from bs4 import BeautifulSoup
+          import os, re, sys, requests
 
           MIRROR = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com"
+          HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"}
           cur_ver = open("overlays-cn/.version").read().strip() if os.path.isfile("overlays-cn/.version") else ""
           force = os.environ.get("FORCE_INPUT", "false").lower() == "true"
 
           latest_ver, zip_url = "", ""
-          try:
-              html = requests.get("https://xmfirmwareupdater.com/archive/hyperos/myron/", timeout=25).text
-              soup = BeautifulSoup(html, "html.parser")
-              for row in soup.select("tr"):
-                  cols = [c.get_text(strip=True) for c in row.find_all("td")]
-                  if len(cols) >= 4 and cols[1] == "myron" and cols[3].startswith("OS4."):
-                      latest_ver = cols[3]
-                      break
-              if latest_ver:
-                  page = requests.get(f"https://xmfirmwareupdater.com/hyperos/myron/stable/{latest_ver}/", timeout=25).text
-                  m = re.search(r'(myron-ota_full-' + re.escape(latest_ver) + r'-[^\s"<]+\.zip)', page)
-                  if m:
-                      zip_url = f"{MIRROR}/{latest_ver}/{m.group(1)}"
-          except Exception as e:
-              print(f"[WARN] Lỗi tra cứu phiên bản CN: {e}")
 
-          should_run = bool(latest_ver and zip_url and (latest_ver != cur_ver or force))
-          print(f"CN hiện tại: {cur_ver or 'Chưa có'} | CN mới nhất: {latest_ver or 'Không rõ'} | Chạy: {should_run}")
+          # Nguồn 1: Feed JSON chính thức của XiaomiFirmwareUpdater trên GitHub
+          try:
+              data = requests.get(
+                  "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/stable_recovery/stable_recovery.json",
+                  timeout=25
+              ).json()
+              cn_items = [x for x in data if x.get("codename") == "myron" and str(x.get("version", "")).startswith("OS4.")]
+              if cn_items:
+                  cn_items.sort(key=lambda x: x.get("date", ""), reverse=True)
+                  latest_ver = cn_items[0]["version"]
+                  fname = cn_items[0].get("filename") or os.path.basename(cn_items[0].get("download", ""))
+                  if fname:
+                      zip_url = f"{MIRROR}/{latest_ver}/{fname}"
+          except Exception as e:
+              print(f"[INFO] Nguồn 1 (JSON) chưa lấy được: {e}")
+
+          # Nguồn 2 (Dự phòng): Bắt thẳng mã XPMCNXM trên trang thiết bị xmfirmwareupdater
+          if not (latest_ver and zip_url):
+              try:
+                  html = requests.get("https://xmfirmwareupdater.com/hyperos/myron/", headers=HEADERS, timeout=25).text
+                  vers = sorted(set(re.findall(r'OS4\.\d+\.\d+\.\d+\.XPMCNXM', html)), reverse=True)
+                  if vers:
+                      latest_ver = vers[0]
+                      page = requests.get(f"https://xmfirmwareupdater.com/hyperos/myron/stable/{latest_ver}/", headers=HEADERS, timeout=25).text
+                      m = re.search(r'(myron-ota_full-' + re.escape(latest_ver) + r'-[a-zA-Z0-9._-]+\.zip)', page)
+                      if m:
+                          zip_url = f"{MIRROR}/{latest_ver}/{m.group(1)}"
+              except Exception as e:
+                  print(f"[WARN] Nguồn 2 (HTML) lỗi: {e}")
+
+          if not (latest_ver and zip_url):
+              print("[ERROR] Không tìm thấy phiên bản hoặc link tải ROM CN!")
+              sys.exit(1)
+
+          should_run = (latest_ver != cur_ver) or force
+          print(f"CN hiện tại: {cur_ver or 'Chưa có'} | CN mới nhất: {latest_ver} | Link: {zip_url} | Chạy: {should_run}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"should_run={'true' if should_run else 'false'}\n")
