@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="abbrev_a_hour_ago">
+        <item quantity="other">%d giờ trước</item>
+    </plurals>
+    <plurals name="abbrev_half_hour_ago">
+        <item quantity="other">Nửa giờ trước</item>
+    </plurals>
+    <plurals name="abbrev_in_a_hour">
+        <item quantity="other">Trong %d giờ</item>
+    </plurals>
+    <plurals name="abbrev_in_half_hour">
+        <item quantity="other">Trong nửa giờ</item>
+    </plurals>
+    <plurals name="abbrev_in_less_than_one_minute">
+        <item quantity="other">Tức thì</item>
+    </plurals>
+    <plurals name="abbrev_in_num_minutes">
+        <item quantity="other">Sau %d phút</item>
+    </plurals>
+    <plurals name="abbrev_less_than_one_minute_ago">
+        <item quantity="other">Vừa xong</item>
+    </plurals>
+    <plurals name="abbrev_num_minutes_ago">
+        <item quantity="other">%d phút trước</item>
+    </plurals>
+    <plurals name="cloud_day">
+        <item quantity="other">"%d
+ngày"</item>
+    </plurals>
+    <plurals name="cloud_minutes">
+        <item quantity="other">%d phút</item>
+    </plurals>
+    <plurals name="cloud_people">
+        <item quantity="other">%d người</item>
+    </plurals>
+    <plurals name="collection_tips">
+        <item quantity="other">%d người đã thêm game này vào yêu thích</item>
+    </plurals>
+    <plurals name="dialog_login_guide_title">
+        <item quantity="other">Đăng nhập để nhận &lt;xliff:g id=gem_count>%d&lt;/xliff:g> &lt;img src=drawable/ic_gem_blue width=20dp height=20dp style=vertical-align:middle;/></item>
+    </plurals>
+    <plurals name="dialog_newcomer_benifit_tips">
+        <item quantity="other">Người dùng mới có thể nhận &lt;xliff:g id=gem_count>%d&lt;/xliff:g> &lt;img src=drawable/ic_gem_blue width=20dp height=20dp style=vertical-align:middle;/></item>
+    </plurals>
+    <plurals name="dialog_retain_match_exit_countdown">
+        <item quantity="other">Thoát (%1$d)</item>
+    </plurals>
+    <plurals name="dialog_task_complete_title">
+        <item quantity="other">Bạn đã nhận %d kim cương</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Tua nhanh %d giây</item>
+        <item quantity="one">Tua nhanh %d giây</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Tua lại %d giây</item>
+        <item quantity="one">Tua lại %d giây</item>
+    </plurals>
+    <plurals name="game_reward_exp_toast">
+        <item quantity="other">Đã nhận %d XP</item>
+    </plurals>
+    <plurals name="game_reward_gem_exp_toast_1">
+        <item quantity="other">Đã nhận %d viên bảo thạch</item>
+    </plurals>
+    <plurals name="game_reward_gem_exp_toast_2">
+        <item quantity="other">%d XP</item>
+    </plurals>
+    <plurals name="game_reward_gem_toast">
+        <item quantity="other">Đã nhận %d viên bảo thạch</item>
+    </plurals>
+    <plurals name="game_waiting_time">
+        <item quantity="other">%1$d</item>
+    </plurals>
+    <plurals name="gaming_tips">
+        <item quantity="other">%d người đang chơi</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">Trong 1 giờ</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">Trong nửa giờ</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Tức thì</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">trong %d phút</item>
+    </plurals>
+    <plurals name="ins_back_seconds_remaining">
+        <item quantity="other">Còn lại &lt;xliff:g id=ins_time_count_down>&lt;font color=#0D84FF>%1$d&lt;/font>&lt;/xliff:g> giây</item>
+    </plurals>
+    <plurals name="interactive_gem_consume_img">
+        <item quantity="other">Bắt đầu trò chơi sẽ tốn &lt;xliff:g id=gem_count>%d&lt;/xliff:g>&lt;img src=drawable/ic_gem_s width=24dp height=24dp style=vertical-align:middle;/></item>
+    </plurals>
+    <plurals name="login_reward_gem_tip">
+        <item quantity="other">Đăng nhập để nhận thêm %d bảo thạch</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">Đã chọn %d mục</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d thông báo mới</item>
+        <item quantity="one">%d thông báo mới</item>
+    </plurals>
+    <plurals name="signin_reward_continuous_days_tip">
+        <item quantity="other">Đã check in %d ngày liên tiếp</item>
+    </plurals>
+    <plurals name="signin_reward_days_count_tip">
+        <item quantity="other">Ngày %d</item>
+    </plurals>
+    <plurals name="signin_tip_2">
+        <item quantity="other">%d ngày liên tiếp</item>
+    </plurals>
+    <plurals name="talkback_exp_count1">
+        <item quantity="other">%d điểm</item>
+    </plurals>
+    <plurals name="talkback_exp_count2">
+        <item quantity="other">Yêu cầu %d điểm để đạt đến cấp độ tiếp theo</item>
+    </plurals>
+    <plurals name="talkback_interactive_gem_consume">
+        <item quantity="other">Bắt đầu trò chơi sẽ tốn %d bảo thạch toàn cầu</item>
+    </plurals>
+    <plurals name="task_claim_tips">
+        <item quantity="other">+%d kim cương</item>
+    </plurals>
+    <plurals name="task_multi_game_win">
+        <item quantity="other">Thắng trò chơi nhiều người chơi %d lần</item>
+    </plurals>
+    <plurals name="task_multi_play_game">
+        <item quantity="other">Chơi %d vòng của trò chơi nhiều người chơi</item>
+    </plurals>
+    <plurals name="task_play_game">
+        <item quantity="other">Chơi %d vòng của trò chơi</item>
+    </plurals>
+</resources>

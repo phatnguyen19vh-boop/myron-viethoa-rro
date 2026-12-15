@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmo">
+        <item quantity="other">Đã lấy nét. Phát hiện %d khuôn mặt</item>
+    </plurals>
+    <plurals name="fmp">
+        <item quantity="other">%d ảnh trong một lần chụp liên tiếp</item>
+    </plurals>
+    <plurals name="fmq">
+        <item quantity="other">Khoảng thời gian: %d giây</item>
+    </plurals>
+    <plurals name="fmr">
+        <item quantity="other">Thời lượng: %d phút</item>
+    </plurals>
+    <plurals name="fms">
+        <item quantity="other">Tốc độ: %dX</item>
+    </plurals>
+    <plurals name="fmt">
+        <item quantity="other">Thời lượng: %d giây</item>
+    </plurals>
+    <plurals name="fmu">
+        <item quantity="other">Đã nhập %d ký tự.</item>
+    </plurals>
+    <plurals name="fmv">
+        <item quantity="other">Nhập tối đa %d ký tự.</item>
+    </plurals>
+    <plurals name="fmw">
+        <item quantity="other">%d giây</item>
+    </plurals>
+    <plurals name="fmx">
+        <item quantity="other">Bạn có thể kết nối tối đa %d camera với cùng một mạng</item>
+    </plurals>
+    <plurals name="fmy">
+        <item quantity="other">Bạn có thể kết nối tối đa %d màn hình với cùng một mạng</item>
+    </plurals>
+    <plurals name="fmz">
+        <item quantity="other">Bạn có thể tạo tối đa %d phân thân tại một thời điểm.</item>
+    </plurals>
+    <plurals name="fn0">
+        <item quantity="other">&lt;Data>Không thể kết nối camera.&lt;br>Ứng dụng này sẽ đóng sau &lt;font color=#FFCE16>&lt;b>%1$d giây&lt;/b>&lt;/font>. Sau đó, chờ một hoặc hai phút và thử lại.&lt;/Data></item>
+    </plurals>
+    <plurals name="fn1">
+        <item quantity="other">&lt;Data>Thiết bị này hiện quá nóng.&lt;br>Ứng dụng sẽ đóng sau &lt;font color=#FFCE16>&lt;b>%1$d giây&lt;/b>&lt;/font>. Tiến trình hiện tại đã được lưu tự động.&lt;/Data></item>
+    </plurals>
+    <plurals name="fn2">
+        <item quantity="other">&lt;Data>Phiên bản Camera mà bạn đang sử dụng không tương thích với mẫu thiết bị của bạn&lt;br>Ứng dụng sẽ đóng sau &lt;font color=#FFCE16>&lt;b>%1$d giây&lt;/b>&lt;/font>. Gỡ cài đặt cập nhật Camera và thử lại.&lt;/Data></item>
+    </plurals>
+    <plurals name="fn3">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
+    <plurals name="fn4">
+        <item quantity="other">%1$d giây</item>
+    </plurals>
+    <plurals name="fn5">
+        <item quantity="other">Đã bật hẹn giờ (%1$d giây). Ảnh sẽ được chuyển đến thiết bị này.</item>
+    </plurals>
+    <plurals name="fn6">
+        <item quantity="other">Xóa %1$d thư nháp?</item>
+    </plurals>
+    <plurals name="fn7">
+        <item quantity="other">Thêm đến %d đặt trước</item>
+    </plurals>
+    <plurals name="fn8">
+        <item quantity="other">Xóa %d cài đặt sẵn ngay?</item>
+    </plurals>
+    <plurals name="fn9">
+        <item quantity="other">Xóa %d cài đặt sẵn</item>
+    </plurals>
+    <plurals name="fn_">
+        <item quantity="other">Đã nhập %d cài đặt sẵn</item>
+    </plurals>
+    <plurals name="fna">
+        <item quantity="other">%d thông báo mới</item>
+        <item quantity="one">%d thông báo mới</item>
+    </plurals>
+    <plurals name="fnb">
+        <item quantity="other">%d giây</item>
+    </plurals>
+    <plurals name="fnc">
+        <item quantity="other">%1$s phút</item>
+    </plurals>
+    <plurals name="fnd">
+        <item quantity="other">Ghi lại khoảnh khắc trực tiếp, tối đa %d giây</item>
+    </plurals>
+    <plurals name="fne">
+        <item quantity="other">Quay %d giây</item>
+    </plurals>
+    <plurals name="fnf">
+        <item quantity="other">Withdraw (%d)</item>
+    </plurals>
+    <plurals name="fng">
+        <item quantity="other">Bạn có thể quay video đóng băng thời gian với tối đa %d đối tượng.</item>
+    </plurals>
+    <plurals name="fnh">
+        <item quantity="other">%1$s ảnh</item>
+    </plurals>
+    <plurals name="fni">
+        <item quantity="other">Đã nhập %d đặt trước</item>
+    </plurals>
+</resources>

@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120000">
+        <item quantity="other">Thêm %1$d thẻ đã chọn vào nhóm</item>
+        <item quantity="one">Thêm %1$d thẻ đã chọn vào nhóm</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120001">
+        <item quantity="other">Thêm %1$d thẻ vào nhóm</item>
+        <item quantity="one">Thêm %1$d thẻ vào nhóm</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120002">
+        <item quantity="other">Đóng %1$d mục đã chọn</item>
+        <item quantity="one">Đóng %1$d mục đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120003">
+        <item quantity="other">Khôi phục %1$d mục đã chọn</item>
+        <item quantity="one">Khôi phục %1$d mục đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120004">
+        <item quantity="other">Đóng nhóm thẻ có %1$d thẻ, màu %2$s.</item>
+        <item quantity="one">Đóng nhóm thẻ có %1$d thẻ, màu %2$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120005">
+        <item quantity="other">Đóng nhóm %1$s có %2$d thẻ, màu %3$s.</item>
+        <item quantity="one">Đóng nhóm %1$s có %2$d thẻ, màu %3$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120006">
+        <item quantity="other">Thu gọn nhóm thẻ có %1$d thẻ.</item>
+        <item quantity="one">Thu gọn %1$d thẻ.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120007">
+        <item quantity="other">Thu gọn nhóm thẻ %1$s có %2$d thẻ.</item>
+        <item quantity="one">Thu gọn nhóm thẻ %1$s có %2$d thẻ.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120008">
+        <item quantity="other">Tất cả tệp, %d tệp trong danh sách</item>
+        <item quantity="one">Tất cả tệp, 1 tệp trong danh sách</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120009">
+        <item quantity="other">Tệp âm thanh, %d tệp âm thanh trong danh sách</item>
+        <item quantity="one">Tệp âm thanh, 1 tệp âm thanh trong danh sách</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12000a">
+        <item quantity="other">Hình ảnh, %d hình ảnh trong danh sách</item>
+        <item quantity="one">Hình ảnh, 1 hình ảnh trong danh sách</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12000b">
+        <item quantity="other">Khác, %d tệp trong danh sách</item>
+        <item quantity="one">Khác, 1 tệp trong danh sách</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12000c">
+        <item quantity="other">Trang, %d trang trong danh sách</item>
+        <item quantity="one">Trang, 1 trang trong danh sách</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12000d">
+        <item quantity="other">Video, %d video trong danh sách</item>
+        <item quantity="one">Video, 1 video trong danh sách</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12000e">
+        <item quantity="other">Mở rộng nhóm thẻ được chia sẻ có %1$d thẻ, màu %2$s.</item>
+        <item quantity="one">Mở rộng nhóm thẻ được chia sẻ có %1$d thẻ, màu %2$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12000f">
+        <item quantity="other">Mở rộng nhóm thẻ được chia sẻ có %1$d thẻ, màu %2$s, có nhãn %3$s.</item>
+        <item quantity="one">Mở rộng nhóm thẻ được chia sẻ có %1$d thẻ, màu %2$s, có nhãn %3$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120010">
+        <item quantity="other">Mở rộng nhóm thẻ %1$s được chia sẻ có %2$d thẻ, màu %3$s.</item>
+        <item quantity="one">Mở rộng nhóm thẻ %1$s được chia sẻ có %2$d thẻ, màu %3$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120011">
+        <item quantity="other">Mở rộng nhóm thẻ %1$s được chia sẻ có %2$d thẻ, màu %3$s, có nhãn %4$s.</item>
+        <item quantity="one">Mở rộng nhóm thẻ %1$s được chia sẻ có %2$d thẻ, màu %3$s, có nhãn %4$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120012">
+        <item quantity="other">Mở rộng nhóm thẻ có %1$d thẻ, màu %2$s.</item>
+        <item quantity="one">Mở rộng nhóm thẻ có %1$d thẻ, màu %2$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120013">
+        <item quantity="other">Mở rộng nhóm thẻ %1$s có %2$d thẻ, màu %3$s.</item>
+        <item quantity="one">Mở rộng nhóm thẻ %1$s có %2$d thẻ, màu %3$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120015">
+        <item quantity="other">Xóa %d mục đã chọn</item>
+        <item quantity="one">Xóa 1 mục đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120016">
+        <item quantity="other">Khôi phục và mở nhóm thẻ có %1$d thẻ, màu %2$s.</item>
+        <item quantity="one">Khôi phục và mở nhóm thẻ có %1$d thẻ, màu %2$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120017">
+        <item quantity="other">Khôi phục và mở nhóm thẻ %1$s có %2$d thẻ, màu %3$s.</item>
+        <item quantity="one">Khôi phục và mở nhóm thẻ %1$s có %2$d thẻ, màu %3$s.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120018">
+        <item quantity="other">Chia sẻ %d mục đã chọn</item>
+        <item quantity="one">Chia sẻ 1 mục đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120019">
+        <item quantity="other">Đánh dấu %1$d thẻ đã chọn</item>
+        <item quantity="one">Đánh dấu %1$d thẻ đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12001a">
+        <item quantity="other">Đóng %1$d thẻ đã chọn</item>
+        <item quantity="one">Đóng %1$d thẻ đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12001b">
+        <item quantity="other">Ghim %1$d thẻ đã chọn</item>
+        <item quantity="one">Ghim %1$d thẻ đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12001c">
+        <item quantity="other">Chia sẻ %1$d thẻ được chọn</item>
+        <item quantity="one">Chia sẻ %1$d thẻ được chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12001d">
+        <item quantity="other">Huỷ nhóm %1$d thẻ đã chọn</item>
+        <item quantity="one">Huỷ nhóm %1$d thẻ đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12001e">
+        <item quantity="other">Bỏ ghim %1$d thẻ đã chọn</item>
+        <item quantity="one">Bỏ ghim %1$d thẻ đã chọn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12001f">
+        <item quantity="other">%1$d thẻ chuẩn</item>
+        <item quantity="one">%1$d thẻ chuẩn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120020">
+        <item quantity="other">%1$d thẻ chuẩn có hoạt động mới trong nhóm thẻ được chia sẻ</item>
+        <item quantity="one">%1$d thẻ chuẩn có hoạt động mới trong nhóm thẻ được chia sẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120021">
+        <item quantity="other">Xem %1$d thẻ</item>
+        <item quantity="one">Xem %1$d thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120022">
+        <item quantity="other">Xem %1$d thẻ có hoạt động mới trong các nhóm thẻ được chia sẻ</item>
+        <item quantity="one">Xem %1$d thẻ có hoạt động mới trong các nhóm thẻ được chia sẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120023">
+        <item quantity="other">Thêm các thẻ vào nhóm</item>
+        <item quantity="one">Thêm thẻ vào nhóm</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120024">
+        <item quantity="other">Thêm các thẻ vào nhóm mới</item>
+        <item quantity="one">Thêm thẻ vào nhóm mới</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120025">
+        <item quantity="other">Thêm các thẻ vào danh sách đọc</item>
+        <item quantity="one">Thêm thẻ vào danh sách đọc</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120026">
+        <item quantity="other">Đã cho phép %1$s trang web của %2$s sử dụng cookie</item>
+        <item quantity="one">Đã cho phép %1$s trang web của %2$s sử dụng cookie</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120027">
+        <item quantity="other">%1$s trang web trong nhóm các trang web của %2$s có thể xem hoạt động của bạn trong nhóm</item>
+        <item quantity="one">%1$s trang web trong nhóm các trang web của %2$s có thể xem hoạt động của bạn trong nhóm</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120028">
+        <item quantity="other">Đóng %1$d mục không hoạt động?</item>
+        <item quantity="one">Đóng 1 mục không hoạt động?</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120029">
+        <item quantity="other">Các thẻ và nhóm không hoạt động sẽ bị đóng sau %1$d tháng</item>
+        <item quantity="one">Các thẻ và nhóm không hoạt động sẽ bị đóng sau 1 tháng</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12002a">
+        <item quantity="other">Sau %1$d ngày không hoạt động</item>
+        <item quantity="one">Sau 1 ngày không hoạt động</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12002b">
+        <item quantity="other">(%d) mục không hoạt động</item>
+        <item quantity="one">(1) mục không hoạt động</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12002c">
+        <item quantity="other">Chrome tự động đóng các thẻ và nhóm thẻ không hoạt động sau %1$d tháng. Bạn có thể thay đổi tuỳ chọn này trong phần cài đặt.</item>
+        <item quantity="one">Chrome tự động đóng các thẻ và nhóm thẻ không hoạt động sau %1$d tháng. Bạn có thể thay đổi tuỳ chọn này trong phần cài đặt.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12002d">
+        <item quantity="other">Đóng các mục</item>
+        <item quantity="one">Đóng mục</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12002e">
+        <item quantity="other">Khôi phục các mục</item>
+        <item quantity="one">Khôi phục mục</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12002f">
+        <item quantity="other">%1$d mục không hoạt động</item>
+        <item quantity="one">%1$d mục không hoạt động</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120030">
+        <item quantity="other">Có %d dấu trang chỉ được lưu trên thiết bị này. Để sử dụng những dấu trang này trên các thiết bị khác, hãy lưu dấu trang vào Tài khoản Google của bạn.</item>
+        <item quantity="one">Có 1 dấu trang chỉ được lưu trên thiết bị này. Để sử dụng dấu trang này trên các thiết bị khác, hãy lưu dấu trang vào Tài khoản Google của bạn.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120031">
+        <item quantity="other">Có %d dấu trang và một số mục khác chỉ được lưu trên thiết bị này. Để sử dụng những dữ liệu này trên các thiết bị khác, hãy lưu dữ liệu vào Tài khoản Google của bạn.</item>
+        <item quantity="one">Có 1 dấu trang và một số mục khác chỉ được lưu trên thiết bị này. Để sử dụng những dữ liệu này trên các thiết bị khác, hãy lưu dữ liệu vào Tài khoản Google của bạn.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120032">
+        <item quantity="other">Có %d mục chỉ được lưu trên thiết bị này. Để sử dụng những mục này trên các thiết bị khác, hãy lưu mục vào Tài khoản Google của bạn.</item>
+        <item quantity="one">Có 1 mục chỉ được lưu trên thiết bị này. Để sử dụng mục này trên các thiết bị khác, hãy lưu mục vào Tài khoản Google của bạn.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120033">
+        <item quantity="other">Có %d mật khẩu chỉ được lưu trên thiết bị này. Để sử dụng những mật khẩu này trên các thiết bị khác, hãy lưu mật khẩu vào Tài khoản Google của bạn.</item>
+        <item quantity="one">Có 1 mật khẩu chỉ được lưu trên thiết bị này. Để sử dụng mật khẩu này trên các thiết bị khác, hãy lưu mật khẩu vào Tài khoản Google của bạn.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120034">
+        <item quantity="other">Có %d mật khẩu và một số mục khác chỉ được lưu trên thiết bị này. Để sử dụng những dữ liệu này trên các thiết bị khác, hãy lưu dữ liệu vào Tài khoản Google của bạn.</item>
+        <item quantity="one">Có 1 mật khẩu và một số mục khác chỉ được lưu trên thiết bị này. Để sử dụng những dữ liệu này trên các thiết bị khác, hãy lưu dữ liệu vào Tài khoản Google của bạn.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120035">
+        <item quantity="other">%d dấu trang</item>
+        <item quantity="one">1 dấu trang</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120036">
+        <item quantity="other">%d mật khẩu</item>
+        <item quantity="one">1 mật khẩu</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120037">
+        <item quantity="other">%d trang trên danh sách đọc của bạn</item>
+        <item quantity="one">1 trang trên danh sách đọc của bạn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120038">
+        <item quantity="other">Đã lưu các mục vào Tài khoản Google %1$s của bạn.</item>
+        <item quantity="one">Đã lưu mục vào Tài khoản Google %1$s của bạn.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120039">
+        <item quantity="other">%1$d dấu trang</item>
+        <item quantity="one">%1$d dấu trang</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12003a">
+        <item quantity="other">%1$d thẻ</item>
+        <item quantity="one">%1$d thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12003b">
+        <item quantity="other">Bạn có thể mở lại các thẻ và nhóm đã đóng trong phần Các thẻ gần đây và phần Nhóm thẻ. %d thẻ ẩn danh sẽ bị mất.</item>
+        <item quantity="one">Bạn có thể mở lại các thẻ và nhóm đã đóng trong phần Các thẻ gần đây và phần Nhóm thẻ. Thẻ ẩn danh sẽ bị mất.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12003c">
+        <item quantity="other">%1$d thẻ</item>
+        <item quantity="one">1 thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12003d">
+        <item quantity="other">Tham gia nhóm thẻ cùng với %1$s và %2$d người khác</item>
+        <item quantity="one">Tham gia nhóm thẻ cùng với %1$s và %2$d người khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12003e">
+        <item quantity="other">(+ %d lựa chọn khác)</item>
+        <item quantity="one">(+ 1 lựa chọn khác)</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12003f">
+        <item quantity="other">%d cookie</item>
+        <item quantity="one">%d cookie</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120040">
+        <item quantity="other">Khôi phục %d cửa sổ</item>
+        <item quantity="one">Khôi phục 1 cửa sổ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120041">
+        <item quantity="other">%d giờ</item>
+        <item quantity="one">%d giờ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120042">
+        <item quantity="other">Tổ chức của bạn đã chặn %d tệp tải xuống</item>
+        <item quantity="one">Tổ chức của bạn đã chặn 1 tệp tải xuống</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120043">
+        <item quantity="other">Đã tải %d tệp xuống</item>
+        <item quantity="one">Đã tải tệp xuống</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120044">
+        <item quantity="other">Đã chặn %d tệp tải xuống nguy hiểm</item>
+        <item quantity="one">Đã chặn tệp tải xuống nguy hiểm</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120045">
+        <item quantity="other">%d tệp tải xuống không thành công</item>
+        <item quantity="one">1 tệp tải xuống không thành công</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120046">
+        <item quantity="other">Đang tải %d tệp xuống…</item>
+        <item quantity="one">Đang tải tệp xuống…</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120047">
+        <item quantity="other">%d tệp đang chờ tải xuống</item>
+        <item quantity="one">1 tệp đang chờ tải xuống</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120048">
+        <item quantity="other">Đã tải %1$d tệp xuống</item>
+        <item quantity="one">Đã tải %1$d tệp xuống</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12004b">
+        <item quantity="other">%1$d nhóm thẻ không còn hoạt động</item>
+        <item quantity="one">%1$d nhóm thẻ không còn hoạt động.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12004c">
+        <item quantity="other">%d mục</item>
+        <item quantity="one">1 mục</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12004d">
+        <item quantity="other">%1$s thẻ ẩn danh sẽ đóng</item>
+        <item quantity="one">%1$s thẻ ẩn danh sẽ đóng</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12004e">
+        <item quantity="other">%1$s thẻ ẩn danh và %2$s thẻ khác sẽ đóng</item>
+        <item quantity="one">%1$s thẻ ẩn danh và %2$s thẻ khác sẽ đóng</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12004f">
+        <item quantity="other">%1$s và %2$s thẻ khác sẽ đóng</item>
+        <item quantity="one">%1$s và %2$s thẻ khác sẽ đóng</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120050">
+        <item quantity="other">%1$s thẻ ẩn danh</item>
+        <item quantity="one">%1$s thẻ ẩn danh</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120051">
+        <item quantity="other">%2$s thẻ, %1$s ẩn danh</item>
+        <item quantity="one">%1$s thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120052">
+        <item quantity="other">%d thẻ</item>
+        <item quantity="one">1 thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120053">
+        <item quantity="other">Đã chọn %1$s cửa sổ</item>
+        <item quantity="one">Đã chọn %1$s cửa sổ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120054">
+        <item quantity="other">Đóng %d cửa sổ ẩn danh</item>
+        <item quantity="one">Đóng 1 cửa sổ ẩn danh</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120055">
+        <item quantity="other">(%1$s bài đánh giá)</item>
+        <item quantity="one">(%1$s bài đánh giá)</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120056">
+        <item quantity="other">%1$s bài đánh giá trên Google</item>
+        <item quantity="one">%1$s bài đánh giá trên Google</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120057">
+        <item quantity="other">Di chuyển nhóm sang cửa sổ khác</item>
+        <item quantity="one">Di chuyển nhóm sang cửa sổ mới</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120058">
+        <item quantity="other">Di chuyển thẻ sang một cửa sổ khác</item>
+        <item quantity="one">Di chuyển thẻ sang cửa sổ mới</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120059">
+        <item quantity="other">Chuyển các thẻ sang trái</item>
+        <item quantity="one">Chuyển thẻ sang trái</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12005a">
+        <item quantity="other">Chuyển các thẻ sang phải</item>
+        <item quantity="one">Chuyển thẻ sang phải</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12005b">
+        <item quantity="other">Di chuyển các thẻ sang một cửa sổ khác</item>
+        <item quantity="one">Di chuyển các thẻ sang cửa sổ mới</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12005d">
+        <item quantity="other">Tắt tiếng các trang web</item>
+        <item quantity="one">Tắt tiếng trang web</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12005e">
+        <item quantity="other">%d ngày trước</item>
+        <item quantity="one">%d ngày trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12005f">
+        <item quantity="other">%d giờ trước</item>
+        <item quantity="one">%d giờ trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120060">
+        <item quantity="other">%d phút trước</item>
+        <item quantity="one">%d phút trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120061">
+        <item quantity="other">Hiện thông báo</item>
+        <item quantity="one">Hiện thông báo</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120062">
+        <item quantity="other">Có thể là thông báo rác (%d)</item>
+        <item quantity="one">Có thể là thông báo rác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120063">
+        <item quantity="other">Đã chọn %1$d</item>
+        <item quantity="one">Đã chọn %1$d</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120064">
+        <item quantity="other">%1$s trang web</item>
+        <item quantity="one">%1$s trang web</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120065">
+        <item quantity="other">Đang hiển thị %d/{TOTAL_COUNT</item>
+        <item quantity="one">Đang hiển thị 1/{TOTAL_COUNT</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120066">
+        <item quantity="other">Chrome sẽ tải trang của bạn khi sẵn sàng</item>
+        <item quantity="one">Chrome sẽ tải trang của bạn khi sẵn sàng</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120067">
+        <item quantity="other">Cookie sẽ bị chặn trở lại sau %d ngày nữa</item>
+        <item quantity="one">Chrome sẽ chặn cookie trở lại vào ngày mai</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120068">
+        <item quantity="other">Đã cho phép %1$s, %2$s và %3$s quyền khác</item>
+        <item quantity="one">Đã cho phép %1$s, %2$s và %3$s quyền khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120069">
+        <item quantity="other">Đã chặn %1$s, %2$s và %3$s quyền khác</item>
+        <item quantity="one">Đã chặn %1$s, %2$s và %3$s quyền khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12006a">
+        <item quantity="other">%1$s, %2$s và %3$s quyền khác</item>
+        <item quantity="one">%1$s, %2$s và %3$s quyền khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12006b">
+        <item quantity="other">%1$s… và %2$s tùy chọn khác</item>
+        <item quantity="one">%1$s… và %2$s tùy chọn khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12006c">
+        <item quantity="other">%1$s… và %2$s tùy chọn khác</item>
+        <item quantity="one">%1$s… và %2$s tùy chọn khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12006d">
+        <item quantity="other">%1$s… và %2$s tùy chọn khác</item>
+        <item quantity="one">%1$s… và %2$s tùy chọn khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12006e">
+        <item quantity="other">%1$s… và %2$s tùy chọn khác</item>
+        <item quantity="one">%1$s… và %2$s tùy chọn khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120070">
+        <item quantity="other">%d người muốn tham gia nhóm này</item>
+        <item quantity="one">%d người muốn tham gia nhóm này</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120071">
+        <item quantity="other">Ghim các thẻ</item>
+        <item quantity="one">Ghim thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120072">
+        <item quantity="other">Ưu đãi giảm giá trên các thẻ đang mở</item>
+        <item quantity="one">Ưu đãi giảm giá trên các thẻ đang mở</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120073">
+        <item quantity="other">+ %d trang web</item>
+        <item quantity="one">+ 1 trang web</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120074">
+        <item quantity="other">%d thẻ trên thiết bị này</item>
+        <item quantity="one">1 thẻ trên thiết bị này</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120075">
+        <item quantity="other">%1$d trang chưa đọc</item>
+        <item quantity="one">%1$d trang chưa đọc</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120076">
+        <item quantity="other">%1$s thẻ – %2$s</item>
+        <item quantity="one">%1$s thẻ – %2$s</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120077">
+        <item quantity="other">%1$s thẻ</item>
+        <item quantity="one">%1$s thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120078">
+        <item quantity="other">Khôi phục nhóm %1$s thẻ, màu %2$s, dưới dạng một nhóm thẻ mới trong nền.</item>
+        <item quantity="one">Khôi phục nhóm %1$s thẻ, màu %2$s, dưới dạng một nhóm thẻ mới trong nền.</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120079">
+        <item quantity="other">%1$s và %2$s thẻ khác</item>
+        <item quantity="one">%1$s và 1 thẻ khác</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12007a">
+        <item quantity="other">Xoá các thẻ khỏi nhóm</item>
+        <item quantity="one">Xoá thẻ khỏi nhóm</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12007b">
+        <item quantity="other">Mở %1$s thẻ</item>
+        <item quantity="one">Mở %1$s thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12007c">
+        <item quantity="other">%1$s thẻ, lần cập nhật gần đây nhất: %2$s</item>
+        <item quantity="one">%1$s thẻ, lần cập nhật gần đây nhất: %2$s</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12007d">
+        <item quantity="other">%d mật khẩu bị lộ</item>
+        <item quantity="one">1 mật khẩu bị lộ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12007e">
+        <item quantity="other">Đã kiểm tra %d ngày trước</item>
+        <item quantity="one">Đã kiểm tra 1 ngày trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12007f">
+        <item quantity="other">Đã kiểm tra %d giờ trước</item>
+        <item quantity="one">Đã kiểm tra 1 giờ trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120080">
+        <item quantity="other">Đã kiểm tra %d phút trước</item>
+        <item quantity="one">Đã kiểm tra 1 phút trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120081">
+        <item quantity="other">%d mật khẩu bị lộ trong Tài khoản Google của bạn</item>
+        <item quantity="one">1 mật khẩu bị lộ trong Tài khoản Google của bạn</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120082">
+        <item quantity="other">Bạn nên thay đổi ngay những mật khẩu này</item>
+        <item quantity="one">Bạn nên thay đổi ngay mật khẩu này</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120083">
+        <item quantity="other">Có %d mật khẩu bị lộ trên thiết bị này</item>
+        <item quantity="one">Có 1 mật khẩu bị lộ trên thiết bị này</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120084">
+        <item quantity="other">Đã xem xét các quyền của %d trang web</item>
+        <item quantity="one">Đã xem xét các quyền của 1 trang web</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120085">
+        <item quantity="other">Đã huỷ đăng ký nhận thông báo từ %d trang web</item>
+        <item quantity="one">Đã huỷ đăng ký nhận thông báo từ 1 trang web</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120086">
+        <item quantity="other">Bạn có thể ngăn các trang web này gửi thông báo trong tương lai</item>
+        <item quantity="one">Bạn có thể ngăn trang web này gửi thông báo trong tương lai</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120087">
+        <item quantity="other">Gần đây, có %d trang web đã gửi nhiều thông báo</item>
+        <item quantity="one">Gần đây, có 1 trang web đã gửi nhiều thông báo</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120088">
+        <item quantity="other">Khoảng %d thông báo mỗi ngày</item>
+        <item quantity="one">Khoảng 1 thông báo mỗi ngày</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120089">
+        <item quantity="other">%d mật khẩu bị lộ</item>
+        <item quantity="one">1 mật khẩu bị lộ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12008a">
+        <item quantity="other">Đã loại bỏ quyền của %d trang web</item>
+        <item quantity="one">Đã loại bỏ quyền của 1 trang web</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12008b">
+        <item quantity="other">Chrome đã phát hiện %d mật khẩu trùng lặp mà bạn có thể cải thiện</item>
+        <item quantity="one">Chrome đã phát hiện một mật khẩu trùng lặp mà bạn có thể cải thiện</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12008c">
+        <item quantity="other">Chrome đã ngăn các trang web gửi thông báo cho bạn do gần đây bạn không truy cập</item>
+        <item quantity="one">Chrome đã ngăn một trang web gửi thông báo cho bạn do gần đây bạn không truy cập</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12008d">
+        <item quantity="other">Chrome đã ngăn các trang web này gửi thông báo do nội dung rác hoặc nội dung lừa đảo</item>
+        <item quantity="one">Chrome đã ngăn trang web này gửi thông báo do nội dung rác hoặc nội dung lừa đảo</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12008e">
+        <item quantity="other">Chrome đã phát hiện %d mật khẩu yếu mà bạn có thể cải thiện</item>
+        <item quantity="one">Chrome đã phát hiện một mật khẩu yếu mà bạn có thể cải thiện</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12008f">
+        <item quantity="other">Đã chọn %d mục</item>
+        <item quantity="one">Đã chọn 1 mục</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120090">
+        <item quantity="other">Mức cường độ tín hiệu: %d vạch</item>
+        <item quantity="one">Mức cường độ tín hiệu: %d vạch</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120091">
+        <item quantity="other">Hết hạn sau %d ngày nữa</item>
+        <item quantity="one">Hết hạn ngày mai</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120092">
+        <item quantity="other">%1$d/%2$d sao</item>
+        <item quantity="one">%1$d/%2$d sao</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120093">
+        <item quantity="other">%1$d thẻ mới</item>
+        <item quantity="one">%1$d thẻ mới</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120094">
+        <item quantity="other">%1$d thẻ mới, đã đóng %2$d thẻ</item>
+        <item quantity="one">%1$d thẻ mới, đã đóng %2$d thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120095">
+        <item quantity="other">Đã đóng %2$d thẻ</item>
+        <item quantity="one">Đã đóng %2$d thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120096">
+        <item quantity="other">Thêm vào nhóm %1$s có %2$d thẻ</item>
+        <item quantity="one">Thêm vào nhóm %1$s có %2$d thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120097">
+        <item quantity="other">Mở %1$s có %2$d thẻ</item>
+        <item quantity="one">Mở %1$s có %2$d thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120098">
+        <item quantity="other">Tạo %d ngày trước</item>
+        <item quantity="one">Tạo %d ngày trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f120099">
+        <item quantity="other">Tạo %d giờ trước</item>
+        <item quantity="one">Tạo %d giờ trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12009a">
+        <item quantity="other">Tạo %d phút trước</item>
+        <item quantity="one">Tạo %d phút trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12009b">
+        <item quantity="other">Tạo %d tháng trước</item>
+        <item quantity="one">Tạo %d tháng trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12009c">
+        <item quantity="other">Tạo %d tuần trước</item>
+        <item quantity="one">Tạo %d tuần trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12009d">
+        <item quantity="other">Tạo %d năm trước</item>
+        <item quantity="one">Tạo %d năm trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12009e">
+        <item quantity="other">Cập nhật %d ngày trước</item>
+        <item quantity="one">Cập nhật %d ngày trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f12009f">
+        <item quantity="other">Cập nhật %d giờ trước</item>
+        <item quantity="one">Cập nhật %d giờ trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a0">
+        <item quantity="other">Cập nhật %d phút trước</item>
+        <item quantity="one">Cập nhật %d phút trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a1">
+        <item quantity="other">Cập nhật %d tháng trước</item>
+        <item quantity="one">Cập nhật %d tháng trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a2">
+        <item quantity="other">Cập nhật %d tuần trước</item>
+        <item quantity="one">Cập nhật %d tuần trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a3">
+        <item quantity="other">Cập nhật %d năm trước</item>
+        <item quantity="one">Cập nhật %d năm trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a4">
+        <item quantity="other">Thêm tối đa %1$d tệp, thẻ hoặc hình ảnh</item>
+        <item quantity="one">Thêm tối đa %1$d tệp, thẻ hoặc hình ảnh</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a5">
+        <item quantity="other">Đánh dấu các thẻ</item>
+        <item quantity="one">Đánh dấu thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a6">
+        <item quantity="other">Đóng các thẻ</item>
+        <item quantity="one">Đóng thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a7">
+        <item quantity="other">%1$d mục</item>
+        <item quantity="one">%1$d mục</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a8">
+        <item quantity="other">Ghim các thẻ</item>
+        <item quantity="one">Ghim thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200a9">
+        <item quantity="other">%1$d đường liên kết từ Chrome</item>
+        <item quantity="one">%1$d đường liên kết từ Chrome</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200aa">
+        <item quantity="other">Chia sẻ các thẻ</item>
+        <item quantity="one">Chia sẻ thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200ab">
+        <item quantity="other">Bỏ thẻ khỏi nhóm</item>
+        <item quantity="one">Bỏ thẻ khỏi nhóm</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200ac">
+        <item quantity="other">Bỏ ghim các thẻ</item>
+        <item quantity="one">Bỏ ghim thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200ad">
+        <item quantity="other">%d ngày trước</item>
+        <item quantity="one">Hôm qua</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200ae">
+        <item quantity="other">%d tháng trước</item>
+        <item quantity="one">%d tháng trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200af">
+        <item quantity="other">%d tuần trước</item>
+        <item quantity="one">%d tuần trước</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200b0">
+        <item quantity="other">Các mật khẩu mới cho trang web này</item>
+        <item quantity="one">Mật khẩu mới cho trang web này</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200b1">
+        <item quantity="other">%1$s, %2$d thẻ</item>
+        <item quantity="one">%1$s, %2$d thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200b2">
+        <item quantity="other">%1$d nhóm thẻ</item>
+        <item quantity="one">%1$d nhóm thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200b3">
+        <item quantity="other">Bật tiếng các trang web</item>
+        <item quantity="one">Bật tiếng trang web</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200b4">
+        <item quantity="other">Bỏ ghim các thẻ</item>
+        <item quantity="one">Bỏ ghim thẻ</item>
+    </plurals>
+    <plurals name="APKTOOL_DUMMYVAL_0x7f1200b5">
+        <item quantity="other">Thu phóng: %1$d%%</item>
+        <item quantity="one">Thu phóng</item>
+    </plurals>
+</resources>

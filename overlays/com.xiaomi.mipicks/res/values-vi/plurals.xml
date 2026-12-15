@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="a_hour_ago">
+        <item quantity="other">1 giờ trước</item>
+    </plurals>
+    <plurals name="accessibility_thumb_up">
+        <item quantity="other">%1$d lượt thích</item>
+    </plurals>
+    <plurals name="accessibility_update_all_btn">
+        <item quantity="other">Cập nhật %1$d ứng dụng</item>
+    </plurals>
+    <plurals name="age_restriction">
+        <item quantity="other">Đánh giá %1$d+</item>
+    </plurals>
+    <plurals name="app_detail_download_count">
+        <item quantity="other">%1$s tải xuống</item>
+    </plurals>
+    <plurals name="app_detail_sub_count">
+        <item quantity="other">%1$s đặt trước</item>
+    </plurals>
+    <plurals name="app_selected_recall_dialog">
+        <item quantity="other">Đã chọn %1$d ứng dụng</item>
+    </plurals>
+    <plurals name="btn_launch_with_count_down">
+        <item quantity="other">Mở (%d)</item>
+    </plurals>
+    <plurals name="check_in_accumulated_days">
+        <item quantity="other">Checked in %1$d days</item>
+    </plurals>
+    <plurals name="check_in_attendance_left_day_card_title">
+        <item quantity="other">Gift available in %1$d days</item>
+    </plurals>
+    <plurals name="check_in_day_count">
+        <item quantity="other">Day %1$d</item>
+    </plurals>
+    <plurals name="check_in_digits_left">
+        <item quantity="other">Enter %1$d more digits</item>
+    </plurals>
+    <plurals name="check_in_end_in_card_subtitle">
+        <item quantity="other">This event ends in %1$d days</item>
+    </plurals>
+    <plurals name="check_in_success_desc_more">
+        <item quantity="other">Check in %1$d more days to get a gift pack</item>
+    </plurals>
+    <plurals name="click_to_use_debug_mode">
+        <item quantity="other">Chuyển sang chế độ gỡ lỗi với %1$d bước</item>
+    </plurals>
+    <plurals name="collapse_update_apps_hint_v1">
+        <item quantity="other">Chạm để hiển thị tất cả %1$d ứng dụng</item>
+    </plurals>
+    <plurals name="comment_push_merged_message_desc_multiple">
+        <item quantity="other">Từ %1$d người, bao gồm @%2$s và @%3$s</item>
+    </plurals>
+    <plurals name="comment_push_merged_message_title">
+        <item quantity="other">Bạn có %1$d tin nhắn chưa đọc</item>
+    </plurals>
+    <plurals name="comment_v2_play_duration">
+        <item quantity="other">Played %1$d hrs</item>
+    </plurals>
+    <plurals name="comment_v2_title_count">
+        <item quantity="other">Reviews · %1$s</item>
+    </plurals>
+    <plurals name="count_selected_apps_title">
+        <item quantity="other">Đã chọn %d ứng dụng</item>
+    </plurals>
+    <plurals name="day">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <plurals name="delete_download_history_confirm">
+        <item quantity="other">Xóa %1$s mục?</item>
+    </plurals>
+    <plurals name="detail_comment_comment_limit_5">
+        <item quantity="other">Bình luận phải chứa ít nhất %1$d ký tự</item>
+    </plurals>
+    <plurals name="detail_comment_tip_max_num">
+        <item quantity="other">Đánh giá có thể chứa đến %1$d ký tự</item>
+    </plurals>
+    <plurals name="dialog_title_uninstall_multiple_app_new">
+        <item quantity="other">Gỡ cài đặt %1$d ứng dụng bao gồm %2$s?</item>
+    </plurals>
+    <plurals name="discount_countdown_desc_login">
+        <item quantity="other">Nhận giảm giá %1$s trong thời gian giới hạn. Có hiệu lực trong %2$d ngày.</item>
+    </plurals>
+    <plurals name="download_list_delete_all_confirm_message">
+        <item quantity="other">Xóa %1$d tải xuống bao gồm %2$s khỏi danh sách chờ tải xuống?</item>
+    </plurals>
+    <plurals name="end_in_day">
+        <item quantity="other">Kết thúc sau %1$d ngày</item>
+    </plurals>
+    <plurals name="essential_apps_prepare_download">
+        <item quantity="other">Đang tải xuống %d ứng dụng</item>
+    </plurals>
+    <plurals name="essential_card_updates_prompt_msg">
+        <item quantity="other">Có cập nhật khả dụng cho %d ứng dụng. &lt;font color=#0BAE73>Cập nhật ngay&lt;/font></item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Tua nhanh %d giây</item>
+        <item quantity="one">Tua nhanh %d giây</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Tua lại %d giây</item>
+        <item quantity="one">Tua lại %d giây</item>
+    </plurals>
+    <plurals name="free_space_notification_content">
+        <item quantity="other">Chúng tôi tìm thấy %1$d ứng dụng mà bạn đã lâu không sử dụng. Hãy xóa để giải phóng %2$s dung lượng.</item>
+    </plurals>
+    <plurals name="game_activity_end_date">
+        <item quantity="other">Kết thúc sau %d ngày</item>
+    </plurals>
+    <plurals name="game_count_down_time">
+        <item quantity="other">&lt;Data>Thời gian còn lại:&amp;#160;&amp;#160;&lt;font>&lt;b>&lt;big>&lt;xliff:g id=Hour example=15>%1$02d&lt;/xliff:g>:&lt;xliff:g id=Minute example=20>%2$02d&lt;/xliff:g>&lt;/big>&lt;/b>&lt;/font>&lt;/Data></item>
+    </plurals>
+    <plurals name="game_coupon_active">
+        <item quantity="other">Hiệu lực (%1$d)</item>
+    </plurals>
+    <plurals name="game_sub_list_online_sub_count">
+        <item quantity="other">%s đặt trước</item>
+    </plurals>
+    <plurals name="gh_detail_install_state_up_to_date_days">
+        <item quantity="other">Installed v%1$s (latest) · Last opened %2$d days ago</item>
+    </plurals>
+    <plurals name="gh_detail_install_state_up_to_date_hours">
+        <item quantity="other">Installed v%1$s (latest) · Last opened %2$d hrs ago</item>
+    </plurals>
+    <plurals name="gh_detail_install_state_up_to_date_minutes">
+        <item quantity="other">Installed v%1$s (latest) · Last opened %2$d mins ago</item>
+    </plurals>
+    <plurals name="gh_detail_install_state_update_available">
+        <item quantity="other">Installed v%1$s → Update available v%2$s · Not opened for %3$d days</item>
+    </plurals>
+    <plurals name="gh_detail_whats_new_missed_versions">
+        <item quantity="other">You missed %1$d versions</item>
+    </plurals>
+    <plurals name="guide_recommend_serval_apps_selected">
+        <item quantity="other">Đã chọn %1$d ứng dụng</item>
+    </plurals>
+    <plurals name="half_hour_ago">
+        <item quantity="other">Nửa giờ trước</item>
+    </plurals>
+    <plurals name="iap_get_point">
+        <item quantity="other">Đã nhận %1$d điểm</item>
+    </plurals>
+    <plurals name="iap_pin_err_re_input_count">
+        <item quantity="other">Mã PIN này không chính xác. Còn lại %d lần thử.</item>
+    </plurals>
+    <plurals name="iap_time_day_unit">
+        <item quantity="other">%s ngày</item>
+    </plurals>
+    <plurals name="iap_time_hour_unit">
+        <item quantity="other">%d giờ</item>
+    </plurals>
+    <plurals name="iap_time_minute_unit">
+        <item quantity="other">%d phút</item>
+    </plurals>
+    <plurals name="iap_time_seconds_unit">
+        <item quantity="other">%d giây</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">Trong 1 giờ</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">Trong nửa giờ</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Tức thì</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">trong %d phút</item>
+    </plurals>
+    <plurals name="infrequently_used_apps_desc">
+        <item quantity="other">%d ứng dụng ít được sử dụng</item>
+    </plurals>
+    <plurals name="install_all_description">
+        <item quantity="other">Vẫn cài đặt %1$s ứng dụng bao gồm %2$s?</item>
+    </plurals>
+    <plurals name="install_on_data_description">
+        <item quantity="other">Tải xuống ứng dụng bằng dữ liệu di động có thể phát sinh thêm phí. Vẫn tải xuống %1$s ứng dụng bao gồm %2$s?</item>
+    </plurals>
+    <plurals name="install_on_metered_wifi_description">
+        <item quantity="other">Bạn đã kết nối với điểm phát sóng Wi-Fi. Tải xuống ứng dụng có thể phát sinh phí dữ liệu bổ sung trên thiết bị đã kết nối. Vẫn tải xuống %1$s ứng dụng bao gồm %2$s?</item>
+    </plurals>
+    <plurals name="items_selected">
+        <item quantity="other">Đã chọn %1$s mục</item>
+    </plurals>
+    <plurals name="member_centre_birthday_toast">
+        <item quantity="other">Có thể chỉnh sửa %1$d lần một năm. Chỉnh sửa khả dụng tiếp theo: %2$s.</item>
+    </plurals>
+    <plurals name="member_centre_confirm_birthday_notes">
+        <item quantity="other">Chỉ có thể chỉnh sửa %1$d lần một năm</item>
+    </plurals>
+    <plurals name="member_centre_details_bottom_notes_new">
+        <item quantity="other">Chỉ hiển thị các đơn hàng trong %1$d tháng qua</item>
+    </plurals>
+    <plurals name="member_centre_unlock_score">
+        <item quantity="other">Chưa đạt được (%1$d điểm cần thiết để mở khóa)</item>
+    </plurals>
+    <plurals name="member_countdown_desc_login">
+        <item quantity="other">Kết thúc sau %1$d ngày</item>
+    </plurals>
+    <plurals name="mi_protect_dialog_manual_inspect_desc">
+        <item quantity="other">Chúng tôi thực hiện %d kiểm tra việc tuân thủ thủ công trên hầu hết các ứng dụng phổ biến</item>
+    </plurals>
+    <plurals name="mi_stars_reward_desc">
+        <item quantity="other">&lt;Data>Bạn đã nhận được &lt;font color=#FF5B29>&lt;xliff:g id=STARS_AMOUNT example=100>%d&lt;/xliff:g>&lt;/font> điểm. Bạn có thể đổi lấy thứ gì đó bạn thích.&lt;/Data></item>
+    </plurals>
+    <plurals name="mine_uninstall_desc">
+        <item quantity="other">%1$d ứng dụng đã không được sử dụng trong %2$d ngày</item>
+    </plurals>
+    <plurals name="mini_card_gp_num_reviews">
+        <item quantity="other">%s nhận xét</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">Đã chọn %d mục</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d thông báo mới</item>
+        <item quantity="one">%d thông báo mới</item>
+    </plurals>
+    <plurals name="native_install_count">
+        <item quantity="other">%s tải xuống</item>
+    </plurals>
+    <plurals name="no_space_notification_multiple">
+        <item quantity="other">Không thể cài đặt %2$d ứng dụng, bao gồm %1$s. Chạm để xem.</item>
+    </plurals>
+    <plurals name="no_space_uncommon_app_count">
+        <item quantity="other">>%1$d ứng dụng ít được sử dụng</item>
+    </plurals>
+    <plurals name="no_space_unused_days_hint">
+        <item quantity="other">Không sử dụng trong %1$d ngày</item>
+    </plurals>
+    <plurals name="notif_apps_has_new_update">
+        <item quantity="other">Bạn có thể cập nhật &lt;font color=#ff5f32>&lt;xliff:g id=app_count>%d&lt;/xliff:g>&lt;/font> ứng dụng</item>
+    </plurals>
+    <plurals name="notif_auto_update_title">
+        <item quantity="other">Đã cập nhật %1$d ứng dụng qua Wi-Fi</item>
+    </plurals>
+    <plurals name="notif_has_new_update_test1">
+        <item quantity="other">&lt;font color=#ff5f32>&lt;xliff:g id=user_percent>%1$s&lt;/xliff:g>&lt;/font> người dùng đã cập nhật &lt;font color=#ff5f32>&lt;xliff:g id=app_count>%2$d&lt;/xliff:g>&lt;/font> ứng dụng này</item>
+    </plurals>
+    <plurals name="notification_installing">
+        <item quantity="other">Đang cài đặt %1$s ứng dụng</item>
+    </plurals>
+    <plurals name="notification_new_update_with_important_apps">
+        <item quantity="other">Cập nhật khả dụng cho &lt;font color=#ff5f32>&lt;xliff:g id=app_count>%2$d&lt;/xliff:g>&lt;/font> ứng dụng bao gồm &lt;font color=#ff5f32>&lt;xliff:g id=app_name>%1$s&lt;/xliff:g>&lt;/font></item>
+    </plurals>
+    <plurals name="notification_new_update_without_important_apps">
+        <item quantity="other">Cập nhật khả dụng cho &lt;font color=#ff5f32>&lt;xliff:g id=app_count>%1$d&lt;/xliff:g>&lt;/font> ứng dụng</item>
+    </plurals>
+    <plurals name="num_minutes_ago">
+        <item quantity="other">%d phút trước</item>
+    </plurals>
+    <plurals name="plurals_geted_count">
+        <item quantity="other">Claimed by %1$d people</item>
+    </plurals>
+    <plurals name="profile_iap_guide_card_clock">
+        <item quantity="other">Còn lại %1$d ngày</item>
+    </plurals>
+    <plurals name="recharge_limit">
+        <item quantity="other">Only %1$d available</item>
+    </plurals>
+    <plurals name="today_voted_text_bottom">
+        <item quantity="other">Bình chọn đã đóng. %1$d người đã bình chọn.</item>
+    </plurals>
+    <plurals name="today_voting_text_bottom_1">
+        <item quantity="other">"%1$d người đã bình chọn. "</item>
+    </plurals>
+    <plurals name="today_voting_text_bottom_2">
+        <item quantity="other">Kết quả sẽ được thông báo sau %1$d giờ.</item>
+    </plurals>
+    <plurals name="update_notification_bubble_text">
+        <item quantity="other">%1$d cập nhật</item>
+    </plurals>
+    <plurals name="update_on_data_description">
+        <item quantity="other">Cập nhật ứng dụng bằng dữ liệu di động có thể phát sinh thêm phí. Vẫn cập nhật %1$s ứng dụng bao gồm %2$s?</item>
+    </plurals>
+    <plurals name="update_on_metered_wifi_description">
+        <item quantity="other">Bạn đã kết nối với điểm phát sóng Wi-Fi. Cập nhật ứng dụng có thể phát sinh phí dữ liệu bổ sung cho thiết bị bạn đã kết nối. Vẫn cập nhật %1$s ứng dụng bao gồm %2$s?</item>
+    </plurals>
+    <plurals name="update_time_relative_to_today">
+        <item quantity="other">%1$d ngày trước</item>
+    </plurals>
+    <plurals name="updates_empty_for_regular_apps">
+        <item quantity="other">Tất cả các ứng dụng không phải hệ thống đều đã được cập nhật. Có cập nhật khả dụng cho &lt;font color=#0BAE73>&lt;xliff:g id=update_count>%d&lt;/xliff:g>&lt;/font> ứng dụng hệ thống.</item>
+    </plurals>
+    <plurals name="updates_empty_for_system_apps">
+        <item quantity="other">Tất cả các ứng dụng hệ thống đều đã được cập nhật. Có cập nhật khả dụng cho &lt;font color=#0BAE73>&lt;xliff:g id=update_count>%d&lt;/xliff:g>&lt;/font> ứng dụng không phải hệ thống.</item>
+    </plurals>
+    <plurals name="upgrade_all_description">
+        <item quantity="other">Cập nhật %1$s ứng dụng bao gồm %2$s?</item>
+    </plurals>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="in_progress">Đang thực hiện</string>
+    <string name="indeterminate">Đã kiểm tra một phần</string>
+    <string name="not_selected">Chưa chọn</string>
+    <string name="selected">Đã chọn</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+</resources>
