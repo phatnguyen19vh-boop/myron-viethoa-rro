@@ -160,7 +160,7 @@ jobs:
           rm -rf work_ext mnt_tmp raw_tmp
           echo "[DONE] Đã giải mã xong $(ls -1 raw_cn | wc -l) gói APK."
 
-      - name: 4. Lọc dòng độc quyền & Dịch chuẩn HyperOS (Timeout cứng 15s)
+      - name: 4. Lọc dòng độc quyền & Dịch chuẩn HyperOS
         if: steps.check.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -172,18 +172,37 @@ jobs:
           import xml.etree.ElementTree as ET
           from deep_translator import GoogleTranslator
 
-          # Ép timeout cứng 15 giây cho mọi socket & requests để chống treo vĩnh viễn
           socket.setdefaulttimeout(15)
           _orig_send = requests.Session.send
           def _timed_send(self, request, **kwargs):
               if kwargs.get("timeout") is None:
-                  kwargs["timeout"] = 15
+                  kwargs["timeout"] = 25
               return _orig_send(self, request, **kwargs)
           requests.Session.send = _timed_send
 
           GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
           FORCE_RETRANS = os.environ.get("FORCE_INPUT", "false").lower() == "true"
           REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
+
+          # Bỏ qua các app rác nội địa Trung Quốc để tiết kiệm quota và tránh vỡ JSON
+          SKIP_PACKAGES = {
+              "com.android.browser",
+              "com.miui.video",
+              "com.xiaomi.market",
+              "com.xiaomi.gamecenter",
+              "com.miui.player",
+              "com.xiaomi.shop",
+              "com.miui.virtualsim",
+              "com.miui.newmidrive",
+              "com.xiaomi.vipaccount",
+              "com.xiaomi.payment",
+              "com.mipay.wallet",
+              "com.miui.huanji",
+              "com.miui.yellowpage",
+              "com.miui.contentcatcher",
+              "com.miui.voiceassist",
+          }
+
           SKIP_PREFIXES = (
               "abc_", "m3_", "material_", "androidx_", "common_google_",
               "exo_", "gm3_", "sud_", "suw_", "preference_", "status_bar_notification_"
@@ -236,6 +255,10 @@ jobs:
               s = txt.strip()
               return s.startswith(("@miui:", "@*", "@com.miui")) or bool(REF_RE.match(s))
 
+          def sanitize_vi_output(txt):
+              s = str(txt).strip().replace("\r\n", "\\n").replace("\n", "\\n")
+              return re.sub(r"(?<!\\)'", r"\'", s)
+
           def protect_placeholders(text):
               tokens = []
               def repl(m):
@@ -263,37 +286,58 @@ jobs:
                   text = re.sub(pat, rep, text)
               if text and text[0].islower():
                   text = text[0].upper() + text[1:]
-              return re.sub(r"(?<!\\)'", r"\'", text)
+              return sanitize_vi_output(text)
+
+          def _call_gemini_chunk(url, sub_items):
+              batch = [{"k": k, "zh": zh} for k, zh in sub_items]
+              prompt = (
+                  "Bạn là chuyên gia Việt hóa ROM Xiaomi HyperOS (Android). "
+                  "Dịch danh sách JSON sau từ tiếng Trung sang tiếng Việt chuẩn ngôn ngữ giao diện hệ thống Xiaomi Global "
+                  "(开启=Bật, 关闭=Tắt, 桌面=Màn hình chính, 小窗=Cửa sổ nổi, 息屏显示=Màn hình luôn bật, 后台=chạy ngầm, 刷新率=Tần số quét). "
+                  "Dựa vào khóa 'k' để chọn đúng ngữ cảnh tiêu đề, nút bấm hoặc mô tả. "
+                  "BẮT BUỘC: Giữ nguyên 100% biến %s, %d, %1$s, \\n và thẻ HTML. "
+                  "Chỉ trả về mảng JSON hợp lệ dạng [{\"k\": \"...\", \"vi\": \"...\"}], không giải thích.\n\n"
+                  + json.dumps(batch, ensure_ascii=False)
+              )
+              resp = requests.post(
+                  url,
+                  json={
+                      "contents": [{"parts": [{"text": prompt}]}],
+                      "generationConfig": {
+                          "temperature": 0.1,
+                          "maxOutputTokens": 8192,
+                          "responseMimeType": "application/json",
+                      },
+                  },
+                  timeout=45,
+              )
+              resp.raise_for_status()
+              raw_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+              parsed = json.loads(raw_out)
+              out = {}
+              for obj in parsed:
+                  if isinstance(obj, dict) and "k" in obj and "vi" in obj:
+                      out[obj["k"]] = sanitize_vi_output(obj["vi"])
+              return out
 
           def translate_batch_gemini(items):
               res = {}
-              CHUNK = 50
+              CHUNK = 25
               url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_KEY}"
               for i in range(0, len(items), CHUNK):
-                  batch = [{"k": k, "zh": zh} for k, zh in items[i:i+CHUNK]]
-                  prompt = (
-                      "Bạn là chuyên gia Việt hóa ROM Xiaomi HyperOS (Android). "
-                      "Dịch danh sách JSON sau từ tiếng Trung sang tiếng Việt chuẩn ngôn ngữ giao diện hệ thống Xiaomi Global "
-                      "(开启=Bật, 关闭=Tắt, 桌面=Màn hình chính, 小窗=Cửa sổ nổi, 息屏显示=Màn hình luôn bật, 后台=chạy ngầm, 刷新率=Tần số quét). "
-                      "Dựa vào khóa 'k' để chọn đúng ngữ cảnh tiêu đề, nút bấm hoặc mô tả. "
-                      "BẮT BUỘC: Giữ nguyên 100% biến %s, %d, %1$s, \\n và thẻ HTML. "
-                      "Chỉ trả về mảng JSON dạng [{\"k\": \"...\", \"vi\": \"...\"}], không giải thích.\n\n"
-                      + json.dumps(batch, ensure_ascii=False)
-                  )
-                  resp = requests.post(
-                      url,
-                      json={
-                          "contents": [{"parts": [{"text": prompt}]}],
-                          "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
-                      },
-                      timeout=30,
-                  )
-                  resp.raise_for_status()
-                  raw_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                  for obj in json.loads(raw_out):
-                      if "k" in obj and "vi" in obj:
-                          res[obj["k"]] = re.sub(r"(?<!\\)'", r"\'", str(obj["vi"]).strip())
-                  time.sleep(2)
+                  sub = items[i:i+CHUNK]
+                  try:
+                      res.update(_call_gemini_chunk(url, sub))
+                      time.sleep(2.5)
+                  except Exception as e:
+                      print(f"[WARN] Lô {i//CHUNK + 1} lỗi ({e}), tự bẻ nhỏ thành 5 câu/lần...")
+                      for j in range(0, len(sub), 5):
+                          mini = sub[j:j+5]
+                          try:
+                              res.update(_call_gemini_chunk(url, mini))
+                              time.sleep(2.5)
+                          except Exception as e2:
+                              print(f"[SKIP] Bỏ qua 5 câu lỗi cú pháp: {e2}")
               return res
 
           def translate_batch_glossary(items):
@@ -314,7 +358,7 @@ jobs:
               fail_streak = 0
               for i in range(0, len(to_api), CHUNK):
                   if fail_streak >= 3:
-                      print("[WARN] Google Translate đang giới hạn IP, lưu tạm các câu đã dịch xong.")
+                      print("[WARN] Google Translate đang giới hạn IP, dừng dịch máy.")
                       break
                   batch = to_api[i:i+CHUNK]
                   joined = "\n".join(f"@{idx}@ {x[1]}" for idx, x in enumerate(batch))
@@ -329,13 +373,16 @@ jobs:
                           continue
                   except Exception as e:
                       fail_streak += 1
-                      print(f"[WARN] Lô {i//CHUNK + 1} lỗi/timeout ({e}), bỏ qua nhanh...")
+                      print(f"[WARN] Lô {i//CHUNK + 1} lỗi ({e})...")
                       time.sleep(2)
               return res
 
-          print(f"[MODE] Chế độ dịch: {'Gemini AI' if GEMINI_KEY else 'Từ điển HyperOS (Lô 30 câu + Timeout 15s)'}")
+          print(f"[MODE] Chế độ dịch: {'Gemini AI (Lô 25 câu + Tự bẻ nhỏ)' if GEMINI_KEY else 'Từ điển HyperOS'}")
 
           for pkg in sorted(os.listdir("raw_cn")):
+              if pkg in SKIP_PACKAGES:
+                  print(f"[SKIP-APP] Bỏ qua app rác nội địa: {pkg}")
+                  continue
               val_dir = os.path.join("raw_cn", pkg, "res", "values")
               if not os.path.isdir(val_dir):
                   continue
@@ -436,11 +483,7 @@ jobs:
               if pending:
                   print(f"[DỊCH] {pkg}: {len(pending)} câu...")
                   if GEMINI_KEY:
-                      try:
-                          cached_cn.update(translate_batch_gemini(pending))
-                      except Exception as e:
-                          print(f"[WARN] Gemini lỗi ({e}), chuyển sang Từ điển HyperOS...")
-                          cached_cn.update(translate_batch_glossary(pending))
+                      cached_cn.update(translate_batch_gemini(pending))
                   else:
                       cached_cn.update(translate_batch_glossary(pending))
 
