@@ -17,8 +17,10 @@ jobs:
   build-rro:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout latest main branch
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Android Build-Tools & Frameworks
         run: |
@@ -42,7 +44,7 @@ jobs:
           keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
           python3 - << 'EOF'
-          import os, re, glob, subprocess, textwrap
+          import os, re, glob, shutil, subprocess, textwrap
           import xml.etree.ElementTree as ET
 
           BUILD_TOOLS = os.environ["BUILD_TOOLS"]
@@ -78,6 +80,7 @@ jobs:
           built_total = 0
           for src_root, tag, priority in [("overlays", "global", "999"), ("overlays-cn", "cn", "900")]:
               if not os.path.isdir(src_root):
+                  print(f"[SKIP] Không thấy thư mục {src_root}/")
                   continue
               for pkg in sorted(os.listdir(src_root)):
                   res_dir = os.path.join(src_root, pkg, "res")
@@ -121,7 +124,6 @@ jobs:
 
                   dest = "out_sysui/system/product/overlay" if pkg in ("android", "com.android.systemui") else "out_apps/system/product/overlay"
                   os.makedirs(dest, exist_ok=True)
-                  import shutil
                   shutil.copy(signed_apk, dest)
                   built_total += 1
                   print(f"[OK] {signed_apk} ({str_count} strings, priority={priority})")
