@@ -1,0 +1,196 @@
+name: Fetch China ROM & Translate (overlays-cn)
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ép tải và dịch lại chuỗi CN dù chưa có bản mới"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      force:
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      updated:
+        description: "Trả về true nếu có bản cập nhật mới"
+        value: ${{ jobs.fetch.outputs.updated }}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Kiểm tra phiên bản China mới nhất
+        id: check
+        env:
+          FORCE_INPUT: ${{ inputs.force }}
+        run: |
+          pip3 install -q requests beautifulsoup4
+          python3 - << 'EOF'
+          import os, re, requests
+          from bs4 import BeautifulSoup
+
+          MIRROR = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com"
+          cur_ver = open("overlays-cn/.version").read().strip() if os.path.isfile("overlays-cn/.version") else ""
+          force = os.environ.get("FORCE_INPUT", "false").lower() == "true"
+
+          latest_ver, zip_url = "", ""
+          try:
+              html = requests.get("https://xmfirmwareupdater.com/archive/hyperos/myron/", timeout=25).text
+              soup = BeautifulSoup(html, "html.parser")
+              for row in soup.select("tr"):
+                  cols = [c.get_text(strip=True) for c in row.find_all("td")]
+                  if len(cols) >= 4 and cols[1] == "myron" and cols[3].startswith("OS4."):
+                      latest_ver = cols[3]
+                      break
+              if latest_ver:
+                  page = requests.get(f"https://xmfirmwareupdater.com/hyperos/myron/stable/{latest_ver}/", timeout=25).text
+                  m = re.search(r'(myron-ota_full-' + re.escape(latest_ver) + r'-[^\s"<]+\.zip)', page)
+                  if m:
+                      zip_url = f"{MIRROR}/{latest_ver}/{m.group(1)}"
+          except Exception as e:
+              print(f"[WARN] Lỗi tra cứu phiên bản CN: {e}")
+
+          should_run = bool(latest_ver and zip_url and (latest_ver != cur_ver or force))
+          print(f"CN hiện tại: {cur_ver or 'Chưa có'} | CN mới nhất: {latest_ver or 'Không rõ'} | Chạy: {should_run}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"should_run={'true' if should_run else 'false'}\n")
+              out.write(f"latest_ver={latest_ver}\n")
+              out.write(f"zip_url={zip_url}\n")
+          EOF
+
+      - name: Tải ROM CN, lọc dòng độc quyền và dịch vào overlays-cn
+        if: steps.check.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2 unzip openjdk-17-jdk wget
+          pip3 install -q deep-translator
+          wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
+          tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
+          wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
+
+          TARGET_APKS="framework-res.apk MiuiSystemUI.apk Settings.apk SecurityCenter.apk MiuiHome.apk PowerKeeper.apk InCallUI.apk Mms.apk"
+          mkdir -p work_ext raw_cn
+
+          aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}"
+          unzip -q rom.zip payload.bin -d work_ext/
+          rm -f rom.zip
+          ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
+          rm -f work_ext/payload.bin
+
+          for img in work_ext/imgs/*.img; do
+            mkdir -p mnt_tmp
+            sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
+            for apk in $TARGET_APKS; do
+              FOUND=$(find mnt_tmp -name "$apk" 2>/dev/null | head -n 1)
+              if [ -n "$FOUND" ]; then
+                java -jar apktool.jar d -f -s "$FOUND" -o "raw_cn/${apk%.apk}" >/dev/null 2>&1 || true
+              fi
+            done
+            sudo umount mnt_tmp
+          done
+          rm -rf work_ext mnt_tmp
+
+          python3 - << 'EOF'
+          import os, re, glob
+          import xml.etree.ElementTree as ET
+          from deep_translator import GoogleTranslator
+
+          translator = GoogleTranslator(source="zh-CN", target="vi")
+
+          def protect(text):
+              tokens = []
+              def repl(m):
+                  tokens.append(m.group(0))
+                  return f" __V{len(tokens)-1}__ "
+              return re.sub(r'(%\d+\$[sd]|%[sd]|\\n|\\t|<[^>]+>)', repl, text), tokens
+
+          def restore(text, tokens):
+              for i, t in enumerate(tokens):
+                  text = re.sub(rf'\s*__V{i}__\s*', t, text)
+              return re.sub(r"(?<!\\)'", r"\'", text).strip()
+
+          for folder in os.listdir("raw_cn"):
+              manifest = f"raw_cn/{folder}/AndroidManifest.xml"
+              cn_base = f"raw_cn/{folder}/res/values/strings.xml"
+              if not (os.path.isfile(manifest) and os.path.isfile(cn_base)):
+                  continue
+              pkg = ET.parse(manifest).getroot().attrib.get("package")
+              if not pkg:
+                  continue
+
+              existing_names = set()
+              for g_xml in glob.glob(f"overlays/{pkg}/res/values-vi/*.xml"):
+                  try:
+                      for el in ET.parse(g_xml).getroot().findall("string"):
+                          if el.attrib.get("name"):
+                              existing_names.add(el.attrib["name"])
+                  except Exception:
+                      pass
+
+              cached_cn = {}
+              old_cn = f"overlays-cn/{pkg}/res/values-vi/strings.xml"
+              if os.path.isfile(old_cn):
+                  try:
+                      for el in ET.parse(old_cn).getroot().findall("string"):
+                          if el.attrib.get("name") and el.text:
+                              cached_cn[el.attrib["name"]] = el.text
+                  except Exception:
+                      pass
+
+              out_root = ET.Element("resources")
+              new_count, reused_count = 0, 0
+              for el in ET.parse(cn_base).getroot().findall("string"):
+                  name = el.attrib.get("name")
+                  if not name or name in existing_names or el.attrib.get("translatable") == "false" or not el.text:
+                      continue
+                  raw = el.text.strip()
+                  if raw.startswith(("@miui:", "@*", "@com.miui")):
+                      continue
+                  if name in cached_cn:
+                      sub = ET.SubElement(out_root, "string", name=name)
+                      sub.text = cached_cn[name]
+                      reused_count += 1
+                      continue
+                  if not re.search(r'[\u4e00-\u9fff]', raw):
+                      continue
+                  prot, toks = protect(raw)
+                  try:
+                      vi_txt = restore(translator.translate(prot), toks)
+                      sub = ET.SubElement(out_root, "string", name=name)
+                      sub.text = vi_txt
+                      new_count += 1
+                  except Exception:
+                      pass
+
+              if new_count + reused_count > 0:
+                  dst_dir = f"overlays-cn/{pkg}/res/values-vi"
+                  os.makedirs(dst_dir, exist_ok=True)
+                  ET.indent(out_root, space="    ")
+                  ET.ElementTree(out_root).write(f"{dst_dir}/strings.xml", encoding="utf-8", xml_declaration=True)
+                  print(f"[CN] {pkg}: giữ lại {reused_count} câu cũ, dịch mới {new_count} câu")
+          EOF
+
+          mkdir -p overlays-cn
+          echo "${{ steps.check.outputs.latest_ver }}" > overlays-cn/.version
+
+      - name: Commit overlays-cn mới lên repo
+        if: steps.check.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
+          git add overlays-cn
+          git diff --staged --quiet || git commit -m "chore(cn): update overlays-cn to ${{ steps.check.outputs.latest_ver }}"
+          git push
