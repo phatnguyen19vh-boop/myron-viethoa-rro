@@ -48,7 +48,6 @@ jobs:
 
           candidates = []
 
-          # Nguồn 1: Feed YAML chính thức (data/latest.yml) từ XiaomiFirmwareUpdater
           try:
               r = requests.get(
                   "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml",
@@ -68,7 +67,6 @@ jobs:
           except Exception as e:
               print(f"[INFO] Nguồn 1 (YAML) chưa lấy được: {e}")
 
-          # Nguồn 2 (Dự phòng): Feed RSS myron.xml trên GitHub
           if not candidates:
               try:
                   r = requests.get(
@@ -363,14 +361,14 @@ jobs:
           echo "${{ steps.check.outputs.latest_ver }}" > overlays-cn/.version
 
       - name: Commit overlays-cn mới lên repo
-     if: steps.check.outputs.should_run == 'true'
-     run: |
-       rm -rf raw_cn apktool.jar payload-dumper-go*
-       git config user.name "github-actions[bot]"
-       git config user.email "github-actions[bot]@users.noreply.github.com"
-       git add overlays-cn
-       git diff --staged --quiet || git commit -m "chore(cn): update overlays-cn to ${{ steps.check.outputs.latest_ver }}"
-       for i in 1 2 3; do
-         git pull --rebase --autostash origin main && git push && break
-         sleep 3
-       done
+        if: steps.check.outputs.should_run == 'true'
+        run: |
+          rm -rf raw_cn apktool.jar payload-dumper-go*
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add overlays-cn
+          git diff --staged --quiet || git commit -m "chore(cn): update overlays-cn to ${{ steps.check.outputs.latest_ver }}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 3
+          done
