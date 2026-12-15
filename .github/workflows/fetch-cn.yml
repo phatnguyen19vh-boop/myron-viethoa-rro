@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Ép tải và dịch lại chuỗi CN dù chưa có bản mới"
+        description: "Ép tải và dịch lại toàn bộ chuỗi CN theo từ điển mới"
         type: boolean
         default: false
   workflow_call:
@@ -46,7 +46,7 @@ jobs:
 
           latest_ver, zip_url = "", ""
 
-          # Nguồn 1: Feed JSON chính thức của XiaomiFirmwareUpdater trên GitHub
+          # Nguồn 1: Feed JSON chính thức của XiaomiFirmwareUpdater
           try:
               data = requests.get(
                   "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/stable_recovery/stable_recovery.json",
@@ -62,7 +62,7 @@ jobs:
           except Exception as e:
               print(f"[INFO] Nguồn 1 (JSON) chưa lấy được: {e}")
 
-          # Nguồn 2 (Dự phòng): Bắt thẳng mã XPMCNXM trên trang thiết bị xmfirmwareupdater
+          # Nguồn 2 (Dự phòng): Quét trực tiếp mã XPMCNXM
           if not (latest_ver and zip_url):
               try:
                   html = requests.get("https://xmfirmwareupdater.com/hyperos/myron/", headers=HEADERS, timeout=25).text
@@ -81,7 +81,7 @@ jobs:
               sys.exit(1)
 
           should_run = (latest_ver != cur_ver) or force
-          print(f"CN hiện tại: {cur_ver or 'Chưa có'} | CN mới nhất: {latest_ver} | Link: {zip_url} | Chạy: {should_run}")
+          print(f"CN hiện tại: {cur_ver or 'Chưa có'} | CN mới nhất: {latest_ver} | Chạy: {should_run}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"should_run={'true' if should_run else 'false'}\n")
@@ -89,12 +89,15 @@ jobs:
               out.write(f"zip_url={zip_url}\n")
           EOF
 
-      - name: Tải ROM CN, lọc dòng độc quyền và dịch vào overlays-cn
+      - name: Tải ROM CN, lọc dòng độc quyền và dịch chuẩn ngôn ngữ HyperOS
         if: steps.check.outputs.should_run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_INPUT: ${{ inputs.force }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq aria2 unzip openjdk-17-jdk wget
-          pip3 install -q deep-translator
+          pip3 install -q deep-translator requests
           wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
           wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
@@ -122,23 +125,152 @@ jobs:
           rm -rf work_ext mnt_tmp
 
           python3 - << 'EOF'
-          import os, re, glob
+          import os, re, glob, json, time, requests
           import xml.etree.ElementTree as ET
           from deep_translator import GoogleTranslator
 
-          translator = GoogleTranslator(source="zh-CN", target="vi")
+          GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+          FORCE_RETRANS = os.environ.get("FORCE_INPUT", "false").lower() == "true"
+          gt = GoogleTranslator(source="zh-CN", target="vi")
 
-          def protect(text):
+          # Bộ từ điển thuật ngữ chuẩn giao diện Xiaomi HyperOS tiếng Việt
+          HYPEROS_GLOSSARY = [
+              ("息屏显示", "Màn hình luôn bật"),
+              ("万象息屏", "Màn hình luôn bật"),
+              ("控制中心", "Trung tâm điều khiển"),
+              ("通知栏", "Thanh thông báo"),
+              ("状态栏", "Thanh trạng thái"),
+              ("桌面", "Màn hình chính"),
+              ("自由窗口", "Cửa sổ nổi"),
+              ("悬浮窗", "cửa sổ nổi"),
+              ("小窗", "Cửa sổ nổi"),
+              ("应用双开", "Ứng dụng kép"),
+              ("应用锁", "Khóa ứng dụng"),
+              ("手机管家", "Bảo mật"),
+              ("超级省电", "Siêu tiết kiệm pin"),
+              ("省电模式", "Tiết kiệm pin"),
+              ("后台运行", "chạy ngầm"),
+              ("后台", "chạy ngầm"),
+              ("刷新率", "Tần số quét"),
+              ("内存扩展", "Mở rộng bộ nhớ"),
+              ("无障碍", "Hỗ trợ tiếp cận"),
+              ("开发者选项", "Tùy chọn nhà phát triển"),
+              ("移动流量", "dữ liệu di động"),
+              ("流量", "dữ liệu di động"),
+              ("个人热点", "Điểm phát sóng cá nhân"),
+              ("热点", "Điểm phát sóng"),
+              ("自启动", "Tự khởi chạy"),
+              ("护眼模式", "Chế độ đọc sách"),
+              ("深色模式", "Chế độ tối"),
+              ("深色主题", "Chế độ tối"),
+              ("浅色模式", "Chế độ sáng"),
+              ("全面屏", "Tràn viền"),
+              ("人脸解锁", "Mở khóa bằng khuôn mặt"),
+              ("小爱同学", "XiaoAi"),
+              ("传送门", "Cổng thông tin"),
+              ("权限", "quyền"),
+          ]
+
+          EXACT_UI_MAP = {
+              "开启": "Bật", "关闭": "Tắt", "确定": "OK", "取消": "Hủy",
+              "完成": "Xong", "下一步": "Tiếp theo", "返回": "Quay lại",
+              "设置": "Cài đặt", "权限": "Quyền", "允许": "Cho phép", "拒绝": "Từ chối"
+          }
+
+          def protect_placeholders(text):
               tokens = []
               def repl(m):
                   tokens.append(m.group(0))
-                  return f" __V{len(tokens)-1}__ "
+                  return f" [[V{len(tokens)-1}]] "
               return re.sub(r'(%\d+\$[sd]|%[sd]|\\n|\\t|<[^>]+>)', repl, text), tokens
 
-          def restore(text, tokens):
+          def restore_and_polish_ui(text, tokens):
               for i, t in enumerate(tokens):
-                  text = re.sub(rf'\s*__V{i}__\s*', t, text)
-              return re.sub(r"(?<!\\)'", r"\'", text).strip()
+                  text = re.sub(rf'\s*\[\[V{i}\]\]\s*', t, text)
+              text = text.strip()
+              ui_fixes = [
+                  (r'^Mở ra\b', 'Bật'),
+                  (r'^Mở\b(?=\s+(?:tính năng|chế độ|quyền|Bluetooth|Wi-Fi|GPS|vị trí|điểm phát sóng|thông báo|tự động))', 'Bật'),
+                  (r'^Đóng cửa\b', 'Tắt'),
+                  (r'^Đóng\b(?=\s+(?:tính năng|chế độ|quyền|Bluetooth|Wi-Fi|GPS|vị trí|điểm phát sóng|thông báo|tự động))', 'Tắt'),
+                  (r'\bSự cho phép\b', 'Quyền'),
+                  (r'\bsự cho phép\b', 'quyền'),
+                  (r'\bMáy tính để bàn\b', 'Màn hình chính'),
+                  (r'\bmáy tính để bàn\b', 'màn hình chính'),
+                  (r'\bTỷ lệ làm mới\b', 'Tần số quét'),
+                  (r'\btỷ lệ làm mới\b', 'tần số quét'),
+              ]
+              for pat, rep in ui_fixes:
+                  text = re.sub(pat, rep, text)
+              if text and text[0].islower():
+                  text = text[0].upper() + text[1:]
+              return re.sub(r"(?<!\\)'", r"\'", text)
+
+          def translate_batch_gemini(items):
+              res = {}
+              CHUNK = 40
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_KEY}"
+              for i in range(0, len(items), CHUNK):
+                  batch = [{"k": k, "zh": zh} for k, zh in items[i:i+CHUNK]]
+                  prompt = (
+                      "Bạn là chuyên gia Việt hóa ROM Xiaomi HyperOS (Android). "
+                      "Dịch danh sách JSON sau từ tiếng Trung sang tiếng Việt chuẩn ngôn ngữ giao diện hệ thống Xiaomi Global "
+                      "(开启=Bật, 关闭=Tắt, 桌面=Màn hình chính, 小窗=Cửa sổ nổi, 息屏显示=Màn hình luôn bật, 后台=chạy ngầm, 刷新率=Tần số quét). "
+                      "Dựa vào khóa 'k' (tên resource Android) để chọn đúng ngữ cảnh tiêu đề, nút bấm hoặc mô tả. "
+                      "BẮT BUỘC: Giữ nguyên 100% biến %s, %d, %1$s, \\n và thẻ HTML. "
+                      "Chỉ trả về mảng JSON dạng [{\"k\": \"...\", \"vi\": \"...\"}], không giải thích.\n\n"
+                      + json.dumps(batch, ensure_ascii=False)
+                  )
+                  resp = requests.post(
+                      url,
+                      json={
+                          "contents": [{"parts": [{"text": prompt}]}],
+                          "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
+                      },
+                      timeout=60,
+                  )
+                  resp.raise_for_status()
+                  raw_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                  for obj in json.loads(raw_out):
+                      if "k" in obj and "vi" in obj:
+                          res[obj["k"]] = re.sub(r"(?<!\\)'", r"\'", str(obj["vi"]).strip())
+                  time.sleep(4) # Giữ nhịp an toàn dưới giới hạn RPM miễn phí
+              return res
+
+          def translate_batch_glossary(items):
+              res = {}
+              to_api = []
+              for name, zh in items:
+                  if zh in EXACT_UI_MAP:
+                      res[name] = EXACT_UI_MAP[zh]
+                  else:
+                      pre = zh
+                      for cn_term, vi_term in HYPEROS_GLOSSARY:
+                          pre = pre.replace(cn_term, f" {vi_term} ")
+                      prot, toks = protect_placeholders(pre)
+                      to_api.append((name, prot, toks))
+
+              CHUNK = 20
+              for i in range(0, len(to_api), CHUNK):
+                  batch = to_api[i:i+CHUNK]
+                  joined = "\n###\n".join(x[1] for x in batch)
+                  try:
+                      out_lines = gt.translate(joined).split("###")
+                      if len(out_lines) == len(batch):
+                          for (name, _, toks), vi_raw in zip(batch, out_lines):
+                              res[name] = restore_and_polish_ui(vi_raw, toks)
+                          time.sleep(0.5)
+                          continue
+                  except Exception:
+                      pass
+                  for name, prot, toks in batch:
+                      try:
+                          res[name] = restore_and_polish_ui(gt.translate(prot), toks)
+                      except Exception:
+                          pass
+              return res
+
+          print(f"[MODE] Chế độ dịch: {'Gemini AI + Ngữ cảnh Resource' if GEMINI_KEY else 'Từ điển HyperOS + Chuẩn hóa UI'}")
 
           for folder in os.listdir("raw_cn"):
               manifest = f"raw_cn/{folder}/AndroidManifest.xml"
@@ -160,7 +292,7 @@ jobs:
 
               cached_cn = {}
               old_cn = f"overlays-cn/{pkg}/res/values-vi/strings.xml"
-              if os.path.isfile(old_cn):
+              if not FORCE_RETRANS and os.path.isfile(old_cn):
                   try:
                       for el in ET.parse(old_cn).getroot().findall("string"):
                           if el.attrib.get("name") and el.text:
@@ -168,8 +300,9 @@ jobs:
                   except Exception:
                       pass
 
-              out_root = ET.Element("resources")
-              new_count, reused_count = 0, 0
+              pending_items = []
+              final_entries = []
+
               for el in ET.parse(cn_base).getroot().findall("string"):
                   name = el.attrib.get("name")
                   if not name or name in existing_names or el.attrib.get("translatable") == "false" or not el.text:
@@ -178,27 +311,37 @@ jobs:
                   if raw.startswith(("@miui:", "@*", "@com.miui")):
                       continue
                   if name in cached_cn:
-                      sub = ET.SubElement(out_root, "string", name=name)
-                      sub.text = cached_cn[name]
-                      reused_count += 1
+                      final_entries.append((name, cached_cn[name]))
                       continue
                   if not re.search(r'[\u4e00-\u9fff]', raw):
                       continue
-                  prot, toks = protect(raw)
-                  try:
-                      vi_txt = restore(translator.translate(prot), toks)
+                  pending_items.append((name, raw))
+
+              translated_map = {}
+              if pending_items:
+                  if GEMINI_KEY:
+                      try:
+                          translated_map = translate_batch_gemini(pending_items)
+                      except Exception as e:
+                          print(f"[WARN] Gemini lỗi ({e}), chuyển sang Từ điển HyperOS...")
+                          translated_map = translate_batch_glossary(pending_items)
+                  else:
+                      translated_map = translate_batch_glossary(pending_items)
+
+              for name, _ in pending_items:
+                  if name in translated_map and translated_map[name]:
+                      final_entries.append((name, translated_map[name]))
+
+              if final_entries:
+                  out_root = ET.Element("resources")
+                  for name, vi_txt in final_entries:
                       sub = ET.SubElement(out_root, "string", name=name)
                       sub.text = vi_txt
-                      new_count += 1
-                  except Exception:
-                      pass
-
-              if new_count + reused_count > 0:
                   dst_dir = f"overlays-cn/{pkg}/res/values-vi"
                   os.makedirs(dst_dir, exist_ok=True)
                   ET.indent(out_root, space="    ")
                   ET.ElementTree(out_root).write(f"{dst_dir}/strings.xml", encoding="utf-8", xml_declaration=True)
-                  print(f"[CN] {pkg}: giữ lại {reused_count} câu cũ, dịch mới {new_count} câu")
+                  print(f"[CN] {pkg}: giữ {len(final_entries) - len(translated_map)} cũ, dịch chuẩn UI {len(translated_map)} câu mới")
           EOF
 
           mkdir -p overlays-cn
