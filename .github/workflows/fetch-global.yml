@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Kiểm tra phiên bản Global/TW mới nhất
         id: check
@@ -106,7 +108,7 @@ jobs:
               out.write(f"zip_url_alt={zip_url_alt}\n")
           EOF
 
-      - name: Tải và trích xuất vào overlays/<pkg>/res/values-vi
+      - name: Tải và trích xuất toàn bộ app hệ thống vào overlays
         if: steps.check.outputs.should_run == 'true'
         run: |
           sudo apt-get update -qq
@@ -115,42 +117,57 @@ jobs:
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
           wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
 
-          TARGET_APKS="framework-res.apk MiuiSystemUI.apk Settings.apk SecurityCenter.apk MiuiHome.apk PowerKeeper.apk InCallUI.apk Mms.apk"
-          mkdir -p work_ext raw_apks
+          BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
+          mkdir -p work_ext raw_apks raw_tmp
 
           aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
           unzip -q rom.zip payload.bin -d work_ext/
           rm -f rom.zip
-          ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
+          ./payload-dumper-go -p system,product,system_ext,mi_ext -o work_ext/imgs work_ext/payload.bin || \
+            ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
           rm -f work_ext/payload.bin
 
-          for img in work_ext/imgs/*.img; do
+          for part in system system_ext product mi_ext; do
+            img="work_ext/imgs/${part}.img"
+            [ -f "$img" ] || continue
             mkdir -p mnt_tmp
             sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
-            for apk in $TARGET_APKS; do
-              FOUND=$(find mnt_tmp -name "$apk" 2>/dev/null | head -n 1)
-              if [ -n "$FOUND" ]; then
-                java -jar apktool.jar d -f -s "$FOUND" -o "raw_apks/${apk%.apk}" >/dev/null 2>&1 || true
-              fi
+            find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null | while read -r apk; do
+              echo "$apk" | grep -qi "overlay" && continue
+              PKG=$("$BUILD_TOOLS/aapt2" dump packagename "$apk" </dev/null 2>/dev/null || true)
+              case "$PKG" in
+                android|com.android.*|com.miui.*|com.xiaomi.*|miui.*)
+                  rm -rf raw_tmp/cur
+                  java -jar apktool.jar d -f -s "$apk" -o raw_tmp/cur </dev/null >/dev/null 2>&1 || true
+                  if [ -d "raw_tmp/cur/res/values-vi" ]; then
+                    rm -rf "raw_apks/$PKG"
+                    mv raw_tmp/cur "raw_apks/$PKG"
+                  fi
+                  ;;
+              esac
             done
             sudo umount mnt_tmp
           done
-          rm -rf work_ext mnt_tmp
+          rm -rf work_ext mnt_tmp raw_tmp
 
           python3 - << 'EOF'
-          import os, shutil
-          import xml.etree.ElementTree as ET
+          import os, glob, shutil
 
-          for folder in os.listdir("raw_apks"):
-              manifest = f"raw_apks/{folder}/AndroidManifest.xml"
-              g_vi = f"raw_apks/{folder}/res/values-vi/strings.xml"
-              if os.path.isfile(manifest) and os.path.isfile(g_vi):
-                  pkg = ET.parse(manifest).getroot().attrib.get("package")
-                  if pkg:
-                      dst_dir = f"overlays/{pkg}/res/values-vi"
-                      os.makedirs(dst_dir, exist_ok=True)
-                      shutil.copy(g_vi, f"{dst_dir}/strings.xml")
-                      print(f"[OK] Cập nhật Global: {dst_dir}/strings.xml")
+          count = 0
+          for pkg in sorted(os.listdir("raw_apks")):
+              vi_dir = os.path.join("raw_apks", pkg, "res", "values-vi")
+              if not os.path.isdir(vi_dir):
+                  continue
+              xmls = glob.glob(os.path.join(vi_dir, "*.xml"))
+              if not xmls:
+                  continue
+              dst_dir = os.path.join("overlays", pkg, "res", "values-vi")
+              os.makedirs(dst_dir, exist_ok=True)
+              for xf in xmls:
+                  shutil.copy(xf, os.path.join(dst_dir, os.path.basename(xf)))
+              count += 1
+              print(f"[OK] {pkg}: {len(xmls)} file XML")
+          print(f"[DONE] Tổng cộng {count} gói ứng dụng hệ thống được trích xuất")
           EOF
 
           mkdir -p overlays
@@ -163,7 +180,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add overlays
-          git diff --staged --quiet || git commit -m "chore(global): update overlays to ${{ steps.check.outputs.latest_ver }}"
+          git diff --staged --quiet || git commit -m "chore(global): update full overlays to ${{ steps.check.outputs.latest_ver }}"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push && break
             sleep 3
