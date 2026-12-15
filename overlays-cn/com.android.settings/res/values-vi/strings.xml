@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="bluetooth_ble_audio_stop_synchronize_confirmed">OK</string>
+</resources>
