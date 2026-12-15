@@ -1,0 +1,131 @@
+name: Fetch Global ROM (overlays)
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ép tải lại ROM Global/TW dù chưa có bản mới"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      force:
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      updated:
+        description: "Trả về true nếu có bản cập nhật mới"
+        value: ${{ jobs.fetch.outputs.updated }}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Kiểm tra phiên bản Global/TW mới nhất
+        id: check
+        env:
+          FORCE_INPUT: ${{ inputs.force }}
+        run: |
+          pip3 install -q requests beautifulsoup4
+          python3 - << 'EOF'
+          import os, re, requests
+          from bs4 import BeautifulSoup
+
+          MIRROR = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com"
+          cur_ver = open("overlays/.version").read().strip() if os.path.isfile("overlays/.version") else ""
+          force = os.environ.get("FORCE_INPUT", "false").lower() == "true"
+
+          latest_ver, zip_url = "", ""
+          try:
+              html = requests.get("https://xmfirmwareupdater.com/archive/hyperos/myron/", timeout=25).text
+              soup = BeautifulSoup(html, "html.parser")
+              for row in soup.select("tr"):
+                  cols = [c.get_text(strip=True) for c in row.find_all("td")]
+                  if len(cols) >= 4 and cols[1] in ("myron_global", "myron_tw_global") and cols[3].startswith("OS4."):
+                      latest_ver = cols[3]
+                      break
+              if latest_ver:
+                  page = requests.get(f"https://xmfirmwareupdater.com/hyperos/myron/stable/{latest_ver}/", timeout=25).text
+                  m = re.search(r'(myron[a-z_]*-ota_full-' + re.escape(latest_ver) + r'-[^\s"<]+\.zip)', page)
+                  if m:
+                      zip_url = f"{MIRROR}/{latest_ver}/{m.group(1)}"
+          except Exception as e:
+              print(f"[WARN] Lỗi tra cứu phiên bản Global: {e}")
+
+          should_run = bool(latest_ver and zip_url and (latest_ver != cur_ver or force))
+          print(f"Global hiện tại: {cur_ver or 'Chưa có'} | Mới nhất: {latest_ver or 'Không rõ'} | Chạy: {should_run}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"should_run={'true' if should_run else 'false'}\n")
+              out.write(f"latest_ver={latest_ver}\n")
+              out.write(f"zip_url={zip_url}\n")
+          EOF
+
+      - name: Tải và trích xuất vào overlays/<pkg>/res/values-vi
+        if: steps.check.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2 unzip openjdk-17-jdk wget
+          wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
+          tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
+          wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
+
+          TARGET_APKS="framework-res.apk MiuiSystemUI.apk Settings.apk SecurityCenter.apk MiuiHome.apk PowerKeeper.apk InCallUI.apk Mms.apk"
+          mkdir -p work_ext raw_apks
+
+          aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}"
+          unzip -q rom.zip payload.bin -d work_ext/
+          rm -f rom.zip
+          ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
+          rm -f work_ext/payload.bin
+
+          for img in work_ext/imgs/*.img; do
+            mkdir -p mnt_tmp
+            sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
+            for apk in $TARGET_APKS; do
+              FOUND=$(find mnt_tmp -name "$apk" 2>/dev/null | head -n 1)
+              if [ -n "$FOUND" ]; then
+                java -jar apktool.jar d -f -s "$FOUND" -o "raw_apks/${apk%.apk}" >/dev/null 2>&1 || true
+              fi
+            done
+            sudo umount mnt_tmp
+          done
+          rm -rf work_ext mnt_tmp
+
+          python3 - << 'EOF'
+          import os, shutil
+          import xml.etree.ElementTree as ET
+
+          for folder in os.listdir("raw_apks"):
+              manifest = f"raw_apks/{folder}/AndroidManifest.xml"
+              g_vi = f"raw_apks/{folder}/res/values-vi/strings.xml"
+              if os.path.isfile(manifest) and os.path.isfile(g_vi):
+                  pkg = ET.parse(manifest).getroot().attrib.get("package")
+                  if pkg:
+                      dst_dir = f"overlays/{pkg}/res/values-vi"
+                      os.makedirs(dst_dir, exist_ok=True)
+                      shutil.copy(g_vi, f"{dst_dir}/strings.xml")
+                      print(f"[OK] Cập nhật Global: {dst_dir}/strings.xml")
+          EOF
+
+          mkdir -p overlays
+          echo "${{ steps.check.outputs.latest_ver }}" > overlays/.version
+
+      - name: Commit overlays mới lên repo
+        if: steps.check.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
+          git add overlays
+          git diff --staged --quiet || git commit -m "chore(global): update overlays to ${{ steps.check.outputs.latest_ver }}"
+          git push
