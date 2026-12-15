@@ -49,8 +49,13 @@ jobs:
 
           BUILD_TOOLS = os.environ["BUILD_TOOLS"]
           INCLUDE_FLAGS = os.environ["INCLUDE_FLAGS"].split()
-
           REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
+
+          def clean_text(raw):
+              stripped = raw.strip()
+              if not stripped or stripped.startswith(("@miui:", "@*", "@com.miui")) or REF_RE.match(stripped):
+                  return None
+              return re.sub(r"(?<!\\)'", r"\'", raw)
 
           def sanitize_and_copy(src_xml, dst_xml):
               try:
@@ -65,18 +70,41 @@ jobs:
                   name = elem.attrib.get("name")
                   if not name or elem.attrib.get("translatable") == "false":
                       continue
+
                   if elem.tag == "string":
-                      txt = "".join(elem.itertext()) if len(elem) > 0 else (elem.text or "")
-                      stripped = txt.strip()
-                      if stripped.startswith(("@miui:", "@*", "@com.miui")) or REF_RE.match(stripped):
+                      raw = "".join(elem.itertext()) if len(elem) > 0 else (elem.text or "")
+                      txt = clean_text(raw)
+                      if txt is None:
                           continue
-                      txt = re.sub(r"(?<!\\)'", r"\'", txt)
                       attrib = {"name": name}
                       if "%" in txt or elem.attrib.get("formatted") == "false":
                           attrib["formatted"] = "false"
                       new_el = ET.SubElement(clean_root, "string", attrib)
                       new_el.text = txt
                       valid += 1
+
+                  elif elem.tag in ("plurals", "string-array"):
+                      items_out = []
+                      ok = True
+                      for it in elem.findall("item"):
+                          raw = "".join(it.itertext()) if len(it) > 0 else (it.text or "")
+                          txt = clean_text(raw)
+                          if txt is None:
+                              ok = False
+                              break
+                          it_attr = {}
+                          if "quantity" in it.attrib:
+                              it_attr["quantity"] = it.attrib["quantity"]
+                          if "%" in txt or it.attrib.get("formatted") == "false":
+                              it_attr["formatted"] = "false"
+                          items_out.append((it_attr, txt))
+                      if ok and items_out:
+                          parent = ET.SubElement(clean_root, elem.tag, {"name": name})
+                          for it_attr, txt in items_out:
+                              child = ET.SubElement(parent, "item", it_attr)
+                              child.text = txt
+                          valid += 1
+
               if valid > 0:
                   os.makedirs(os.path.dirname(dst_xml), exist_ok=True)
                   ET.indent(clean_root, space="    ")
@@ -136,7 +164,7 @@ jobs:
                   os.makedirs(dest, exist_ok=True)
                   shutil.copy(signed_apk, dest)
                   built_total += 1
-                  print(f"[OK] {signed_apk} ({str_count} strings, priority={priority})")
+                  print(f"[OK] {signed_apk} ({str_count} items, priority={priority})")
 
           if built_total == 0:
               raise SystemExit("Lỗi: Không có gói RRO nào được biên dịch thành công!")
