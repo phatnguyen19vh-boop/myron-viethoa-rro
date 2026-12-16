@@ -19,8 +19,8 @@ on:
         default: false
     outputs:
       updated:
-        description: "Trả về true nếu có bản cập nhật mới"
-        value: ${{ jobs.fetch.outputs.updated }}
+        description: "Trả về true nếu có cập nhật mới"
+        value: ${{ steps.commit_step.outputs.pushed }}
 
 permissions:
   contents: write
@@ -30,14 +30,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
-      updated: ${{ steps.check.outputs.should_run }}
+      updated: ${{ steps.commit_step.outputs.pushed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: 1. Kiểm tra phiên bản China mới nhất
+      - name: 1. Kiểm tra phiên bản CN & Xác thực link Mirror
         id: check
         env:
           FORCE_INPUT: ${{ inputs.force }}
@@ -47,13 +47,18 @@ jobs:
           import os, re, sys, yaml, requests
           import xml.etree.ElementTree as ET
 
-          MIRROR_1 = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com"
-          MIRROR_2 = "https://cdnorg.d.miui.com"
+          MIRRORS = [
+              "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com",
+              "https://ultimateota.d.miui.com",
+              "https://bigota.d.miui.com",
+              "https://cdnorg.d.miui.com",
+          ]
 
           cur_ver = open("overlays-cn/.version").read().strip() if os.path.isfile("overlays-cn/.version") else ""
           force = os.environ.get("FORCE_INPUT", "false").lower() == "true"
 
           candidates = []
+          direct_links = {}
 
           try:
               r = requests.get(
@@ -70,9 +75,13 @@ jobs:
                   raw_blob = " ".join(str(x.get(k, "")) for k in ("filename", "download", "link"))
                   m = re.search(r'(myron-ota_full-' + re.escape(ver) + r'-[a-zA-Z0-9._-]+\.zip)', raw_blob)
                   if code == "myron" and ver.startswith("OS4.") and m:
-                      candidates.append((str(x.get("date", "")), ver, m.group(1)))
+                      fname = m.group(1)
+                      candidates.append((str(x.get("date", "")), ver, fname))
+                      url_m = re.search(r'(https?://[^\s"\'<>]+' + re.escape(fname) + r')', raw_blob)
+                      if url_m:
+                          direct_links[fname] = url_m.group(1)
           except Exception as e:
-              print(f"[INFO] Nguồn 1 (YAML) chưa lấy được: {e}")
+              print(f"[INFO] Nguồn YAML tạm gián đoạn: {e}")
 
           if not candidates:
               try:
@@ -86,28 +95,55 @@ jobs:
                           blob = " ".join((el.text or "") for el in item)
                           m = re.search(r'(myron-ota_full-(OS4\.[0-9.]+)-[a-zA-Z0-9._-]+\.zip)', blob)
                           if m:
-                              candidates.append(("", m.group(2), m.group(1)))
+                              fname = m.group(1)
+                              candidates.append(("", m.group(2), fname))
+                              url_m = re.search(r'(https?://[^\s"\'<>]+' + re.escape(fname) + r')', blob)
+                              if url_m:
+                                  direct_links[fname] = url_m.group(1)
                               break
               except Exception as e:
-                  print(f"[INFO] RSS myron lỗi: {e}")
+                  print(f"[INFO] Nguồn RSS myron lỗi: {e}")
 
           if not candidates:
-              print("[ERROR] Không tìm thấy phiên bản hoặc link tải ROM CN!")
+              print("[ERROR] Không tìm thấy thông tin ROM CN từ các nguồn theo dõi!")
               sys.exit(1)
 
           candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
           _, latest_ver, fname = candidates[0]
-          zip_url = f"{MIRROR_1}/{latest_ver}/{fname}"
-          zip_url_alt = f"{MIRROR_2}/{latest_ver}/{fname}"
-
           should_run = (latest_ver != cur_ver) or force
           print(f"CN hiện tại: {cur_ver or 'Chưa có'} | CN mới nhất: {latest_ver} ({fname}) | Chạy: {should_run}")
+
+          valid_urls = []
+          if should_run:
+              test_pool = []
+              if fname in direct_links:
+                  test_pool.append(direct_links[fname])
+              for m_base in MIRRORS:
+                  u = f"{m_base}/{latest_ver}/{fname}"
+                  if u not in test_pool:
+                      test_pool.append(u)
+
+              for u in test_pool:
+                  try:
+                      h = requests.head(u, allow_redirects=True, timeout=15)
+                      size_mb = int(h.headers.get("Content-Length", "0")) // (1024 * 1024)
+                      if h.status_code == 200 and size_mb > 500:
+                          print(f"[OK-MIRROR] {u} ({size_mb} MB)")
+                          valid_urls.append(u)
+                      else:
+                          print(f"[SKIP-MIRROR] {u} -> HTTP {h.status_code}, size={size_mb} MB")
+                  except Exception as e:
+                      print(f"[SKIP-MIRROR] {u} -> Lỗi kết nối: {e}")
+
+              if not valid_urls:
+                  print("[ERROR] Toàn bộ 4 mirror tải ROM CN đều không phản hồi hoặc file bị lỗi!")
+                  sys.exit(1)
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"should_run={'true' if should_run else 'false'}\n")
               out.write(f"latest_ver={latest_ver}\n")
-              out.write(f"zip_url={zip_url}\n")
-              out.write(f"zip_url_alt={zip_url_alt}\n")
+              out.write(f"cur_ver={cur_ver or 'none'}\n")
+              out.write(f"valid_urls={' '.join(valid_urls)}\n")
           EOF
 
       - name: 2. Kiểm tra Cache dữ liệu trích xuất ROM CN
@@ -118,17 +154,19 @@ jobs:
           path: cn_extracted.json
           key: cn-extracted-${{ steps.check.outputs.latest_ver }}-v1
 
-      - name: 3. Tải ROM China (bỏ qua nếu đã có Cache)
+      - name: 3. Giải phóng ổ cứng & Tải ROM China
         if: steps.check.outputs.should_run == 'true' && steps.raw_cache.outputs.cache-hit != 'true'
         run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
           sudo apt-get update -qq
           sudo apt-get install -y -qq aria2 unzip openjdk-17-jdk wget
           aria2c -x 16 -s 16 -k 1M \
             --connect-timeout=15 --timeout=30 --max-tries=5 --retry-wait=3 \
-            --summary-interval=15 \
-            -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
+            --summary-interval=20 \
+            -o rom.zip ${{ steps.check.outputs.valid_urls }}
+          unzip -tq rom.zip payload.bin
 
-      - name: 4. Bung payload.bin & Xuất JSON chữ gốc (bỏ qua nếu có Cache)
+      - name: 4. Bung cuốn chiếu từng phân vùng & Xuất JSON chữ gốc
         if: steps.check.outputs.should_run == 'true' && steps.raw_cache.outputs.cache-hit != 'true'
         run: |
           wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
@@ -141,11 +179,6 @@ jobs:
           echo "[STEP] Giải nén payload.bin..."
           unzip -q rom.zip payload.bin -d work_ext/
           rm -f rom.zip
-
-          echo "[STEP] Trích xuất phân vùng system, product, system_ext, mi_ext..."
-          ./payload-dumper-go -p system,product,system_ext,mi_ext -o work_ext/imgs work_ext/payload.bin || \
-            ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
-          rm -f work_ext/payload.bin
 
           decode_one_apk() {
             apk="$1"
@@ -168,14 +201,17 @@ jobs:
           export -f decode_one_apk
 
           for part in system system_ext product mi_ext; do
+            echo "[STEP] Trích xuất và giải mã cuốn chiếu phân vùng ${part}..."
+            ./payload-dumper-go -p "$part" -o work_ext/imgs work_ext/payload.bin >/dev/null 2>&1 || true
             img="work_ext/imgs/${part}.img"
             [ -f "$img" ] || continue
-            echo "[STEP] Quét và giải mã APK trong ${part}.img..."
             mkdir -p mnt_tmp
-            sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
-            find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null \
-              | xargs -P 4 -I {} bash -c 'decode_one_apk "$@"' _ {}
-            sudo umount mnt_tmp
+            if sudo mount -o ro "$img" mnt_tmp 2>/dev/null; then
+              find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null \
+                | xargs -P 4 -I {} bash -c 'decode_one_apk "$@"' _ {}
+              sudo umount mnt_tmp
+            fi
+            rm -f "$img"
           done
           rm -rf work_ext mnt_tmp raw_tmp
 
@@ -225,12 +261,13 @@ jobs:
           EOF
           rm -rf raw_cn apktool.jar payload-dumper-go*
 
-      - name: 5. Dịch siêu tốc (220 câu/lô mảng phẳng + Fallback Model)
+      - name: 5. Dịch siêu tốc (220 câu/lô + Đa Model + Khóa phiên bản thông minh)
         if: steps.check.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLEAR_CACHE_INPUT: ${{ inputs.clear_cache }}
           LATEST_VER: ${{ steps.check.outputs.latest_ver }}
+          CACHE_HIT: ${{ steps.raw_cache.outputs.cache-hit }}
         run: |
           pip3 install -q deep-translator requests
           python3 -u - << 'EOF'
@@ -250,27 +287,16 @@ jobs:
           GEMINI_KEYS = [k.strip() for k in RAW_KEYS.split(",") if k.strip()]
           CLEAR_CACHE = os.environ.get("CLEAR_CACHE_INPUT", "false").lower() == "true"
           LATEST_VER = os.environ.get("LATEST_VER", "").strip()
+          CACHE_HIT = os.environ.get("CACHE_HIT", "false")
           REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
 
           SKIP_PACKAGES = {
-              "com.android.browser",
-              "com.miui.video",
-              "com.xiaomi.market",
-              "com.xiaomi.gamecenter",
-              "com.miui.player",
-              "com.xiaomi.shop",
-              "com.miui.virtualsim",
-              "com.miui.newmidrive",
-              "com.xiaomi.vipaccount",
-              "com.xiaomi.payment",
-              "com.mipay.wallet",
-              "com.miui.huanji",
-              "com.miui.yellowpage",
-              "com.miui.contentcatcher",
-              "com.miui.voiceassist",
-              "com.miui.analytics",
-              "com.miui.daemon",
-              "com.miui.systemAdSolution",
+              "com.android.browser", "com.miui.video", "com.xiaomi.market",
+              "com.xiaomi.gamecenter", "com.miui.player", "com.xiaomi.shop",
+              "com.miui.virtualsim", "com.miui.newmidrive", "com.xiaomi.vipaccount",
+              "com.xiaomi.payment", "com.mipay.wallet", "com.miui.huanji",
+              "com.miui.yellowpage", "com.miui.contentcatcher", "com.miui.voiceassist",
+              "com.miui.analytics", "com.miui.daemon", "com.miui.systemAdSolution",
               "com.xiaomi.ab",
           }
 
@@ -280,40 +306,23 @@ jobs:
           )
 
           HYPEROS_GLOSSARY = [
-              ("息屏显示", "Màn hình luôn bật"),
-              ("万象息屏", "Màn hình luôn bật"),
-              ("控制中心", "Trung tâm điều khiển"),
-              ("通知栏", "Thanh thông báo"),
-              ("状态栏", "Thanh trạng thái"),
-              ("桌面", "Màn hình chính"),
-              ("自由窗口", "Cửa sổ nổi"),
-              ("悬浮窗", "cửa sổ nổi"),
-              ("小窗", "Cửa sổ nổi"),
-              ("应用双开", "Ứng dụng kép"),
-              ("应用锁", "Khóa ứng dụng"),
-              ("手机管家", "Bảo mật"),
-              ("超级省电", "Siêu tiết kiệm pin"),
-              ("省电模式", "Tiết kiệm pin"),
-              ("后台运行", "chạy ngầm"),
-              ("后台", "chạy ngầm"),
-              ("刷新率", "Tần số quét"),
-              ("内存扩展", "Mở rộng bộ nhớ"),
-              ("无障碍", "Hỗ trợ tiếp cận"),
-              ("开发者选项", "Tùy chọn nhà phát triển"),
-              ("移动流量", "dữ liệu di động"),
-              ("流量", "dữ liệu di động"),
-              ("个人热点", "Điểm phát sóng cá nhân"),
-              ("热点", "Điểm phát sóng"),
-              ("自启动", "Tự khởi chạy"),
-              ("护眼模式", "Chế độ đọc sách"),
-              ("深色模式", "Chế độ tối"),
-              ("深色主题", "Chế độ tối"),
-              ("浅色模式", "Chế độ sáng"),
-              ("全面屏", "Tràn viền"),
-              ("人脸解锁", "Mở khóa bằng khuôn mặt"),
-              ("小爱同学", "XiaoAi"),
-              ("传送门", "Cổng thông tin"),
-              ("权限", "quyền"),
+              ("息屏显示", "Màn hình luôn bật"), ("万象息屏", "Màn hình luôn bật"),
+              ("控制中心", "Trung tâm điều khiển"), ("通知栏", "Thanh thông báo"),
+              ("状态栏", "Thanh trạng thái"), ("桌面", "Màn hình chính"),
+              ("自由窗口", "Cửa sổ nổi"), ("悬浮窗", "cửa sổ nổi"),
+              ("小窗", "Cửa sổ nổi"), ("应用双开", "Ứng dụng kép"),
+              ("应用锁", "Khóa ứng dụng"), ("手机管家", "Bảo mật"),
+              ("超级省电", "Siêu tiết kiệm pin"), ("省电模式", "Tiết kiệm pin"),
+              ("后台运行", "chạy ngầm"), ("后台", "chạy ngầm"),
+              ("刷新率", "Tần số quét"), ("内存扩展", "Mở rộng bộ nhớ"),
+              ("无障碍", "Hỗ trợ tiếp cận"), ("开发者选项", "Tùy chọn nhà phát triển"),
+              ("移动流量", "dữ liệu di động"), ("流量", "dữ liệu di động"),
+              ("个人热点", "Điểm phát sóng cá nhân"), ("热点", "Điểm phát sóng"),
+              ("自启动", "Tự khởi chạy"), ("护眼模式", "Chế độ đọc sách"),
+              ("深色模式", "Chế độ tối"), ("深色主题", "Chế độ tối"),
+              ("浅色模式", "Chế độ sáng"), ("全面屏", "Tràn viền"),
+              ("人脸解锁", "Mở khóa bằng khuôn mặt"), ("小爱同学", "XiaoAi"),
+              ("传送门", "Cổng thông tin"), ("权限", "quyền"),
           ]
 
           EXACT_UI_MAP = {
@@ -350,12 +359,9 @@ jobs:
                   (r'^Mở\b(?=\s+(?:tính năng|chế độ|quyền|Bluetooth|Wi-Fi|GPS|vị trí|điểm phát sóng|thông báo|tự động))', 'Bật'),
                   (r'^Đóng cửa\b', 'Tắt'),
                   (r'^Đóng\b(?=\s+(?:tính năng|chế độ|quyền|Bluetooth|Wi-Fi|GPS|vị trí|điểm phát sóng|thông báo|tự động))', 'Tắt'),
-                  (r'\bSự cho phép\b', 'Quyền'),
-                  (r'\bsự cho phép\b', 'quyền'),
-                  (r'\bMáy tính để bàn\b', 'Màn hình chính'),
-                  (r'\bmáy tính để bàn\b', 'màn hình chính'),
-                  (r'\bTỷ lệ làm mới\b', 'Tần số quét'),
-                  (r'\btỷ lệ làm mới\b', 'tần số quét'),
+                  (r'\bSự cho phép\b', 'Quyền'), (r'\bsự cho phép\b', 'quyền'),
+                  (r'\bMáy tính để bàn\b', 'Màn hình chính'), (r'\bmáy tính để bàn\b', 'màn hình chính'),
+                  (r'\bTỷ lệ làm mới\b', 'Tần số quét'), (r'\btỷ lệ làm mới\b', 'tần số quét'),
               ]
               for pat, rep in ui_fixes:
                   text = re.sub(pat, rep, text)
@@ -366,11 +372,9 @@ jobs:
           class RateLimitError(Exception):
               pass
 
-          class ServerBusyError(Exception):
-              pass
-
-          MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
+          MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
           key_cursor = 0
+          diag_notes = []
 
           def _post_gemini(prompt):
               global key_cursor
@@ -402,14 +406,13 @@ jobs:
                               print(f"[WAIT-429] {model} chạm giới hạn phút, nghỉ 35s...")
                               time.sleep(35)
                               continue
-                          raise RateLimitError("HTTP 429 - Vượt giới hạn lượt gọi Gemini API")
-                      if resp.status_code in (500, 502, 503, 504):
-                          last_err = ServerBusyError(f"HTTP {resp.status_code} ({model})")
+                          raise RateLimitError("HTTP 429 - Chạm giới hạn Gemini API")
+                      if resp.status_code in (400, 404, 500, 502, 503, 504):
+                          last_err = RuntimeError(f"HTTP {resp.status_code} ({model})")
                           if m_idx < len(MODELS) - 1:
-                              print(f"[FALLBACK] {model} báo {resp.status_code}, nhảy ngay sang {MODELS[m_idx + 1]}...")
+                              print(f"[FALLBACK] {model} báo {resp.status_code}, chuyển sang {MODELS[m_idx + 1]}...")
                               break
                           if attempt == 1:
-                              print(f"[WAIT-{resp.status_code}] {model} bận, nghỉ 5s thử lại...")
                               time.sleep(5)
                               continue
                           raise last_err
@@ -468,9 +471,10 @@ jobs:
                           time.sleep(delay_s)
                   except RateLimitError as e:
                       rate_limit_streak += 1
-                      print(f"[WARN] Lô {idx}/{total_chunks} dừng do {e}")
+                      diag_notes.append(f"Lô {idx}/{total_chunks}: {e}")
                       if rate_limit_streak >= 2:
-                          print("[STOP-QUOTA] Chạm hạn mức ngày (RPD). Dừng để lưu ngay kết quả đã dịch!")
+                          print("[STOP-QUOTA] Chạm hạn mức ngày (RPD). Dừng để lưu ngay tiến độ hiện tại!")
+                          diag_notes.append("Dừng sớm do hết quota ngày (RPD) - sẽ tự chạy bù ở lượt sau.")
                           break
                   except Exception as e:
                       print(f"[RETRY-INDEXED] Lô {idx}/{total_chunks} ({e}), chia đôi chế độ đánh số...")
@@ -482,7 +486,7 @@ jobs:
                               res.update(_call_gemini_indexed(half))
                               time.sleep(delay_s)
                           except Exception as e2:
-                              print(f"[SKIP] Bỏ qua cụm lỗi: {e2}")
+                              diag_notes.append(f"Bỏ qua cụm lỗi ở lô {idx}: {e2}")
               return res
 
           def translate_unique_glossary(unique_zh_list):
@@ -520,7 +524,6 @@ jobs:
               old_spam_dir = f"overlays-cn/{sp}"
               if os.path.isdir(old_spam_dir):
                   shutil.rmtree(old_spam_dir, ignore_errors=True)
-                  print(f"[CLEAN] Đã xóa thư mục app rác cũ: {old_spam_dir}")
 
           cached_by_pkg_key = {}
           if not CLEAR_CACHE and os.path.isdir("overlays-cn"):
@@ -632,13 +635,18 @@ jobs:
           final_to_translate = sorted(z for z in unique_zh_needed if z not in global_zh_to_vi)
           print(f"[THỐNG KÊ] Tổng {total_raw_items} mục CN | Chỉ cần dịch mới {len(final_to_translate)} câu độc nhất.")
 
+          newly_translated = 0
           if final_to_translate:
               t0 = time.time()
+              before_cnt = len(global_zh_to_vi)
               if GEMINI_KEYS:
                   global_zh_to_vi.update(translate_unique_gemini(final_to_translate))
               else:
                   global_zh_to_vi.update(translate_unique_glossary(final_to_translate))
-              print(f"[DONE-API] Hoàn tất khâu dịch sau {int(time.time() - t0)} giây!")
+              newly_translated = len(global_zh_to_vi) - before_cnt
+              print(f"[DONE-API] Dịch thêm {newly_translated}/{len(final_to_translate)} câu sau {int(time.time() - t0)}s!")
+
+          untranslated_left = sum(1 for z in final_to_translate if z not in global_zh_to_vi)
 
           def resolve_val(k, key_to_source):
               mode, val = key_to_source[k]
@@ -682,19 +690,45 @@ jobs:
                   total_pkgs_saved += 1
 
           os.makedirs("overlays-cn", exist_ok=True)
+          # Chỉ chốt phiên bản khi đã dịch đủ; nếu còn thiếu thì giữ trạng thái dở dang để lần sau tự dịch tiếp
+          ver_tag = LATEST_VER if untranslated_left == 0 else f"PARTIAL:{LATEST_VER}"
           with open("overlays-cn/.version", "w", encoding="utf-8") as vf:
-              vf.write(LATEST_VER + "\n")
-          print(f"[HOÀN TẤT] Đã xuất dữ liệu Việt hóa CN cho {total_pkgs_saved} gói hệ thống!")
+              vf.write(ver_tag + "\n")
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("## 📊 Báo cáo trích xuất & dịch ROM China (`overlays-cn`)\n\n")
+                  sf.write("| Thông số | Giá trị |\n| :--- | :--- |\n")
+                  sf.write(f"| Phiên bản ROM CN | `{LATEST_VER}` |\n")
+                  sf.write(f"| Dùng Cache ROM | `{CACHE_HIT}` |\n")
+                  sf.write(f"| Số API Key xoay vòng | `{len(GEMINI_KEYS)}` |\n")
+                  sf.write(f"| Tổng gói hệ thống xuất ra | `{total_pkgs_saved}` |\n")
+                  sf.write(f"| Câu mới dịch được | `{newly_translated} / {len(final_to_translate)}` |\n")
+                  sf.write(f"| Câu chưa dịch còn lại | `{untranslated_left}` |\n")
+                  sf.write(f"| Trạng thái `.version` | `{ver_tag}` |\n\n")
+                  if diag_notes:
+                      sf.write("### ⚠️ Cảnh báo ghi nhận\n")
+                      for n in diag_notes[:10]:
+                          sf.write(f"- {n}\n")
+
+          print(f"[HOÀN TẤT] Xuất {total_pkgs_saved} gói CN | Còn thiếu: {untranslated_left} câu.")
           EOF
 
       - name: 6. Commit overlays-cn mới lên repo (lưu cả khi chạy dở)
+        id: commit_step
         if: always() && steps.check.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A overlays-cn
-          git diff --staged --quiet || git commit -m "chore(cn): update clean overlays-cn to ${{ steps.check.outputs.latest_ver }}"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push && break
-            sleep 3
-          done
+          if git diff --staged --quiet; then
+            echo "pushed=false" >> $GITHUB_OUTPUT
+          else
+            git commit -m "chore(cn): update clean overlays-cn (${{ steps.check.outputs.latest_ver }})"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              sleep 3
+            done
+            echo "pushed=true" >> $GITHUB_OUTPUT
+          fi
