@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Ép tải lại ROM CN và dịch bổ sung các câu còn thiếu"
+        description: "Ép chạy lại và dịch bổ sung các câu còn thiếu"
         type: boolean
         default: false
       clear_cache:
@@ -110,8 +110,16 @@ jobs:
               out.write(f"zip_url_alt={zip_url_alt}\n")
           EOF
 
-      - name: 2. Tải ROM China (chống treo mạng)
+      - name: 2. Kiểm tra Cache dữ liệu trích xuất ROM CN
+        id: raw_cache
         if: steps.check.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: cn_extracted.json
+          key: cn-extracted-${{ steps.check.outputs.latest_ver }}-v1
+
+      - name: 3. Tải ROM China (bỏ qua nếu đã có Cache)
+        if: steps.check.outputs.should_run == 'true' && steps.raw_cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq aria2 unzip openjdk-17-jdk wget
@@ -120,8 +128,8 @@ jobs:
             --summary-interval=15 \
             -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
 
-      - name: 3. Bung payload.bin & Giải mã APK đa luồng (4 luồng)
-        if: steps.check.outputs.should_run == 'true'
+      - name: 4. Bung payload.bin & Xuất JSON chữ gốc (bỏ qua nếu có Cache)
+        if: steps.check.outputs.should_run == 'true' && steps.raw_cache.outputs.cache-hit != 'true'
         run: |
           wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
@@ -170,9 +178,54 @@ jobs:
             sudo umount mnt_tmp
           done
           rm -rf work_ext mnt_tmp raw_tmp
-          echo "[DONE] Đã giải mã xong $(ls -1 raw_cn | wc -l) gói APK."
 
-      - name: 4. Gom trùng lặp toàn cục & Dịch chuẩn RPM (50 câu/lô)
+          python3 -u - << 'EOF'
+          import os, glob, json
+          import xml.etree.ElementTree as ET
+
+          extracted = {}
+          for pkg in sorted(os.listdir("raw_cn")):
+              val_dir = os.path.join("raw_cn", pkg, "res", "values")
+              if not os.path.isdir(val_dir):
+                  continue
+              pkg_data = {"strings": {}, "plurals": {}, "arrays": {}}
+              for xf in sorted(glob.glob(os.path.join(val_dir, "*.xml"))):
+                  try:
+                      root = ET.parse(xf).getroot()
+                  except Exception:
+                      continue
+                  for el in root:
+                      nm = el.attrib.get("name")
+                      if not nm or el.attrib.get("translatable") == "false":
+                          continue
+                      if el.tag == "string":
+                          raw = ("".join(el.itertext()) if len(el) > 0 else (el.text or "")).strip()
+                          if raw:
+                              pkg_data["strings"][nm] = raw
+                      elif el.tag == "plurals":
+                          items = []
+                          for it in el.findall("item"):
+                              raw = ("".join(it.itertext()) if len(it) > 0 else (it.text or "")).strip()
+                              items.append([it.attrib.get("quantity", "other"), raw])
+                          if items:
+                              pkg_data["plurals"][nm] = items
+                      elif el.tag == "string-array":
+                          items = []
+                          for it in el.findall("item"):
+                              raw = ("".join(it.itertext()) if len(it) > 0 else (it.text or "")).strip()
+                              items.append(raw)
+                          if items:
+                              pkg_data["arrays"][nm] = items
+              if pkg_data["strings"] or pkg_data["plurals"] or pkg_data["arrays"]:
+                  extracted[pkg] = pkg_data
+
+          with open("cn_extracted.json", "w", encoding="utf-8") as f:
+              json.dump(extracted, f, ensure_ascii=False, separators=(",", ":"))
+          print(f"[DONE] Đã nén {len(extracted)} gói hệ thống vào cn_extracted.json ({os.path.getsize('cn_extracted.json') // 1024} KB)")
+          EOF
+          rm -rf raw_cn apktool.jar payload-dumper-go*
+
+      - name: 5. Dịch siêu tốc (220 câu/lô mảng phẳng + Fallback Model)
         if: steps.check.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -189,11 +242,12 @@ jobs:
           _orig_send = requests.Session.send
           def _timed_send(self, request, **kwargs):
               if kwargs.get("timeout") is None:
-                  kwargs["timeout"] = 25
+                  kwargs["timeout"] = 35
               return _orig_send(self, request, **kwargs)
           requests.Session.send = _timed_send
 
-          GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+          RAW_KEYS = os.environ.get("GEMINI_API_KEY", "").strip()
+          GEMINI_KEYS = [k.strip() for k in RAW_KEYS.split(",") if k.strip()]
           CLEAR_CACHE = os.environ.get("CLEAR_CACHE_INPUT", "false").lower() == "true"
           LATEST_VER = os.environ.get("LATEST_VER", "").strip()
           REF_RE = re.compile(r'^[@?][a-zA-Z0-9_.*:]+/')
@@ -312,88 +366,123 @@ jobs:
           class RateLimitError(Exception):
               pass
 
-          def _call_gemini_indexed(url, sub_zh_list):
-              batch = [{"i": idx, "z": zh} for idx, zh in enumerate(sub_zh_list)]
+          class ServerBusyError(Exception):
+              pass
+
+          MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
+          key_cursor = 0
+
+          def _post_gemini(prompt):
+              global key_cursor
+              last_err = None
+              api_key = GEMINI_KEYS[key_cursor % len(GEMINI_KEYS)]
+              key_cursor += 1
+              for m_idx, model in enumerate(MODELS):
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                  for attempt in range(1, 3):
+                      resp = requests.post(
+                          url,
+                          json={
+                              "contents": [{"parts": [{"text": prompt}]}],
+                              "generationConfig": {
+                                  "temperature": 0.1,
+                                  "maxOutputTokens": 16384,
+                                  "responseMimeType": "application/json",
+                              },
+                          },
+                          timeout=60,
+                      )
+                      if resp.status_code == 429:
+                          if len(GEMINI_KEYS) > 1:
+                              api_key = GEMINI_KEYS[key_cursor % len(GEMINI_KEYS)]
+                              key_cursor += 1
+                              url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+                              continue
+                          if attempt == 1:
+                              print(f"[WAIT-429] {model} chạm giới hạn phút, nghỉ 35s...")
+                              time.sleep(35)
+                              continue
+                          raise RateLimitError("HTTP 429 - Vượt giới hạn lượt gọi Gemini API")
+                      if resp.status_code in (500, 502, 503, 504):
+                          last_err = ServerBusyError(f"HTTP {resp.status_code} ({model})")
+                          if m_idx < len(MODELS) - 1:
+                              print(f"[FALLBACK] {model} báo {resp.status_code}, nhảy ngay sang {MODELS[m_idx + 1]}...")
+                              break
+                          if attempt == 1:
+                              print(f"[WAIT-{resp.status_code}] {model} bận, nghỉ 5s thử lại...")
+                              time.sleep(5)
+                              continue
+                          raise last_err
+                      resp.raise_for_status()
+                      return resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+              raise last_err or RuntimeError("Không nhận được phản hồi hợp lệ")
+
+          def _call_gemini_flat(sub_zh_list):
               prompt = (
-                  "Dịch mảng JSON sau từ tiếng Trung sang tiếng Việt chuẩn giao diện hệ thống Xiaomi HyperOS Global "
+                  "Dịch mảng JSON chuỗi sau từ tiếng Trung sang tiếng Việt chuẩn giao diện Xiaomi HyperOS Global "
                   "(开启=Bật, 关闭=Tắt, 桌面=Màn hình chính, 小窗=Cửa sổ nổi, 息屏显示=Màn hình luôn bật, 后台=chạy ngầm, 刷新率=Tần số quét). "
                   "Giữ nguyên các biến %s, %d, %1$s, \\n và thẻ HTML. "
-                  "Chỉ trả về mảng JSON hợp lệ dạng [{\"i\":0,\"v\":\"...\"}], không giải thích.\n"
+                  f"Trả về đúng mảng JSON gồm {len(sub_zh_list)} chuỗi theo đúng thứ tự, không giải thích:\n"
+                  + json.dumps(sub_zh_list, ensure_ascii=False, separators=(",", ":"))
+              )
+              raw_out = _post_gemini(prompt)
+              parsed = json.loads(raw_out)
+              if not isinstance(parsed, list) or len(parsed) != len(sub_zh_list):
+                  raise ValueError(f"Lệch số câu ({len(parsed) if isinstance(parsed, list) else 'not-list'}/{len(sub_zh_list)})")
+              return {zh: sanitize_vi_output(vi) for zh, vi in zip(sub_zh_list, parsed) if vi is not None}
+
+          def _call_gemini_indexed(sub_zh_list):
+              batch = [{"i": idx, "z": zh} for idx, zh in enumerate(sub_zh_list)]
+              prompt = (
+                  "Dịch mảng JSON sau từ tiếng Trung sang tiếng Việt chuẩn giao diện Xiaomi HyperOS Global "
+                  "(开启=Bật, 关闭=Tắt, 桌面=Màn hình chính, 小窗=Cửa sổ nổi, 息屏显示=Màn hình luôn bật, 后台=chạy ngầm, 刷新率=Tần số quét). "
+                  "Giữ nguyên %s, %d, %1$s, \\n và thẻ HTML. Chỉ trả về mảng JSON [{\"i\":0,\"v\":\"...\"}]:\n"
                   + json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
               )
-              for attempt in range(1, 3):
-                  resp = requests.post(
-                      url,
-                      json={
-                          "contents": [{"parts": [{"text": prompt}]}],
-                          "generationConfig": {
-                              "temperature": 0.1,
-                              "maxOutputTokens": 8192,
-                              "responseMimeType": "application/json",
-                          },
-                      },
-                      timeout=45,
-                  )
-                  if resp.status_code == 429:
-                      if attempt == 1:
-                          print("[WAIT-429] Chạm giới hạn phút (429), nghỉ 35s chờ mở khóa nhịp...")
-                          time.sleep(35)
-                          continue
-                      raise RateLimitError("HTTP 429 - Vượt giới hạn lượt gọi Gemini API")
-                  if resp.status_code in (500, 502, 503, 504):
-                      if attempt == 1:
-                          print(f"[WAIT-{resp.status_code}] Máy chủ Gemini bận, nghỉ 10s thử lại...")
-                          time.sleep(10)
-                          continue
-                      raise RuntimeError(f"HTTP {resp.status_code} - Máy chủ Gemini quá tải")
-                  resp.raise_for_status()
-                  raw_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                  parsed = json.loads(raw_out)
-                  out = {}
-                  for obj in parsed:
-                      if isinstance(obj, dict) and "i" in obj and "v" in obj:
-                          idx = int(obj["i"])
-                          if 0 <= idx < len(sub_zh_list):
-                              out[sub_zh_list[idx]] = sanitize_vi_output(obj["v"])
-                  return out
-              raise RuntimeError("Không nhận được phản hồi hợp lệ")
+              raw_out = _post_gemini(prompt)
+              parsed = json.loads(raw_out)
+              out = {}
+              for obj in parsed:
+                  if isinstance(obj, dict) and "i" in obj and "v" in obj:
+                      idx = int(obj["i"])
+                      if 0 <= idx < len(sub_zh_list):
+                          out[sub_zh_list[idx]] = sanitize_vi_output(obj["v"])
+              return out
 
           def translate_unique_gemini(unique_zh_list):
               res = {}
-              CHUNK = 50
-              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_KEY}"
+              CHUNK = 220
+              delay_s = max(0.5, round(4.2 / len(GEMINI_KEYS), 2))
               chunks = [unique_zh_list[i:i+CHUNK] for i in range(0, len(unique_zh_list), CHUNK)]
               total_chunks = len(chunks)
-              print(f"[API] Tổng {len(unique_zh_list)} câu độc nhất -> {total_chunks} lô (nhịp 4.2s/lô để tránh 429)...")
+              print(f"[API] {len(unique_zh_list)} câu độc nhất -> {total_chunks} lô (220 câu/lô, {len(GEMINI_KEYS)} key, nghỉ {delay_s}s)...")
 
               rate_limit_streak = 0
               for idx, sub in enumerate(chunks, 1):
                   try:
-                      out_map = _call_gemini_indexed(url, sub)
+                      out_map = _call_gemini_flat(sub)
                       res.update(out_map)
                       rate_limit_streak = 0
-                      if idx % 5 == 0 or idx == total_chunks:
-                          print(f"[TIẾN ĐỘ] Lô {idx}/{total_chunks} xong ({len(res)}/{len(unique_zh_list)} câu)")
+                      print(f"[TIẾN ĐỘ] Lô {idx}/{total_chunks} xong ({len(res)}/{len(unique_zh_list)} câu)")
                       if idx < total_chunks:
-                          time.sleep(4.2)
+                          time.sleep(delay_s)
                   except RateLimitError as e:
                       rate_limit_streak += 1
                       print(f"[WARN] Lô {idx}/{total_chunks} dừng do {e}")
                       if rate_limit_streak >= 2:
-                          print("[STOP-QUOTA] API key đã hết hạn mức ngày (RPD). Dừng gọi API để lưu ngay kết quả đã dịch!")
+                          print("[STOP-QUOTA] Chạm hạn mức ngày (RPD). Dừng để lưu ngay kết quả đã dịch!")
                           break
-                  except json.JSONDecodeError as e:
-                      print(f"[WARN] Lô {idx}/{total_chunks} vỡ JSON ({e}), bẻ nhỏ thành 15 câu/lần...")
-                      for j in range(0, len(sub), 15):
-                          mini = sub[j:j+15]
-                          try:
-                              res.update(_call_gemini_indexed(url, mini))
-                              time.sleep(4.2)
-                          except Exception as e2:
-                              print(f"[SKIP] Bỏ qua 15 câu lỗi: {e2}")
                   except Exception as e:
-                      print(f"[WARN] Lô {idx}/{total_chunks} lỗi ({e}), bỏ qua để đi tiếp...")
-                      time.sleep(4.2)
+                      print(f"[RETRY-INDEXED] Lô {idx}/{total_chunks} ({e}), chia đôi chế độ đánh số...")
+                      mid = len(sub) // 2
+                      for half in (sub[:mid], sub[mid:]):
+                          if not half:
+                              continue
+                          try:
+                              res.update(_call_gemini_indexed(half))
+                              time.sleep(delay_s)
+                          except Exception as e2:
+                              print(f"[SKIP] Bỏ qua cụm lỗi: {e2}")
               return res
 
           def translate_unique_glossary(unique_zh_list):
@@ -457,17 +546,18 @@ jobs:
                   except Exception:
                       pass
 
+          with open("cn_extracted.json", "r", encoding="utf-8") as f:
+              extracted = json.load(f)
+
           global_zh_to_vi = dict(EXACT_UI_MAP)
           unique_zh_needed = set()
           all_pkg_plans = []
           total_raw_items = 0
 
-          for pkg in sorted(os.listdir("raw_cn")):
+          for pkg in sorted(extracted.keys()):
               if pkg in SKIP_PACKAGES:
                   continue
-              val_dir = os.path.join("raw_cn", pkg, "res", "values")
-              if not os.path.isdir(val_dir):
-                  continue
+              pkg_data = extracted[pkg]
 
               existing_keys = set()
               for g_xml in glob.glob(f"overlays/{pkg}/res/values-vi/*.xml"):
@@ -497,54 +587,44 @@ jobs:
                       unique_zh_needed.add(raw)
                       key_to_source[k] = ("zh", raw)
 
-              for xf in sorted(glob.glob(os.path.join(val_dir, "*.xml"))):
-                  try:
-                      root = ET.parse(xf).getroot()
-                  except Exception:
+              for nm, raw in pkg_data.get("strings", {}).items():
+                  if nm.startswith(SKIP_PREFIXES) or ("string", nm) in existing_keys:
                       continue
-                  for el in root:
-                      nm = el.attrib.get("name")
-                      if not nm or nm.startswith(SKIP_PREFIXES) or el.attrib.get("translatable") == "false":
-                          continue
-                      if (el.tag, nm) in existing_keys:
-                          continue
+                  if not raw or is_invalid_ref(raw):
+                      continue
+                  k = f"s:{nm}"
+                  register_item(k, raw)
+                  structures.append(("string", nm, k))
 
-                      if el.tag == "string":
-                          raw = ("".join(el.itertext()) if len(el) > 0 else (el.text or "")).strip()
-                          if not raw or is_invalid_ref(raw):
-                              continue
-                          k = f"s:{nm}"
-                          register_item(k, raw)
-                          structures.append(("string", nm, k))
+              for nm, items in pkg_data.get("plurals", {}).items():
+                  if nm.startswith(SKIP_PREFIXES) or ("plurals", nm) in existing_keys:
+                      continue
+                  items_meta = []
+                  valid_p = True
+                  for idx, (q, raw) in enumerate(items):
+                      if not raw or is_invalid_ref(raw):
+                          valid_p = False
+                          break
+                      k = f"p:{nm}:{q}:{idx}"
+                      register_item(k, raw)
+                      items_meta.append((q, k))
+                  if valid_p and items_meta:
+                      structures.append(("plurals", nm, items_meta))
 
-                      elif el.tag == "plurals":
-                          items_meta = []
-                          valid_p = True
-                          for idx, it in enumerate(el.findall("item")):
-                              raw = ("".join(it.itertext()) if len(it) > 0 else (it.text or "")).strip()
-                              if not raw or is_invalid_ref(raw):
-                                  valid_p = False
-                                  break
-                              q = it.attrib.get("quantity", "other")
-                              k = f"p:{nm}:{q}:{idx}"
-                              register_item(k, raw)
-                              items_meta.append((q, k))
-                          if valid_p and items_meta:
-                              structures.append(("plurals", nm, items_meta))
-
-                      elif el.tag == "string-array":
-                          items_meta = []
-                          valid_a = True
-                          for idx, it in enumerate(el.findall("item")):
-                              raw = ("".join(it.itertext()) if len(it) > 0 else (it.text or "")).strip()
-                              if not raw or is_invalid_ref(raw):
-                                  valid_a = False
-                                  break
-                              k = f"a:{nm}:{idx}"
-                              register_item(k, raw)
-                              items_meta.append(k)
-                          if valid_a and items_meta:
-                              structures.append(("string-array", nm, items_meta))
+              for nm, items in pkg_data.get("arrays", {}).items():
+                  if nm.startswith(SKIP_PREFIXES) or ("string-array", nm) in existing_keys:
+                      continue
+                  items_meta = []
+                  valid_a = True
+                  for idx, raw in enumerate(items):
+                      if not raw or is_invalid_ref(raw):
+                          valid_a = False
+                          break
+                      k = f"a:{nm}:{idx}"
+                      register_item(k, raw)
+                      items_meta.append(k)
+                  if valid_a and items_meta:
+                      structures.append(("string-array", nm, items_meta))
 
               if structures:
                   all_pkg_plans.append((pkg, structures, key_to_source))
@@ -554,7 +634,7 @@ jobs:
 
           if final_to_translate:
               t0 = time.time()
-              if GEMINI_KEY:
+              if GEMINI_KEYS:
                   global_zh_to_vi.update(translate_unique_gemini(final_to_translate))
               else:
                   global_zh_to_vi.update(translate_unique_glossary(final_to_translate))
@@ -607,10 +687,9 @@ jobs:
           print(f"[HOÀN TẤT] Đã xuất dữ liệu Việt hóa CN cho {total_pkgs_saved} gói hệ thống!")
           EOF
 
-      - name: 5. Commit overlays-cn mới lên repo (lưu cả khi chạy dở)
+      - name: 6. Commit overlays-cn mới lên repo (lưu cả khi chạy dở)
         if: always() && steps.check.outputs.should_run == 'true'
         run: |
-          rm -rf raw_cn apktool.jar payload-dumper-go*
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A overlays-cn
