@@ -1,0 +1,349 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="ap_wakeup_whitelist_apps">
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.qqlite</item>
+    </string-array>
+    <string-array name="battery_track_apps">
+        <item>com.ss.android.ugc.aweme</item>
+    </string-array>
+    <string-array name="display_frame_smart_fps_apps">
+        <item>com.tencent.mm</item>
+    </string-array>
+    <string-array name="display_frame_youku_pkg">
+        <item>com.youku.phone</item>
+    </string-array>
+    <string-array name="doze_always_white_apps">
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.qqlite</item>
+    </string-array>
+    <string-array name="doze_power_save_mode_intl_third_party">
+        <item>com.trustonic.telecoms.client.standard.dlc.playground</item>
+        <item>com.trustonic.telecoms.standard.dpc</item>
+        <item>com.trustonic.telecoms.standard.dlc</item>
+        <item>com.trustonic.telecoms.xti.dpc</item>
+        <item>com.payjoy.status</item>
+        <item>com.airtelx.airtelkiosk</item>
+    </string-array>
+    <string-array name="extra_video_apps">
+        <item>com.youku.phone</item>
+        <item>com.tencent.qqlive</item>
+        <item>tv.danmaku.bili</item>
+    </string-array>
+    <string-array name="fan_navigation_apps">
+        <item>com.autonavi.minimap</item>
+        <item>com.baidu.BaiduMap</item>
+    </string-array>
+    <string-array name="gen_apps_thermal_monitor">
+        <item>com.UCMobile</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.baidu.searchbox</item>
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.jingdong.app.mall</item>
+        <item>com.kugou.android</item>
+        <item>com.qiyi.video</item>
+        <item>com.sina.weibo</item>
+        <item>com.smile.gifmaker</item>
+        <item>com.ss.android.article.news</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.taobao.taobao</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.mtt</item>
+        <item>com.tencent.qqlive</item>
+        <item>tv.danmaku.bili</item>
+        <item>com.tencent.tmgp.pubgmhd</item>
+        <item>com.tencent.tmgp.sgame</item>
+        <item>com.xunmeng.pinduoduo</item>
+    </string-array>
+    <string-array name="google_apps">
+        <item>com.google.android.gm</item>
+        <item>com.google.android.apps.magazines</item>
+        <item>com.google.android.apps.books</item>
+        <item>com.google.android.apps.plus</item>
+        <item>com.google.android.videos</item>
+        <item>com.google.android.apps.docs</item>
+        <item>com.google.android.youtube</item>
+        <item>com.google.android.play.games</item>
+        <item>com.google.android.apps.photos</item>
+        <item>com.google.android.talk</item>
+        <item>com.google.android.music</item>
+        <item>com.google.android.apps.maps</item>
+    </string-array>
+    <string-array name="google_gms_core_apps">
+        <item>com.android.vending</item>
+        <item>com.google.android.gms</item>
+        <item>com.google.android.gsf</item>
+    </string-array>
+    <string-array name="google_other_apps">
+        <item>com.google.android.syncadapters.contacts</item>
+        <item>com.google.android.backuptransport</item>
+        <item>com.google.android.onetimeinitializer</item>
+        <item>com.google.android.partnersetup</item>
+        <item>com.google.android.configupdater</item>
+        <item>com.google.android.ext.services</item>
+        <item>com.google.android.ext.shared</item>
+        <item>com.google.android.printservice.recommendation</item>
+    </string-array>
+    <string-array name="high_fps_apps">
+        <item>com.youku.phone</item>
+        <item>tv.danmaku.bili</item>
+    </string-array>
+    <string-array name="international_adapter_restrict_pkgs">
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.qqlite</item>
+        <item>com.tencent.mm</item>
+    </string-array>
+    <string-array name="op_run_in_bg_apps">
+        <item>com.android.deskclock</item>
+        <item>com.tencent.qqmusic</item>
+        <item>android.content.syncmanager.cts</item>
+        <item>android.content.syncmanager.cts.app1</item>
+        <item>android.content.syncmanager.cts.app2</item>
+        <item>com.baidu.carlife.xiaomi</item>
+        <item>com.mi.car.mobile</item>
+    </string-array>
+    <string-array name="pe_exit_smart_fps_apps">
+        <item>com.miui.home</item>
+        <item>com.android.settings</item>
+    </string-array>
+    <string-array name="pe_push_boost_pkgs">
+        <item>com.tencent.mm;com.tencent.mm:push</item>
+        <item>com.sankuai.meituan.dispatch.homebrew;com.sankuai.meituan.dispatch.homebrew:dppushservice</item>
+        <item>com.dwd.rider;com.dwd.rider:pushservice</item>
+    </string-array>
+    <string-array name="power_mode_gps_pkgs">
+        <item>com.baidu.BaiduMap</item>
+        <item>com.autonavi.minimap</item>
+        <item>com.tencent.map</item>
+    </string-array>
+    <string-array name="preset_apps_aosp">
+        <item>com.android.phone</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.mms</item>
+        <item>com.android.providers.downloads.ui</item>
+    </string-array>
+    <string-array name="preset_apps_customized_isp">
+        <item>com.trendmicro.tmmssuite.oemkddi.jp</item>
+        <item>com.airtelx.airtelkiosk</item>
+    </string-array>
+    <string-array name="preset_apps_third_party">
+        <item>com.controlmovil.telcel</item>
+        <item>com.kddi.android.cmail</item>
+        <item>com.payjoy.status</item>
+    </string-array>
+    <string-array name="preset_group_aosp">
+        <item>com.android.providers.telephony</item>
+        <item>com.android.contacts</item>
+        <item>com.android.providers.downloads.ui</item>
+    </string-array>
+    <string-array name="psm_screen_off_clean_whitelist_default">
+        <item>com.sankuai.meituan.meituanwaimaibusiness</item>
+    </string-array>
+    <string-array name="scenario_cgame_state_game_list">
+        <item>com.tencent.tmgp.sgame</item>
+        <item>com.miHoYo.Yuanshen</item>
+        <item>com.miHoYo.GenshinImpact</item>
+        <item>com.miHoYo.ys.mi</item>
+        <item>com.miHoYo.ys.bilibili</item>
+        <item>com.miHoYo.hkrpg</item>
+        <item>com.miHoYo.Nap</item>
+        <item>com.tencent.KiHan</item>
+        <item>com.tencent.mf.uam</item>
+        <item>com.tencent.tmgp.cf</item>
+        <item>com.tencent.tmgp.dfm</item>
+        <item>com.tencent.tmgp.cod</item>
+        <item>com.tencent.tmgp.party</item>
+        <item>com.netease.party</item>
+        <item>com.netease.party.mi</item>
+        <item>com.netease.party.bilibili</item>
+        <item>com.netease.party.m4399</item>
+        <item>com.netease.party.aligames</item>
+        <item>com.netease.party.ewan</item>
+        <item>com.tencent.lolm</item>
+        <item>com.tencent.jkchess</item>
+        <item>com.tencent.tmgp.pubgmhd</item>
+    </string-array>
+    <string-array name="sched_assi_apps">
+        <item>com.miui.gallery</item>
+        <item>com.android.fileexplorer</item>
+        <item>com.miui.home</item>
+    </string-array>
+    <string-array name="thermal_c_scenario_games_base">
+        <item>com.tencent.tmgp.sgame</item>
+        <item>com.mobile.legends</item>
+        <item>com.vng.mlbbvn</item>
+        <item>com.mobilelegends.bp</item>
+        <item>com.mobilelegends.hwag</item>
+        <item>com.mobilelegends.amazon</item>
+        <item>com.mobilelegends.shareit</item>
+        <item>com.dfjz.moba</item>
+        <item>com.mlbbcn.moba</item>
+    </string-array>
+    <string-array name="thermal_c_scenario_games_pubg_cn">
+        <item>com.tencent.tmgp.pubgmhd</item>
+    </string-array>
+    <string-array name="thermal_c_scenario_games_pubg_intl">
+        <item>com.tencent.tmpg.pubghmd</item>
+        <item>com.tencent.ig</item>
+    </string-array>
+    <string-array name="thermal_c_scenario_games_yuanshen">
+        <item>com.miHoYo.Yuanshen</item>
+        <item>com.miHoYo.ys.mi</item>
+        <item>com.miHoYo.ys.bilibili</item>
+        <item>com.miHoYo.GenshinImpact</item>
+    </string-array>
+    <string-array name="thermal_iec_game_pkgs">
+        <item>com.tencent.tmgp.sgame</item>
+        <item>com.miHoYo.ys.mi</item>
+        <item>com.miHoYo.Yuanshen</item>
+        <item>com.miHoYo.GenshinImpact</item>
+        <item>com.miHoYo.ys.bilibili</item>
+        <item>com.miHoYo.cloudgames.ys</item>
+        <item>com.tencent.tmgp.pubgmhd</item>
+        <item>com.tencent.jkchess</item>
+        <item>com.tencent.lolm</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground2_app">
+        <item>com.tencent.mobileqq</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground2_cclassvideo">
+        <item>com.sankuai.meituan</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.jingdong.app.mall</item>
+        <item>com.taobao.taobao</item>
+        <item>com.xunmeng.pinduoduo</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground2_games_o2s">
+        <item>com.tencent.tmgp.pubgmhd</item>
+        <item>com.tencent.tmgp.dfm</item>
+        <item>com.miHoYo.Yuanshen</item>
+        <item>com.miHoYo.GenshinImpact</item>
+        <item>com.miHoYo.ys.mi</item>
+        <item>com.miHoYo.ys.bilibili</item>
+        <item>com.miHoYo.cloudgames.ys</item>
+        <item>com.tencent.tmgp.speedmobile</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_alliance">
+        <item>com.riotgames.league.wildrift</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_apps">
+        <item>com.tencent.mm</item>
+        <item>com.sina.weibo</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_article">
+        <item>com.ss.android.article.news</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_bgmi">
+        <item>com.pubg.imobile</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_game_sgame">
+        <item>com.tencent.tmgp.sgame</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_mlbb">
+        <item>com.mobile.legends</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_pubg">
+        <item>com.tencent.ig</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground3_video">
+        <item>com.ss.android.ugc.aweme</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground_apps">
+        <item>com.tencent.mm</item>
+        <item>com.sina.weibo</item>
+        <item>com.ss.android.article.news</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground_games">
+        <item>com.tencent.tmgp.sgame</item>
+    </string-array>
+    <string-array name="thermal_sp_foreground_tv">
+        <item>air.tv.douyu.android</item>
+    </string-array>
+    <string name="article_news_package">com.ss.android.article.news</string>
+    <string name="avg_current">%d mA</string>
+    <string name="avg_current_title">Average Current:</string>
+    <string name="checking_intranet">Checking intranet connection…</string>
+    <string name="clear_temperature">End temp</string>
+    <string name="cloud_allow_change_addr">Change auto cloud sync status</string>
+    <string name="cloud_china_addr">Update Chinese server data</string>
+    <string name="cloud_international_addr">Update international server data</string>
+    <string name="cloud_russion_addr">Update Russion server data</string>
+    <string name="cloud_staging_addr">Update staging server data</string>
+    <string name="connect_intranet_hint">Connect to the intranet</string>
+    <string name="console_running_notification_content">Please tap this notification, disable the serial console, and reboot your device.</string>
+    <string name="console_running_notification_title">Serial console enabled</string>
+    <string name="current_allow_sync_is">Cloud auto update:</string>
+    <string name="current_cloud_addr_is">Cloud control server address is:</string>
+    <string name="delete_data_confirm">Delete this item now?</string>
+    <string name="dialog_title">Importance Notice</string>
+    <string name="disable">disabled</string>
+    <string name="douyin_package">com.ss.android.ugc.aweme</string>
+    <string name="enable">enabled</string>
+    <string name="insert_data">Insert data</string>
+    <string name="jingdong_package">com.jingdong.app.mall</string>
+    <string name="lower_level_reboot">Kernel Abnormal Reboot</string>
+    <string name="lower_prompt_capturelog">"
+Pls capture 284log,upload the dump and submit to JIRA"</string>
+    <string name="meituan_package">com.sankuai.meituan</string>
+    <string name="modify_data">Modify data</string>
+    <string name="not_show_again">Upload automatically next time</string>
+    <string name="pinduoduo_package">com.xunmeng.pinduoduo</string>
+    <string name="pkg_android_bluetooth">com.android.bluetooth</string>
+    <string name="pkg_android_vending">com.android.vending</string>
+    <string name="pkg_camera">com.android.camera</string>
+    <string name="pkg_chrome">com.android.chrome</string>
+    <string name="pkg_contacts">com.android.contacts</string>
+    <string name="pkg_deskclock">com.android.deskclock</string>
+    <string name="pkg_fileexplorer">com.android.fileexplorer</string>
+    <string name="pkg_miui_bugreport">com.miui.bugreport</string>
+    <string name="pkg_miui_gallery">com.miui.gallery</string>
+    <string name="pkg_miui_home">com.miui.home</string>
+    <string name="pkg_miui_huanji">com.miui.huanji</string>
+    <string name="pkg_miui_klo_bugreport">com.miui.klo.bugreport</string>
+    <string name="pkg_miui_klo_bugreport_service">com.miui.klo.bugreport.service.FeedbackBackgroundService</string>
+    <string name="pkg_miui_notes">com.miui.notes</string>
+    <string name="pkg_miui_packageinstaller">com.miui.packageinstaller</string>
+    <string name="pkg_miui_securitycenter">com.miui.securitycenter</string>
+    <string name="pkg_miui_voiceassist">com.miui.voiceassist</string>
+    <string name="pkg_miui_wakepath_confirm_activity">com.miui.wakepath.ui.ConfirmStartActivity</string>
+    <string name="pkg_mms">com.android.mms</string>
+    <string name="pkg_phone">com.android.phone</string>
+    <string name="pkg_providers_downloads_ui">com.android.providers.downloads.ui</string>
+    <string name="pkg_providers_telephony">com.android.providers.telephony</string>
+    <string name="pkg_settings">com.android.settings</string>
+    <string name="pkg_traceur">com.android.traceur</string>
+    <string name="pkg_traceur_receiver">com.android.traceur.AppReceiver</string>
+    <string name="pkg_xiaomi_joyose">com.xiaomi.joyose</string>
+    <string name="pkg_xiaomi_market">com.xiaomi.market</string>
+    <string name="pkg_xiaomi_mihomemanager">com.xiaomi.mihomemanager</string>
+    <string name="pkg_xiaomi_winplay">com.xiaomi.winplay</string>
+    <string name="save_data">Save data</string>
+    <string name="screen_off_current">Screen off DC</string>
+    <string name="screen_on_current">Screen on DC</string>
+    <string name="size_byte">B</string>
+    <string name="size_giga_byte">GB</string>
+    <string name="size_kilo_byte">KB</string>
+    <string name="size_mega_byte">MB</string>
+    <string name="size_peta_byte">PB</string>
+    <string name="size_tera_byte">TB</string>
+    <string name="submit_dialog_cancel">Cancel</string>
+    <string name="submit_dialog_confirm">Upload</string>
+    <string name="submit_dialog_content">Upload logs to help us locate and solve this problem? Logs may contain your personal info, including the info about your location.</string>
+    <string name="submit_dialog_title">An error occurred</string>
+    <string name="taobao_package">com.taobao.taobao</string>
+    <string name="thermal_cancel">Cancel</string>
+    <string name="thermal_confirm">OK</string>
+    <string name="trig_temperature">Start temp</string>
+    <string name="update_profile_failture_not_connect_wifi">"Couldn't update. Connect to WLAN and try again."</string>
+    <string name="update_profile_sucess">Updated from server sucessfully</string>
+    <string name="upper_level_reboot">System Server Abnormal Reboot</string>
+    <string name="upper_prompt_capturelog">"
+Pls capture 284log,offlinelog and submit to JIRA"</string>
+    <string name="wechat_package">com.tencent.mm</string>
+    <string name="weibo_package">com.sina.weibo</string>
+    <string name="youku_package">com.youku.phone</string>
+</resources>

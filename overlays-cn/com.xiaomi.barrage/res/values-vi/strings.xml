@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="bubble_stye_custom_packages">
+        <item>com.android.mms</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.sina.weibo</item>
+        <item>com.tencent.wework</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.taobao.taobao</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.ss.android.lark.kami</item>
+    </string-array>
+    <string-array name="danmu_preview_text_default">
+        <item>Không có thông tin nào không thấy, chỉ có người không muốn trả lời</item>
+        <item>Thích một người, trả lời tin nhắn cũng không kìm được mà nhanh hơn</item>
+        <item>Dùng Black Shark chắc chắn sẽ độc thân sao?</item>
+        <item>Chắc là bạn chưa có bạn gái nhỉ</item>
+        <item>Sao bạn có thể không trả lời tin nhắn của tôi, tại sao tôi lại không đợi được tin nhắn của bạn... Chúc ngủ ngon</item>
+        <item>Bạn thân chẳng phải nên trả lời tin nhắn ngay lập tức sao</item>
+        <item>Đừng xem nữa, đừng xem nữa, thể thao điện tử không có chỗ cho tình yêu</item>
+    </string-array>
+    <string-array name="danmu_preview_text_new">
+        <item>Bạn đang dạy tôi làm việc à?</item>
+        <item>Thunder gaba, small bird vodka!!</item>
+        <item>Tôi ngốc thế này, sao bằng chị thông minh tháo vát được cơ chứ! (Bĩu môi)</item>
+        <item>Cùng đi leo núi không?</item>
+        <item>Thanh xuân trở lại</item>
+        <item>Vì vậy tình yêu sẽ biến mất phải không?</item>
+        <item>Các bạn uống trà sữa nhỏ tiếng chút đi, đừng làm phiền tôi húp gió tây</item>
+        <item>Tấm gương của chúng ta</item>
+        <item>Bạn thấy tôi còn cơ hội không?</item>
+        <item>Để lần sau nhé</item>
+    </string-array>
+    <string-array name="im_packages">
+        <item>com.android.mms</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.wework</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.ss.android.lark.kami</item>
+        <item>com.ss.android.lark</item>
+        <item>com.google.android.apps.messaging</item>
+        <item>com.whatsapp</item>
+        <item>com.tencent.tim</item>
+    </string-array>
+    <string-array name="support_barrage_notification_packages">
+        <item>com.android.server.telecom</item>
+        <item>com.android.mms</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.sina.weibo</item>
+        <item>com.tencent.wework</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.taobao.taobao</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.ss.android.lark.kami</item>
+        <item>com.ss.android.lark</item>
+        <item>com.google.android.apps.messaging</item>
+        <item>com.whatsapp</item>
+        <item>com.tencent.tim</item>
+    </string-array>
+    <string-array name="video_scene_packages">
+        <item>com.tencent.qqlive</item>
+        <item>com.qiyi.video</item>
+        <item>com.youku.phone</item>
+        <item>tv.danmaku.bili</item>
+        <item>com.zhongduomei.rrmj.society</item>
+        <item>com.ss.android.article.video</item>
+        <item>com.hunantv.imgo.activity</item>
+        <item>com.miui.video</item>
+    </string-array>
+    <string-array name="voice_video_call_packages">
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.android.server.telecom</item>
+    </string-array>
+    <string name="barrage_app_name">Bullet screen notification</string>
+    <string name="barrage_float_reply_title">Open</string>
+    <string name="barrage_float_reply_title2">Reply</string>
+    <string name="game_assistant">Gamer Studio</string>
+    <string name="game_space">Shark Space</string>
+</resources>

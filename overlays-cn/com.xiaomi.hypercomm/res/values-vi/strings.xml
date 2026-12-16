@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="config_hypercomm_ntp_server">
+        <item>ntp.aliyun.com</item>
+        <item>time1.cloud.tencent.com</item>
+        <item>pool.ntp.org</item>
+        <item>1.pool.ntp.org</item>
+        <item>cn.pool.ntp.org</item>
+    </string-array>
+    <string name="active_data_slot">Active data slot</string>
+    <string name="airport_in_status">Airport Status</string>
+    <string name="app_name">HyperComm</string>
+    <string name="arfcn">Arfcn</string>
+    <string name="band_index">Band index</string>
+    <string name="call_state">Call state</string>
+    <string name="cell_identity">cell Identity</string>
+    <string name="cellular_interface_name">Cellular interFace name</string>
+    <string name="cellular_ipv4_addrs">Cellular IPv4 Addresses</string>
+    <string name="cellular_ipv6_addrs">Cellular IPv6 Addresses</string>
+    <string name="cellular_netId">Cellular NetId</string>
+    <string name="config_operator_qos_accelerate_basetime">2021-09-30T00:00:00+08:00</string>
+    <string name="config_operator_qos_accelerate_devicecode">unknown</string>
+    <string name="core_params_show_button">Core parameter display</string>
+    <string name="core_params_show_phone_slot">Core parameter display-Phone</string>
+    <string name="data_connection_state">Data connection states</string>
+    <string name="data_quality">Data quality</string>
+    <string name="debug_menu_title">HyperComm Debug Menu</string>
+    <string name="default_data_slot">Default data slot</string>
+    <string name="dsda_opt_state">T2 DSDA Opt State</string>
+    <string name="dsda_state">Dsda state</string>
+    <string name="fold_status">Fold status</string>
+    <string name="general_status">General Status</string>
+    <string name="hst_in_status">High-speed rail station status</string>
+    <string name="hst_status">High-speed rail status</string>
+    <string name="ims_registered_state">IMS Registration State</string>
+    <string name="interface_debugging_button">Interface debugging</string>
+    <string name="is_mobile_data_connected">Mobile Data Connection Status</string>
+    <string name="key_log_show_button">Key log display</string>
+    <string name="operator_numeric">Operator numeric</string>
+    <string name="orientation_status">Screen orientation status</string>
+    <string name="port_in_status">Port status</string>
+    <string name="radioState">Radio State</string>
+    <string name="railway_in_status">Train station status</string>
+    <string name="reflect_debug_title">Method debugging</string>
+    <string name="scene_awareness">Scene Awareness</string>
+    <string name="school_in_status">School status</string>
+    <string name="service_state">Network Service State</string>
+    <string name="signal_strength">Network Signal Strength</string>
+    <string name="sim_info">SIM Information</string>
+    <string name="sim_state">Sim State</string>
+    <string name="subscription_infos">SIM Subscription Information</string>
+    <string name="subway_in_status">Subway station status</string>
+    <string name="subway_status">Subway status</string>
+    <string name="venue_in_status">Venue status</string>
+    <string name="voice_data">Voice and Data Status</string>
+    <string name="wifi_connect_status">WLAN connection status</string>
+    <string name="wifi_enable_status">WLAN status</string>
+</resources>

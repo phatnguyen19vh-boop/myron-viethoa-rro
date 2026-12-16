@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="elderly_man_like_apps">
+        <item>com.tencent.mm</item>
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.xunmeng.pinduoduo</item>
+        <item>com.taobao.taobao</item>
+        <item>com.smile.gifmaker</item>
+        <item>com.ss.android.article.news</item>
+        <item>com.baidu.searchbox</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.baidu.haokan</item>
+        <item>com.autonavi.minimap</item>
+    </string-array>
+    <string-array name="global_elderly_man_like_apps">
+        <item>com.whatsapp</item>
+        <item>com.google.android.youtube</item>
+        <item>com.facebook.katana</item>
+        <item>com.instagram.android</item>
+        <item>com.facebook.orca</item>
+        <item>com.zhiliaoapp.musically</item>
+        <item>com.facebook.lite</item>
+        <item>com.mxtech.videoplayer.ad</item>
+        <item>com.viber.voip</item>
+        <item>com.nemo.vidmate</item>
+        <item>org.telegram.messenger</item>
+        <item>com.UCMobile.intl</item>
+        <item>app.buzz.share</item>
+        <item>com.lenovo.anyshare.gps</item>
+        <item>video.like</item>
+        <item>com.imo.android.imoim</item>
+        <item>com.vkontakte.android</item>
+        <item>com.snapchat.android</item>
+        <item>in.startv.hotstar</item>
+        <item>com.phonepe.app</item>
+        <item>com.tencent.ig</item>
+        <item>com.dts.freefireth</item>
+        <item>com.twitter.android</item>
+        <item>com.king.candycrushsaga</item>
+        <item>com.flipkart.android</item>
+        <item>com.spotify.music</item>
+        <item>com.jio.myjio</item>
+        <item>ru.sberbankmobile</item>
+        <item>ru.ok.android</item>
+        <item>net.one97.paytm</item>
+        <item>in.amazon.mShop.android.shopping</item>
+        <item>jp.naver.line.android</item>
+    </string-array>
+    <string name="all_app_category_all">All</string>
+    <string name="all_app_category_communication">Communication</string>
+    <string name="all_app_category_default">Category</string>
+    <string name="all_app_category_entertainment">Entertainment</string>
+    <string name="all_app_category_finance_business">Finance &amp; Business</string>
+    <string name="all_app_category_games">Games</string>
+    <string name="all_app_category_knowledge_education">Knowledge &amp; Education</string>
+    <string name="all_app_category_lifestyle">Lifestyle</string>
+    <string name="all_app_category_news_reading">News &amp; Reading</string>
+    <string name="all_app_category_personal">Personal</string>
+    <string name="all_app_category_personalization">Personalization</string>
+    <string name="all_app_category_photography">Photography</string>
+    <string name="all_app_category_shopping">Shopping</string>
+    <string name="all_app_category_tools">Tools</string>
+    <string name="all_app_category_work">Work</string>
+    <string name="all_apps_setting_classic_title">Classic</string>
+    <string name="all_apps_setting_drawer_title">With App drawer</string>
+    <string name="all_apps_setting_jeejen_title">Lite mode</string>
+    <string name="all_apps_setting_letter_scrollbar">A-Z</string>
+    <string name="all_apps_setting_original_scrollbar">Original layout</string>
+    <string name="all_apps_setting_scroll_bar">Scroll bar</string>
+    <string name="all_apps_setting_title">Home screen</string>
+    <string name="animation_rate_title">Animation speed</string>
+    <string name="app_category_books">Reading</string>
+    <string name="app_category_education">Education</string>
+    <string name="app_category_entertainment">Entertainment</string>
+    <string name="app_category_finance">Finance</string>
+    <string name="app_category_games">Games</string>
+    <string name="app_category_health">Health</string>
+    <string name="app_category_lifestyle">Lifestyle</string>
+    <string name="app_category_music_movie">TV &amp; Music</string>
+    <string name="app_category_news">News</string>
+    <string name="app_category_photos">Photography</string>
+    <string name="app_category_productivity">Productivity</string>
+    <string name="app_category_shopping">Shopping</string>
+    <string name="app_category_social">Social</string>
+    <string name="app_category_sport">Sports</string>
+    <string name="app_category_tools">Tools</string>
+    <string name="app_category_travel">Travel</string>
+    <string name="app_category_vr">VR</string>
+    <string name="application_name">System launcher</string>
+    <string name="application_name_poco">POCO Launcher</string>
+    <string name="auto_add_app_shortcut">Place new apps on the Home screen</string>
+    <string name="auto_disable_screenbuttons_title">Automatically disable navigation buttons</string>
+    <string name="china_mobile_default_folder_title">China Mobile</string>
+    <string name="color_group">Group icons by color</string>
+    <string name="color_group_anim">Animations in color categories</string>
+    <string name="default_folder_title_hot">Popular apps</string>
+    <string name="default_folder_title_hot_path">com.miui.home:string/default_folder_title_hot</string>
+    <string name="default_folder_title_meitu_path">com.miui.home:string/default_folder_title_meitu</string>
+    <string name="default_folder_title_other_apps">Other apps</string>
+    <string name="default_folder_title_other_apps_path">com.miui.home:string/default_folder_title_other_apps</string>
+    <string name="default_folder_title_pc_apps_path">com.miui.home:string/default_folder_title_pc_apps</string>
+    <string name="default_folder_title_recommend">More apps</string>
+    <string name="default_folder_title_recommend_path">com.miui.home:string/default_folder_title_recommend</string>
+    <string name="default_folder_title_tools">Tools</string>
+    <string name="default_folder_title_tools_path">com.miui.home:string/default_folder_title_tools</string>
+    <string name="discovery_data_constant_part_end">&amp;ref=com.miui.home&amp;senderPackageName=com.miui.home&amp;ext_xxx=com.miui.home &amp;show_cta=true&amp;overlayPosition=1&amp;startDownload=true&amp;showToast=true&amp;extInstallUIType=1</string>
+    <string name="drawer_background">Backgrounds</string>
+    <string name="drawer_settings">App drawer</string>
+    <string name="folder_jp_sb_name">SoftBank</string>
+    <string name="folder_name">Folder</string>
+    <string name="fsg_assist_enable_title">Google Assistant</string>
+    <string name="fsg_mistake_touch_title">Gesture confirmation</string>
+    <string name="gadget_clear_button_label">Cleaner</string>
+    <string name="gadget_clock_label">Clock</string>
+    <string name="gadget_dual_clock_label">Dual Clock</string>
+    <string name="gadget_weather_title">Weather</string>
+    <string name="gesture_line_double_click_settings_search_words">Nhấp đúp;Thanh gợi ý nhấp đúp;Thanh trắng nhấp đúp;Thanh trắng nhỏ nhấp đúp;Super XiaoAi;Nhập văn bản Super XiaoAi;Nhập văn bản</string>
+    <string name="gesture_line_long_press_settings_search_words">Nhấn giữ;Dòng gợi ý nhấn giữ;Thanh ngang nhỏ nhấn giữ;Dòng ngang nhỏ nhấn giữ;Super XiaoAi;XiaoAi nhận diện màn hình;Super XiaoAi nhận diện màn hình;Nhập liệu giọng nói Super XiaoAi;Nhập liệu giọng nói</string>
+    <string name="gesture_navigation_shortcut_settings_search_words">Đánh thức;Nhấn đúp;Nhấn giữ;Kích hoạt;Super XiaoAi nhận diện màn hình;Vuốt cạnh tạm dừng;</string>
+    <string name="gesture_tap_lock">Double tap to lock screen</string>
+    <string name="global_app_bar_title">Global app bar</string>
+    <string name="home_gesture_content_center_settings">Content Center settings</string>
+    <string name="home_screen">Home screen</string>
+    <string name="home_switch_personal_assistant">-1 screen</string>
+    <string name="key_shortcut_settings_title">Button shortcuts</string>
+    <string name="launcher_pull_down_title">Swipe down on the Home screen</string>
+    <string name="launcher_search">Home screen search</string>
+    <string name="launcher_slide_up_title">Swipe up on the Home screen</string>
+    <string name="launcher_sliding_up_gesture">Swipe up on the Home screen to open search</string>
+    <string name="launcher_xiaoai">Xiaomi Hyper XiaoAi</string>
+    <string name="lock_screen_cells_title">Lock Home screen layout</string>
+    <string name="manager_group_settings">Manage app categories</string>
+    <string name="memory_clear_nothing_result">Nothing to clear in cache</string>
+    <string name="memory_clear_result_giga">%1$sGB cleared</string>
+    <string name="memory_clear_result_mega">%1$sMB cleared</string>
+    <string name="menu_auto_fill_of_uninstall">Fill cells of uninstalled apps</string>
+    <string name="menu_no_word">"Don't show text"</string>
+    <string name="navigation_guide_hide_gesture_line_title">Hide full screen indicator</string>
+    <string name="navigation_position_title">Navigation buttons position</string>
+    <string name="navigation_shortcut_gesture_line_double_click_title">Double tap full screen indicator</string>
+    <string name="navigation_shortcut_key_gesture_line_long_press_title">Press and hold full screen indicator</string>
+    <string name="navigation_shortcut_side_slide_hold_title">Drag and hold shortcut</string>
+    <string name="navigation_type_full_screen">Gestures</string>
+    <string name="navigation_type_title">System navigation</string>
+    <string name="navigation_type_title_search_words">Toàn màn hình;Cử nhân toàn màn hình;Phím điều hướng;Thanh ngang nhỏ;Thanh điều hướng;Cử nhân hệ thống;Thanh gợi ý cử chỉ dưới cùng;Cạnh dưới màn hình;Đáy màn hình</string>
+    <string name="navigation_type_virtual_key">Buttons</string>
+    <string name="new_default_folder_title_tools">System apps</string>
+    <string name="new_default_folder_title_tools_path">com.miui.home:string/new_default_folder_title_tools</string>
+    <string name="new_open_personal_assistant_settings_simplified">App vault</string>
+    <string name="new_privacy_thumbnail_blur_dim_mode_title">Preview masking in Recents</string>
+    <string name="new_privacy_thumbnail_blur_title">Blur preview for Recents</string>
+    <string name="open_pad_personal_assistant_settings">Home screen widgets</string>
+    <string name="open_personal_assistant_title">App vault</string>
+    <string name="privacy_thumbnail_blur_title">Blur app previews</string>
+    <string name="recents_layout_style">Arrange items in Recents</string>
+    <string name="recents_layout_style_horizontal">Horizontally</string>
+    <string name="recents_layout_style_stack">Stack</string>
+    <string name="recents_layout_style_vertical">Vertically</string>
+    <string name="recommend_app">App suggestions</string>
+    <string name="screen_cells_config_title">Home screen layout</string>
+    <string name="search_settings_title">Home screen search</string>
+    <string name="search_settings_title_synonyms_ask_xiao_ai">Hỏi XiaoAi</string>
+    <string name="search_settings_title_synonyms_classic_search">Tìm kiếm cổ điển</string>
+    <string name="search_settings_title_synonyms_compact_search">Tìm kiếm tối giản</string>
+    <string name="search_settings_title_synonyms_google_search">Tìm kiếm Google</string>
+    <string name="search_settings_title_synonyms_home_search">Tìm kiếm màn hình chính</string>
+    <string name="search_settings_title_synonyms_search">Tìm kiếm</string>
+    <string name="search_settings_title_synonyms_search_bar">Thanh tìm kiếm</string>
+    <string name="search_settings_title_synonyms_system_search">Tìm kiếm hệ thống</string>
+    <string name="show_mem_info_title">Show memory status</string>
+    <string name="side_slide_hold_settings_search_words">Vuốt cạnh;tạm dừng;vuốt cạnh tạm dừng;tạm dừng để gọi;hộp công cụ cạnh;bóng cảm hứng;bóng cảm hứng Xiao Ai;bóng cảm hứng Super Xiao Ai;Super Xiao Ai;</string>
+    <string name="soft_ban_folder_title_apps_path">com.miui.home:string/folder_jp_sb_name</string>
+    <string name="switch_personal_assistant_google">Google Discover</string>
+    <string name="switch_screen_button_order">Mirror buttons</string>
+    <string name="wallpaper">Wallpaper</string>
+</resources>
