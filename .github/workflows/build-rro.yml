@@ -23,9 +23,17 @@ jobs:
           ref: main
 
       - name: Setup Android Build-Tools & Frameworks
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq openjdk-17-jdk zip python3
+          sudo apt-get install -y -qq openjdk-17-jdk zip unzip python3
+          mkdir -p frameworks
+          if gh release download frameworks-latest -p frameworks-latest.zip -D . --clobber 2>/dev/null; then
+            unzip -qo frameworks-latest.zip -d frameworks/
+            rm -f frameworks-latest.zip
+            echo "Đã nạp frameworks từ Release frameworks-latest"
+          fi
           BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
           ANDROID_JAR=$(ls -d ${ANDROID_SDK_ROOT}/platforms/android-* | sort -V | tail -n 1)/android.jar
           INCLUDE_FLAGS="-I $ANDROID_JAR"
