@@ -172,7 +172,7 @@ jobs:
           rm -rf work_ext mnt_tmp raw_tmp
           echo "[DONE] Đã giải mã xong $(ls -1 raw_cn | wc -l) gói APK."
 
-      - name: 4. Gom trùng lặp toàn cục & Dịch siêu tốc (3 luồng x 80 câu)
+      - name: 4. Gom trùng lặp toàn cục & Dịch chuẩn RPM (50 câu/lô)
         if: steps.check.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -181,9 +181,8 @@ jobs:
         run: |
           pip3 install -q deep-translator requests
           python3 -u - << 'EOF'
-          import os, re, glob, json, time, socket, shutil, threading, requests
+          import os, re, glob, json, time, socket, shutil, requests
           import xml.etree.ElementTree as ET
-          from concurrent.futures import ThreadPoolExecutor, as_completed
           from deep_translator import GoogleTranslator
 
           socket.setdefaulttimeout(15)
@@ -310,6 +309,9 @@ jobs:
                   text = text[0].upper() + text[1:]
               return sanitize_vi_output(text)
 
+          class RateLimitError(Exception):
+              pass
+
           def _call_gemini_indexed(url, sub_zh_list):
               batch = [{"i": idx, "z": zh} for idx, zh in enumerate(sub_zh_list)]
               prompt = (
@@ -319,76 +321,79 @@ jobs:
                   "Chỉ trả về mảng JSON hợp lệ dạng [{\"i\":0,\"v\":\"...\"}], không giải thích.\n"
                   + json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
               )
-              last_err = None
-              for attempt in range(1, 4):
-                  try:
-                      resp = requests.post(
-                          url,
-                          json={
-                              "contents": [{"parts": [{"text": prompt}]}],
-                              "generationConfig": {
-                                  "temperature": 0.1,
-                                  "maxOutputTokens": 8192,
-                                  "responseMimeType": "application/json",
-                              },
+              for attempt in range(1, 3):
+                  resp = requests.post(
+                      url,
+                      json={
+                          "contents": [{"parts": [{"text": prompt}]}],
+                          "generationConfig": {
+                              "temperature": 0.1,
+                              "maxOutputTokens": 8192,
+                              "responseMimeType": "application/json",
                           },
-                          timeout=45,
-                      )
-                      if resp.status_code in (429, 500, 502, 503, 504):
-                          wait_s = attempt * 5
-                          time.sleep(wait_s)
+                      },
+                      timeout=45,
+                  )
+                  if resp.status_code == 429:
+                      if attempt == 1:
+                          print("[WAIT-429] Chạm giới hạn phút (429), nghỉ 35s chờ mở khóa nhịp...")
+                          time.sleep(35)
                           continue
-                      resp.raise_for_status()
-                      raw_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                      parsed = json.loads(raw_out)
-                      out = {}
-                      for obj in parsed:
-                          if isinstance(obj, dict) and "i" in obj and "v" in obj:
-                              idx = int(obj["i"])
-                              if 0 <= idx < len(sub_zh_list):
-                                  out[sub_zh_list[idx]] = sanitize_vi_output(obj["v"])
-                      return out
-                  except Exception as e:
-                      last_err = e
-                      if attempt < 3:
-                          time.sleep(attempt * 3)
-              raise RuntimeError(last_err or "Gemini API lỗi sau 3 lần thử")
+                      raise RateLimitError("HTTP 429 - Vượt giới hạn lượt gọi Gemini API")
+                  if resp.status_code in (500, 502, 503, 504):
+                      if attempt == 1:
+                          print(f"[WAIT-{resp.status_code}] Máy chủ Gemini bận, nghỉ 10s thử lại...")
+                          time.sleep(10)
+                          continue
+                      raise RuntimeError(f"HTTP {resp.status_code} - Máy chủ Gemini quá tải")
+                  resp.raise_for_status()
+                  raw_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                  parsed = json.loads(raw_out)
+                  out = {}
+                  for obj in parsed:
+                      if isinstance(obj, dict) and "i" in obj and "v" in obj:
+                          idx = int(obj["i"])
+                          if 0 <= idx < len(sub_zh_list):
+                              out[sub_zh_list[idx]] = sanitize_vi_output(obj["v"])
+                  return out
+              raise RuntimeError("Không nhận được phản hồi hợp lệ")
 
           def translate_unique_gemini(unique_zh_list):
               res = {}
-              CHUNK = 80
+              CHUNK = 50
               url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_KEY}"
               chunks = [unique_zh_list[i:i+CHUNK] for i in range(0, len(unique_zh_list), CHUNK)]
               total_chunks = len(chunks)
-              print(f"[API] Tổng {len(unique_zh_list)} câu độc nhất -> chia thành {total_chunks} lô (3 luồng song song)...")
+              print(f"[API] Tổng {len(unique_zh_list)} câu độc nhất -> {total_chunks} lô (nhịp 4.2s/lô để tránh 429)...")
 
-              def process_chunk(chunk_idx, sub):
+              rate_limit_streak = 0
+              for idx, sub in enumerate(chunks, 1):
                   try:
-                      out = _call_gemini_indexed(url, sub)
-                      time.sleep(0.8)
-                      return chunk_idx, out, None
-                  except Exception as e:
-                      sub_out = {}
-                      for j in range(0, len(sub), 10):
-                          mini = sub[j:j+10]
-                          try:
-                              sub_out.update(_call_gemini_indexed(url, mini))
-                              time.sleep(0.8)
-                          except Exception:
-                              pass
-                      return chunk_idx, sub_out, str(e)
-
-              done_cnt = 0
-              with ThreadPoolExecutor(max_workers=3) as executor:
-                  futures = [executor.submit(process_chunk, idx, ch) for idx, ch in enumerate(chunks, 1)]
-                  for fut in as_completed(futures):
-                      c_idx, out_map, warn = fut.result()
+                      out_map = _call_gemini_indexed(url, sub)
                       res.update(out_map)
-                      done_cnt += 1
-                      if warn:
-                          print(f"[WARN] Lô {c_idx}/{total_chunks} bẻ nhỏ ({len(out_map)} câu xong) | Tiến độ: {done_cnt}/{total_chunks}")
-                      elif done_cnt % 5 == 0 or done_cnt == total_chunks:
-                          print(f"[TIẾN ĐỘ] Hoàn thành {done_cnt}/{total_chunks} lô ({len(res)} câu đã dịch)")
+                      rate_limit_streak = 0
+                      if idx % 5 == 0 or idx == total_chunks:
+                          print(f"[TIẾN ĐỘ] Lô {idx}/{total_chunks} xong ({len(res)}/{len(unique_zh_list)} câu)")
+                      if idx < total_chunks:
+                          time.sleep(4.2)
+                  except RateLimitError as e:
+                      rate_limit_streak += 1
+                      print(f"[WARN] Lô {idx}/{total_chunks} dừng do {e}")
+                      if rate_limit_streak >= 2:
+                          print("[STOP-QUOTA] API key đã hết hạn mức ngày (RPD). Dừng gọi API để lưu ngay kết quả đã dịch!")
+                          break
+                  except json.JSONDecodeError as e:
+                      print(f"[WARN] Lô {idx}/{total_chunks} vỡ JSON ({e}), bẻ nhỏ thành 15 câu/lần...")
+                      for j in range(0, len(sub), 15):
+                          mini = sub[j:j+15]
+                          try:
+                              res.update(_call_gemini_indexed(url, mini))
+                              time.sleep(4.2)
+                          except Exception as e2:
+                              print(f"[SKIP] Bỏ qua 15 câu lỗi: {e2}")
+                  except Exception as e:
+                      print(f"[WARN] Lô {idx}/{total_chunks} lỗi ({e}), bỏ qua để đi tiếp...")
+                      time.sleep(4.2)
               return res
 
           def translate_unique_glossary(unique_zh_list):
@@ -422,14 +427,12 @@ jobs:
                       time.sleep(2)
               return res
 
-          # 1. Dọn app rác cũ
           for sp in sorted(SKIP_PACKAGES):
               old_spam_dir = f"overlays-cn/{sp}"
               if os.path.isdir(old_spam_dir):
                   shutil.rmtree(old_spam_dir, ignore_errors=True)
                   print(f"[CLEAN] Đã xóa thư mục app rác cũ: {old_spam_dir}")
 
-          # 2. Nạp cache cũ theo (pkg, key)
           cached_by_pkg_key = {}
           if not CLEAR_CACHE and os.path.isdir("overlays-cn"):
               for pkg in os.listdir("overlays-cn"):
@@ -454,7 +457,6 @@ jobs:
                   except Exception:
                       pass
 
-          # 3. Quét toàn bộ APK, tái sử dụng câu trùng giữa các app & gom câu mới
           global_zh_to_vi = dict(EXACT_UI_MAP)
           unique_zh_needed = set()
           all_pkg_plans = []
@@ -547,7 +549,6 @@ jobs:
               if structures:
                   all_pkg_plans.append((pkg, structures, key_to_source))
 
-          # Loại bỏ những câu đã có trong global_zh_to_vi sau khi quét hết cache các app
           final_to_translate = sorted(z for z in unique_zh_needed if z not in global_zh_to_vi)
           print(f"[THỐNG KÊ] Tổng {total_raw_items} mục CN | Chỉ cần dịch mới {len(final_to_translate)} câu độc nhất.")
 
@@ -557,9 +558,8 @@ jobs:
                   global_zh_to_vi.update(translate_unique_gemini(final_to_translate))
               else:
                   global_zh_to_vi.update(translate_unique_glossary(final_to_translate))
-              print(f"[DONE-API] Dịch xong sau {int(time.time() - t0)} giây!")
+              print(f"[DONE-API] Hoàn tất khâu dịch sau {int(time.time() - t0)} giây!")
 
-          # 4. Ghi file XML cho từng gói ứng dụng
           def resolve_val(k, key_to_source):
               mode, val = key_to_source[k]
               if mode == "direct":
