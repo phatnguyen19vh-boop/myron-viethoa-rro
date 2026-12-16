@@ -177,7 +177,7 @@ jobs:
               raise SystemExit("Lỗi: Không có gói RRO nào được biên dịch thành công!")
           EOF
 
-      - name: Generate Standalone post-fs-data.sh & Package 2 APatch Modules
+      - name: Generate Standalone Scripts & Package 2 APatch Modules
         run: |
           cat << 'SH_EOF' > post-fs-data.sh
           #!/system/bin/sh
@@ -205,9 +205,49 @@ jobs:
           chmod 0644 /product/overlay/*.apk
           chcon -R u:object_r:system_file:s0 /product/overlay
           SH_EOF
-          chmod 0755 post-fs-data.sh
+
+          cat << 'SH_EOF' > service.sh
+          #!/system/bin/sh
+          # Khóa tiến trình để tránh chạy trùng khi cài cả 2 module Apps và SystemUI
+          LOCKDIR="/dev/viethoa_umount.lock"
+          mkdir "$LOCKDIR" 2>/dev/null || exit 0
+
+          while [ "$(getprop sys.boot_completed)" != "1" ]; do
+            sleep 2
+          done
+
+          BB="/data/adb/ap/bin/busybox"
+          [ -x "$BB" ] || BB="busybox"
+          INIT_NS=$(readlink /proc/1/ns/mnt)
+
+          TARGETS="vnid|bank|vcb|techcombank|mbmobile|bidv|vietinbank|acb|tpb|vpbank|sacombank|vib|hdbank|ocb|msb|shb|seabank|eximbank|agribank|momo|zalopay|vnpay|viettelpay|cake|timo|tnex|liobank|vikki|detector|keyattestation"
+
+          while true; do
+            for pid_dir in /proc/[0-9]*; do
+              pid=${pid_dir#/proc/}
+              [ -r "$pid_dir/cmdline" ] || continue
+              pkg=$(tr '\0' ' ' < "$pid_dir/cmdline" 2>/dev/null | awk '{print $1}')
+              case "$pkg" in
+                ""|*:*) continue ;;
+              esac
+              if echo "$pkg" | grep -Eiq "$TARGETS"; then
+                app_ns=$(readlink "$pid_dir/ns/mnt" 2>/dev/null)
+                if [ -n "$app_ns" ] && [ "$app_ns" != "$INIT_NS" ]; then
+                  if grep -q " /product/overlay " "$pid_dir/mountinfo" 2>/dev/null; then
+                    "$BB" nsenter -t "$pid" -m umount -l /product/overlay 2>/dev/null
+                  fi
+                fi
+              fi
+            done
+            sleep 1.5
+          done
+          SH_EOF
+
+          chmod 0755 post-fs-data.sh service.sh
           cp post-fs-data.sh out_apps/post-fs-data.sh
           cp post-fs-data.sh out_sysui/post-fs-data.sh
+          cp service.sh out_apps/service.sh
+          cp service.sh out_sysui/service.sh
 
           G_VER=$(cat overlays/.version 2>/dev/null || echo "custom")
           C_VER=$(cat overlays-cn/.version 2>/dev/null || echo "none")
@@ -215,10 +255,10 @@ jobs:
           echo "REL_VER=$VER" >> $GITHUB_ENV
           echo "TITLE_VER=${G_VER} + ${C_VER}" >> $GITHUB_ENV
 
-          printf "id=myron_viethoa_apps\nname=Myron VietHoa Apps (No-Meta)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO 2 lop (%s + %s) - Khong can Metamodule\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_apps/module.prop
+          printf "id=myron_viethoa_apps\nname=Myron VietHoa Apps (No-Meta + Stealth)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO 2 lop (%s + %s) - Tu nap & tu an mountinfo\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_apps/module.prop
           (cd out_apps && zip -r9 "../Myron-VietHoa-Apps-${VER}.zip" .)
 
-          printf "id=myron_viethoa_framework_sysui\nname=Myron VietHoa SystemUI (No-Meta)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO SystemUI 2 lop (%s + %s) - Khong can Metamodule\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_sysui/module.prop
+          printf "id=myron_viethoa_framework_sysui\nname=Myron VietHoa SystemUI (No-Meta + Stealth)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO SystemUI 2 lop (%s + %s) - Tu nap & tu an mountinfo\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_sysui/module.prop
           (cd out_sysui && zip -r9 "../Myron-VietHoa-Framework-SystemUI-${VER}.zip" .)
 
       - name: Publish GitHub Release
