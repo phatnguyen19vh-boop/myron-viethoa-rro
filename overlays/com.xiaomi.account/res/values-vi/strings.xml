@@ -283,7 +283,6 @@ Hiện bạn có thể đăng nhập Tài khoản Xiaomi bằng %s."</string>
     <string name="find_device_unknown_error">Không thể nhận trạng thái thiết bị. Chờ một hoặc hai phút và thử lại.</string>
     <string name="find_equipment">Tìm thiết bị</string>
     <string name="find_new_apk_version">Cập nhật khả dụng</string>
-    <string name="fmt_calendar_date_picker_header_date">dd/MM/yyyy</string>
     <string name="fmt_chinese_date">N月e</string>
     <string name="fmt_date">D</string>
     <string name="fmt_date_day">d</string>
@@ -491,10 +490,6 @@ Hiện bạn có thể đăng nhập Tài khoản Xiaomi bằng %s."</string>
     <string name="month_september_shortest">Thg 9</string>
     <string name="more">Thêm</string>
     <string name="morning">Buổi sáng</string>
-    <string name="mover_error_auth_failed">Không thể đăng nhập</string>
-    <string name="mover_error_network">Không thể kết nối mạng</string>
-    <string name="mover_error_server">Xảy ra lỗi</string>
-    <string name="mover_error_timeout">Mạng của bạn không ổn định</string>
     <string name="multi_user_not_show_sync_activity_message_1">Dường như bạn đã sử dụng Tài khoản Xiaomi trên Không gian thứ nhất.</string>
     <string name="multi_user_not_show_sync_activity_message_2">Trong trường hợp đó, tất cả dữ liệu sẽ được đồng bộ vào Không gian thứ hai. Để tránh điều này, không bật đồng bộ với đám mây.</string>
     <string name="multi_user_not_show_sync_activity_title">Không bật đồng bộ với đám mây</string>
