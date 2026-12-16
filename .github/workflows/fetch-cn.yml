@@ -20,7 +20,7 @@ on:
     outputs:
       updated:
         description: "Trả về true nếu có cập nhật mới"
-        value: ${{ steps.commit_step.outputs.pushed }}
+        value: ${{ jobs.fetch.outputs.updated }}
 
 permissions:
   contents: write
