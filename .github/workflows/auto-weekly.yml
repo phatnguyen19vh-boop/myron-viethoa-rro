@@ -1,0 +1,35 @@
+name: Auto Weekly Myron VietHoa RRO
+
+on:
+  schedule:
+    # Chạy tự động lúc 03:00 sáng Chủ Nhật hằng tuần (20:00 UTC Thứ Bảy)
+    - cron: '0 20 * * 6'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ép tải lại cả 2 ROM và đóng gói lại dù chưa có OTA mới"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-global:
+    uses: ./.github/workflows/fetch-global.yml
+    with:
+      force: ${{ inputs.force || false }}
+    secrets: inherit
+
+  update-cn:
+    needs: update-global
+    uses: ./.github/workflows/fetch-cn.yml
+    with:
+      force: ${{ inputs.force || false }}
+    secrets: inherit
+
+  build-release:
+    needs: [update-global, update-cn]
+    if: always() && (needs.update-global.outputs.updated == 'true' || needs.update-cn.outputs.updated == 'true' || inputs.force == true)
+    uses: ./.github/workflows/build-rro.yml
+    secrets: inherit
