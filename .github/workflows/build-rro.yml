@@ -40,10 +40,10 @@ jobs:
 
       - name: Sanitize XML & Compile 2 Layered RRO APKs
         run: |
-          mkdir -p out_apps/system/product/overlay out_sysui/system/product/overlay
+          mkdir -p out_apps/rro_apks out_sysui/rro_apks
           keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
-          python3 - << 'EOF'
+          python3 -u - << 'EOF'
           import os, re, glob, shutil, subprocess, textwrap
           import xml.etree.ElementTree as ET
 
@@ -129,7 +129,6 @@ jobs:
                       dst_file = os.path.join(clean_res, rel)
                       added = sanitize_and_copy(xf, dst_file)
                       str_count += added
-                      # Nhân bản sang values/ để aapt2 link không xóa mất tài nguyên values-vi
                       if added > 0 and rel.startswith("values-vi" + os.sep):
                           fallback_file = os.path.join(clean_res, "values", rel[len("values-vi") + 1:])
                           os.makedirs(os.path.dirname(fallback_file), exist_ok=True)
@@ -167,7 +166,7 @@ jobs:
                       print(f"[FAIL] Bỏ qua gói lỗi {tag}/{pkg}: {e}")
                       continue
 
-                  dest = "out_sysui/system/product/overlay" if pkg in ("android", "com.android.systemui") else "out_apps/system/product/overlay"
+                  dest = "out_sysui/rro_apks" if pkg in ("android", "com.android.systemui") else "out_apps/rro_apks"
                   os.makedirs(dest, exist_ok=True)
                   shutil.copy(signed_apk, dest)
                   built_total += 1
@@ -178,18 +177,48 @@ jobs:
               raise SystemExit("Lỗi: Không có gói RRO nào được biên dịch thành công!")
           EOF
 
-      - name: Package 2 APatch Modules
+      - name: Generate Standalone post-fs-data.sh & Package 2 APatch Modules
         run: |
+          cat << 'SH_EOF' > post-fs-data.sh
+          #!/system/bin/sh
+          if ! grep -q " /product/overlay tmpfs " /proc/mounts; then
+            STAGE="/dev/viethoa_ovl_stage"
+            rm -rf "$STAGE"
+            mkdir -p "$STAGE"
+            cp -af /product/overlay/. "$STAGE/"
+            mount -t tmpfs -o rw,seclabel,relatime,mode=755 tmpfs /product/overlay
+            cp -af "$STAGE"/. /product/overlay/
+            rm -rf "$STAGE"
+          fi
+
+          for mod in /data/adb/modules/myron_viethoa_*; do
+            [ -d "$mod" ] || continue
+            [ -f "$mod/disable" ] && continue
+            [ -f "$mod/remove" ] && continue
+            if [ -d "$mod/rro_apks" ]; then
+              cp -f "$mod"/rro_apks/*.apk /product/overlay/ 2>/dev/null || true
+            fi
+          done
+
+          chown -R 0:0 /product/overlay
+          chmod 0755 /product/overlay
+          chmod 0644 /product/overlay/*.apk
+          chcon -R u:object_r:system_file:s0 /product/overlay
+          SH_EOF
+          chmod 0755 post-fs-data.sh
+          cp post-fs-data.sh out_apps/post-fs-data.sh
+          cp post-fs-data.sh out_sysui/post-fs-data.sh
+
           G_VER=$(cat overlays/.version 2>/dev/null || echo "custom")
           C_VER=$(cat overlays-cn/.version 2>/dev/null || echo "none")
           VER="v$(date +'%Y.%m.%d')-${GITHUB_RUN_NUMBER}"
           echo "REL_VER=$VER" >> $GITHUB_ENV
           echo "TITLE_VER=${G_VER} + ${C_VER}" >> $GITHUB_ENV
 
-          printf "id=myron_viethoa_apps\nname=Myron VietHoa Apps (Global 999 + CN 900)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO 2 lop (%s + %s)\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_apps/module.prop
+          printf "id=myron_viethoa_apps\nname=Myron VietHoa Apps (No-Meta)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO 2 lop (%s + %s) - Khong can Metamodule\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_apps/module.prop
           (cd out_apps && zip -r9 "../Myron-VietHoa-Apps-${VER}.zip" .)
 
-          printf "id=myron_viethoa_framework_sysui\nname=Myron VietHoa SystemUI (Global 999 + CN 900)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO SystemUI 2 lop (%s + %s)\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_sysui/module.prop
+          printf "id=myron_viethoa_framework_sysui\nname=Myron VietHoa SystemUI (No-Meta)\nversion=%s\nversionCode=%s\nauthor=phatnguyen19vh\ndescription=RRO SystemUI 2 lop (%s + %s) - Khong can Metamodule\n" "$VER" "$GITHUB_RUN_NUMBER" "$G_VER" "$C_VER" > out_sysui/module.prop
           (cd out_sysui && zip -r9 "../Myron-VietHoa-Framework-SystemUI-${VER}.zip" .)
 
       - name: Publish GitHub Release
