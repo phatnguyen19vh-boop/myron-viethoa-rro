@@ -1,12 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="config_hypercomm_ntp_server">
-        <item>ntp.aliyun.com</item>
-        <item>time1.cloud.tencent.com</item>
-        <item>pool.ntp.org</item>
-        <item>1.pool.ntp.org</item>
-        <item>cn.pool.ntp.org</item>
-    </string-array>
     <string name="active_data_slot">Active data slot</string>
     <string name="airport_in_status">Airport Status</string>
     <string name="app_name">HyperComm</string>
@@ -55,4 +48,11 @@
     <string name="voice_data">Voice and Data Status</string>
     <string name="wifi_connect_status">WLAN connection status</string>
     <string name="wifi_enable_status">WLAN status</string>
+    <string-array name="config_hypercomm_ntp_server">
+        <item>ntp.aliyun.com</item>
+        <item>time1.cloud.tencent.com</item>
+        <item>pool.ntp.org</item>
+        <item>1.pool.ntp.org</item>
+        <item>cn.pool.ntp.org</item>
+    </string-array>
 </resources>

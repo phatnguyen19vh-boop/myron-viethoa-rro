@@ -1,116 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-        <item>com.android.phone</item>
-        <item>com.miui.yellowpage</item>
-        <item>com.xiaomi.aiasst.service</item>
-        <item>com.xiaomi.bluetooth</item>
-    </string-array>
-    <plurals name="disable_taplus_apps">
-        <item quantity="other">"%d apps aren't using Taplus"</item>
-        <item quantity="one">"%d app isn't using Taplus"</item>
-    </plurals>
-    <plurals name="enable_taplus_apps">
-        <item quantity="other">%d apps are using Taplus</item>
-        <item quantity="one">%d app is using Taplus</item>
-    </plurals>
-    <plurals name="enable_taplus_apps_count">
-        <item quantity="other">%d apps</item>
-        <item quantity="one">%d app</item>
-    </plurals>
-    <plurals name="find_applications">
-        <item quantity="other">Search among %d apps</item>
-        <item quantity="one">Search among %d app</item>
-    </plurals>
-    <plurals name="miuix_appcompat_items_selected">
-        <item quantity="other">%d items selected</item>
-        <item quantity="one">%d item selected</item>
-    </plurals>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
-    <plurals name="privacy_revoke_dialog_positive_text_numbers_description">
-        <item quantity="other">Withdraw. Countdown: %d seconds.</item>
-        <item quantity="one">Withdraw. Countdown: %d second.</item>
-    </plurals>
-    <plurals name="settings_added_blacklist_title">
-        <item quantity="other">%d apps added to exceptions</item>
-        <item quantity="one">%d app added to exceptions</item>
-    </plurals>
-    <plurals name="settings_no_added_blacklist_title">
-        <item quantity="other">%d apps available</item>
-        <item quantity="one">%d app available</item>
-    </plurals>
     <string name="about_contentextension_icp">Số đăng ký ICP: 京ICP备10046444号-64A</string>
     <string name="about_contentextension_phone">Customer service hotline: 400–100–5678</string>
     <string name="accessibility_sliding_button_state_description_off">Turned off</string>
@@ -753,4 +642,115 @@ The restrictions above will be combined with the items you add to your blocklist
     <string name="wednesday_shortest">Wed</string>
     <string name="whitelist_bottom_reminder">Available on selected pages</string>
     <string name="yesterday">Yesterday</string>
+    <plurals name="disable_taplus_apps">
+        <item quantity="other">"%d apps aren't using Taplus"</item>
+        <item quantity="one">"%d app isn't using Taplus"</item>
+    </plurals>
+    <plurals name="enable_taplus_apps">
+        <item quantity="other">%d apps are using Taplus</item>
+        <item quantity="one">%d app is using Taplus</item>
+    </plurals>
+    <plurals name="enable_taplus_apps_count">
+        <item quantity="other">%d apps</item>
+        <item quantity="one">%d app</item>
+    </plurals>
+    <plurals name="find_applications">
+        <item quantity="other">Search among %d apps</item>
+        <item quantity="one">Search among %d app</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">%d items selected</item>
+        <item quantity="one">%d item selected</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="privacy_revoke_dialog_positive_text_numbers_description">
+        <item quantity="other">Withdraw. Countdown: %d seconds.</item>
+        <item quantity="one">Withdraw. Countdown: %d second.</item>
+    </plurals>
+    <plurals name="settings_added_blacklist_title">
+        <item quantity="other">%d apps added to exceptions</item>
+        <item quantity="one">%d app added to exceptions</item>
+    </plurals>
+    <plurals name="settings_no_added_blacklist_title">
+        <item quantity="other">%d apps available</item>
+        <item quantity="one">%d app available</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
 </resources>

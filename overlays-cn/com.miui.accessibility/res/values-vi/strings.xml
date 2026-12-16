@@ -1,246 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="auxiliay_instruction_settings_summary">
-        <item>Hiển thị số</item>
-        <item>Tiếp tục hiển thị số</item>
-        <item>Ẩn số</item>
-    </string-array>
-    <string-array name="auxiliay_instruction_settings_title">
-        <item>Hiển thị số (một lần)</item>
-        <item>Tiếp tục hiển thị số</item>
-        <item>Ẩn số</item>
-    </string-array>
-    <string-array name="basic_navigation_settings_summary">
-        <item>Ứng dụng gần đây, mở ứng dụng gần đây</item>
-        <item>Về màn hình chính, quay lại màn hình chính</item>
-        <item>Quay lại</item>
-        <item>Mở trung tâm điều khiển, vuốt xuống trung tâm điều khiển</item>
-        <item>Mở trung tâm thông báo, vuốt xuống trung tâm thông báo</item>
-        <item>Mở &lt;应用名称&gt;</item>
-        <item>Chọn &lt;标签&gt;</item>
-        <item>Tôi có thể nói gì</item>
-        <item>Xem tất cả lệnh</item>
-        <item>Tạm dừng điều khiển giọng nói, đặt điều khiển giọng nói ở chế độ ngủ</item>
-        <item>Đánh thức điều khiển giọng nói, bật điều khiển giọng nói, bắt đầu điều khiển giọng nói</item>
-        <item>Thoát điều khiển giọng nói, dừng điều khiển giọng nói</item>
-        <item>Cuộn xuống cuối</item>
-        <item>Cuộn lên đầu</item>
-        <item>Chụp màn hình</item>
-    </string-array>
-    <string-array name="basic_navigation_settings_title">
-        <item>Ứng dụng gần đây</item>
-        <item>Về màn hình chính</item>
-        <item>Quay lại</item>
-        <item>Mở trung tâm điều khiển</item>
-        <item>Mở trung tâm thông báo</item>
-        <item>Mở &lt;应用&gt; (chỉ có hiệu lực trên màn hình chính)</item>
-        <item>Chọn &lt;标签&gt;</item>
-        <item>Xem lệnh khả dụng</item>
-        <item>Xem tất cả lệnh</item>
-        <item>Đặt điều khiển giọng nói ở chế độ ngủ</item>
-        <item>Đánh thức điều khiển giọng nói</item>
-        <item>Thoát điều khiển giọng nói</item>
-        <item>Cuộn xuống cuối (trang)</item>
-        <item>Cuộn lên đầu (trang)</item>
-        <item>Chụp màn hình</item>
-    </string-array>
-    <string-array name="equipment_operation_settings_summary">
-        <item>Tăng âm lượng, nhấn phím tăng âm lượng</item>
-        <item>Giảm âm lượng, nhấn phím giảm âm lượng</item>
-        <item>Nhấn giữ nút nguồn</item>
-        <item>Khóa màn hình</item>
-    </string-array>
-    <string-array name="equipment_operation_settings_title">
-        <item>Nhấn phím tăng âm lượng</item>
-        <item>Nhấn phím giảm âm lượng</item>
-        <item>Nhấn giữ phím nguồn</item>
-        <item>Khóa màn hình</item>
-    </string-array>
-    <string-array name="gesture_simulation_settings_summary">
-        <item>Vuốt lên, vuốt lên trên</item>
-        <item>Vuốt xuống, vuốt xuống dưới</item>
-        <item>Vuốt sang trái, vuốt qua trái</item>
-        <item>Vuốt sang phải, vuốt qua phải</item>
-        <item>Phóng to, cử chỉ phóng to, chụm mở hai ngón tay</item>
-        <item>Thu nhỏ, cử chỉ thu nhỏ, chụm lại hai ngón tay</item>
-        <item>Chạm, nhấn một lần</item>
-        <item>Chạm đúp, nhấn hai lần</item>
-        <item>Nhấn giữ, đè</item>
-    </string-array>
-    <string-array name="gesture_simulation_settings_title">
-        <item>Vuốt lên</item>
-        <item>Vuốt xuống</item>
-        <item>Vuốt sang trái</item>
-        <item>Vuốt sang phải</item>
-        <item>Chụm mở hai ngón tay</item>
-        <item>Chụm lại hai ngón tay</item>
-        <item>Chạm</item>
-        <item>Chạm đúp</item>
-        <item>Nhấn giữ</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-        <item>com.android.phone</item>
-        <item>com.miui.yellowpage</item>
-        <item>com.xiaomi.aiasst.service</item>
-        <item>com.xiaomi.bluetooth</item>
-    </string-array>
-    <string-array name="quit_time">
-        <item>Sau 1 phút không thao tác</item>
-        <item>Sau 3 phút không thao tác</item>
-        <item>Sau 5 phút không thao tác</item>
-        <item>Không bao giờ</item>
-    </string-array>
-    <string-array name="quit_time_values">
-        <item>1</item>
-        <item>3</item>
-        <item>5</item>
-        <item>0</item>
-    </string-array>
-    <string-array name="sound_key">
-        <item>KnockDoor</item>
-        <item>SmokeAlarm</item>
-        <item>BabyCry</item>
-        <item>Water</item>
-        <item>Cat</item>
-        <item>Dog</item>
-        <item>SirenAlarm</item>
-        <item>DoorBell</item>
-        <item>FireAlarm</item>
-        <item>Shout</item>
-        <item>Glass</item>
-        <item>Horn</item>
-        <item>Boiling</item>
-        <item>Cough</item>
-    </string-array>
-    <string-array name="sound_source_entries">
-        <item>Mic</item>
-        <item>System sounds</item>
-    </string-array>
-    <string-array name="sound_source_values">
-        <item>0</item>
-        <item>1</item>
-    </string-array>
-    <string-array name="text_control_settings_summary">
-        <item>&lt;Văn bản nhập bằng giọng nói&gt;</item>
-        <item>Xuống dòng</item>
-        <item>Xóa</item>
-        <item>Xóa &lt;số lượng&gt; ký tự</item>
-        <item>Xóa &lt;số lượng&gt; dòng</item>
-        <item>Di chuyển con trỏ lên trước</item>
-        <item>Di chuyển con trỏ lên trước &lt;số lượng&gt;</item>
-        <item>Di chuyển con trỏ về sau</item>
-        <item>Di chuyển con trỏ về sau &lt;số lượng&gt;</item>
-        <item>Di chuyển con trỏ đến cuối</item>
-        <item>Di chuyển con trỏ về đầu</item>
-        <item>Chọn</item>
-    </string-array>
-    <string-array name="text_control_settings_title">
-        <item>&lt;Văn bản nhập bằng giọng nói&gt;</item>
-        <item>Xuống dòng</item>
-        <item>Xóa</item>
-        <item>Xóa &lt;字数&gt; ký tự</item>
-        <item>Xóa &lt;行数&gt; dòng</item>
-        <item>Di chuyển con trỏ về trước</item>
-        <item>Di chuyển con trỏ về trước &lt;个数&gt;</item>
-        <item>Di chuyển con trỏ về sau</item>
-        <item>Di chuyển con trỏ về sau &lt;个数&gt;</item>
-        <item>Di chuyển con trỏ đến cuối</item>
-        <item>Di chuyển con trỏ về đầu</item>
-        <item>Chọn</item>
-    </string-array>
-    <string-array name="tts_vendor_entries">
-        <item>Melissa</item>
-        <item>Matt</item>
-        <item>Molly</item>
-        <item>Mia</item>
-    </string-array>
-    <string-array name="tts_vendor_values">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
-    <plurals name="select_nums">
-        <item quantity="other">%1$s sounds</item>
-        <item quantity="one">%1$s sound</item>
-    </plurals>
-    <plurals name="title_select_nums">
-        <item quantity="other">Selected %1$s items</item>
-        <item quantity="one">Selected %1$s item</item>
-    </plurals>
     <string name="accessibility_tab_statedesc_unselect">Not selected</string>
     <string name="accessibility_voice_access_summary">Voice controls provided by Mi Ditto</string>
     <string name="activate_voice_access_action">Kích hoạt điều khiển bằng giọng nói</string>
@@ -851,4 +610,245 @@ This app also needs to connect to the internet and requires the following permis
     <string name="wifi_on_utterance">Bật WiFi</string>
     <string name="zoom">Phóng to; Cử chỉ phóng to; Dùng hai ngón tay kéo ra</string>
     <string name="zoom_name">Phóng to</string>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="select_nums">
+        <item quantity="other">%1$s sounds</item>
+        <item quantity="one">%1$s sound</item>
+    </plurals>
+    <plurals name="title_select_nums">
+        <item quantity="other">Selected %1$s items</item>
+        <item quantity="one">Selected %1$s item</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="auxiliay_instruction_settings_summary">
+        <item>Hiển thị số</item>
+        <item>Tiếp tục hiển thị số</item>
+        <item>Ẩn số</item>
+    </string-array>
+    <string-array name="auxiliay_instruction_settings_title">
+        <item>Hiển thị số (một lần)</item>
+        <item>Tiếp tục hiển thị số</item>
+        <item>Ẩn số</item>
+    </string-array>
+    <string-array name="basic_navigation_settings_summary">
+        <item>Ứng dụng gần đây, mở ứng dụng gần đây</item>
+        <item>Về màn hình chính, quay lại màn hình chính</item>
+        <item>Quay lại</item>
+        <item>Mở trung tâm điều khiển, vuốt xuống trung tâm điều khiển</item>
+        <item>Mở trung tâm thông báo, vuốt xuống trung tâm thông báo</item>
+        <item>Mở &lt;应用名称&gt;</item>
+        <item>Chọn &lt;标签&gt;</item>
+        <item>Tôi có thể nói gì</item>
+        <item>Xem tất cả lệnh</item>
+        <item>Tạm dừng điều khiển giọng nói, đặt điều khiển giọng nói ở chế độ ngủ</item>
+        <item>Đánh thức điều khiển giọng nói, bật điều khiển giọng nói, bắt đầu điều khiển giọng nói</item>
+        <item>Thoát điều khiển giọng nói, dừng điều khiển giọng nói</item>
+        <item>Cuộn xuống cuối</item>
+        <item>Cuộn lên đầu</item>
+        <item>Chụp màn hình</item>
+    </string-array>
+    <string-array name="basic_navigation_settings_title">
+        <item>Ứng dụng gần đây</item>
+        <item>Về màn hình chính</item>
+        <item>Quay lại</item>
+        <item>Mở trung tâm điều khiển</item>
+        <item>Mở trung tâm thông báo</item>
+        <item>Mở &lt;应用&gt; (chỉ có hiệu lực trên màn hình chính)</item>
+        <item>Chọn &lt;标签&gt;</item>
+        <item>Xem lệnh khả dụng</item>
+        <item>Xem tất cả lệnh</item>
+        <item>Đặt điều khiển giọng nói ở chế độ ngủ</item>
+        <item>Đánh thức điều khiển giọng nói</item>
+        <item>Thoát điều khiển giọng nói</item>
+        <item>Cuộn xuống cuối (trang)</item>
+        <item>Cuộn lên đầu (trang)</item>
+        <item>Chụp màn hình</item>
+    </string-array>
+    <string-array name="equipment_operation_settings_summary">
+        <item>Tăng âm lượng, nhấn phím tăng âm lượng</item>
+        <item>Giảm âm lượng, nhấn phím giảm âm lượng</item>
+        <item>Nhấn giữ nút nguồn</item>
+        <item>Khóa màn hình</item>
+    </string-array>
+    <string-array name="equipment_operation_settings_title">
+        <item>Nhấn phím tăng âm lượng</item>
+        <item>Nhấn phím giảm âm lượng</item>
+        <item>Nhấn giữ phím nguồn</item>
+        <item>Khóa màn hình</item>
+    </string-array>
+    <string-array name="gesture_simulation_settings_summary">
+        <item>Vuốt lên, vuốt lên trên</item>
+        <item>Vuốt xuống, vuốt xuống dưới</item>
+        <item>Vuốt sang trái, vuốt qua trái</item>
+        <item>Vuốt sang phải, vuốt qua phải</item>
+        <item>Phóng to, cử chỉ phóng to, chụm mở hai ngón tay</item>
+        <item>Thu nhỏ, cử chỉ thu nhỏ, chụm lại hai ngón tay</item>
+        <item>Chạm, nhấn một lần</item>
+        <item>Chạm đúp, nhấn hai lần</item>
+        <item>Nhấn giữ, đè</item>
+    </string-array>
+    <string-array name="gesture_simulation_settings_title">
+        <item>Vuốt lên</item>
+        <item>Vuốt xuống</item>
+        <item>Vuốt sang trái</item>
+        <item>Vuốt sang phải</item>
+        <item>Chụm mở hai ngón tay</item>
+        <item>Chụm lại hai ngón tay</item>
+        <item>Chạm</item>
+        <item>Chạm đúp</item>
+        <item>Nhấn giữ</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="quit_time">
+        <item>Sau 1 phút không thao tác</item>
+        <item>Sau 3 phút không thao tác</item>
+        <item>Sau 5 phút không thao tác</item>
+        <item>Không bao giờ</item>
+    </string-array>
+    <string-array name="quit_time_values">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="sound_key">
+        <item>KnockDoor</item>
+        <item>SmokeAlarm</item>
+        <item>BabyCry</item>
+        <item>Water</item>
+        <item>Cat</item>
+        <item>Dog</item>
+        <item>SirenAlarm</item>
+        <item>DoorBell</item>
+        <item>FireAlarm</item>
+        <item>Shout</item>
+        <item>Glass</item>
+        <item>Horn</item>
+        <item>Boiling</item>
+        <item>Cough</item>
+    </string-array>
+    <string-array name="sound_source_entries">
+        <item>Mic</item>
+        <item>System sounds</item>
+    </string-array>
+    <string-array name="sound_source_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="text_control_settings_summary">
+        <item>&lt;Văn bản nhập bằng giọng nói&gt;</item>
+        <item>Xuống dòng</item>
+        <item>Xóa</item>
+        <item>Xóa &lt;số lượng&gt; ký tự</item>
+        <item>Xóa &lt;số lượng&gt; dòng</item>
+        <item>Di chuyển con trỏ lên trước</item>
+        <item>Di chuyển con trỏ lên trước &lt;số lượng&gt;</item>
+        <item>Di chuyển con trỏ về sau</item>
+        <item>Di chuyển con trỏ về sau &lt;số lượng&gt;</item>
+        <item>Di chuyển con trỏ đến cuối</item>
+        <item>Di chuyển con trỏ về đầu</item>
+        <item>Chọn</item>
+    </string-array>
+    <string-array name="text_control_settings_title">
+        <item>&lt;Văn bản nhập bằng giọng nói&gt;</item>
+        <item>Xuống dòng</item>
+        <item>Xóa</item>
+        <item>Xóa &lt;字数&gt; ký tự</item>
+        <item>Xóa &lt;行数&gt; dòng</item>
+        <item>Di chuyển con trỏ về trước</item>
+        <item>Di chuyển con trỏ về trước &lt;个数&gt;</item>
+        <item>Di chuyển con trỏ về sau</item>
+        <item>Di chuyển con trỏ về sau &lt;个数&gt;</item>
+        <item>Di chuyển con trỏ đến cuối</item>
+        <item>Di chuyển con trỏ về đầu</item>
+        <item>Chọn</item>
+    </string-array>
+    <string-array name="tts_vendor_entries">
+        <item>Melissa</item>
+        <item>Matt</item>
+        <item>Molly</item>
+        <item>Mia</item>
+    </string-array>
+    <string-array name="tts_vendor_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

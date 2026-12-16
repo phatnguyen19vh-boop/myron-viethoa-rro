@@ -1,13 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <plurals name="gb_game_macro_action_unit_count">
-        <item quantity="other">%d times</item>
-        <item quantity="one">%d time</item>
-    </plurals>
-    <plurals name="gb_game_macro_action_unit_seconds">
-        <item quantity="other">%d secs</item>
-        <item quantity="one">%d sec</item>
-    </plurals>
     <string name="app_name">MiMacro</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
@@ -92,4 +84,12 @@
     <string name="times">times</string>
     <string name="two_guide_introduce">Tap the screen one by one to create a set of actions</string>
     <string name="using_tutorial">Use tutorial</string>
+    <plurals name="gb_game_macro_action_unit_count">
+        <item quantity="other">%d times</item>
+        <item quantity="one">%d time</item>
+    </plurals>
+    <plurals name="gb_game_macro_action_unit_seconds">
+        <item quantity="other">%d secs</item>
+        <item quantity="one">%d sec</item>
+    </plurals>
 </resources>

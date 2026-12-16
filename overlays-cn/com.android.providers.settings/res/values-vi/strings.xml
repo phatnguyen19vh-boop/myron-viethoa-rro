@@ -1,14 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="entryvalues_font_size">
-        <item>0.85</item>
-        <item>1.0</item>
-        <item>1.15</item>
-        <item>1.30</item>
-        <item>1.50</item>
-        <item>1.80</item>
-        <item>2.0</item>
-    </string-array>
     <string name="airplane_mode_toggleable_radios">bluetooth,wifi</string>
     <string name="def_airplane_mode_radios">cell,bluetooth,uwb,wifi,wimax</string>
     <string name="def_backup_transport">com.android.localtransport/.LocalTransport</string>
@@ -26,4 +17,13 @@
     <string name="def_wearable_leSystemCapabilities">1</string>
     <string name="def_wearable_systemCapabilities">3</string>
     <string name="def_wireless_charging_started_sound">/system/media/audio/ui/charge_wireless.ogg</string>
+    <string-array name="entryvalues_font_size">
+        <item>0.85</item>
+        <item>1.0</item>
+        <item>1.15</item>
+        <item>1.30</item>
+        <item>1.50</item>
+        <item>1.80</item>
+        <item>2.0</item>
+    </string-array>
 </resources>

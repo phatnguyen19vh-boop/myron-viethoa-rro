@@ -1,156 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="history_net_diag_err_link_quality">
-        <item>Poor Wi-Fi link quality during historical anomalies. Try changing the router channel or restarting the router.</item>
-        <item>Gateway inaccessible during historical anomalies. Try reconnecting to Wi-Fi or restarting the router.</item>
-        <item>Historical anomalies indicate significant Wi-Fi channel interference. Try changing the router channel or restarting the router.</item>
-    </string-array>
-    <string-array name="history_net_diag_err_link_quality_china">
-        <item>Historical anomalies indicate poor WLAN link quality. Try changing the router channel or restarting the router.</item>
-        <item>Historical data shows the gateway was inaccessible. Please try reconnecting to the WLAN or restarting the router.</item>
-        <item>Historical data shows significant interference on the current WLAN channel. Please try changing the router channel or restarting the router.</item>
-    </string-array>
-    <string-array name="history_net_diag_err_network_latency">
-        <item>Previous WiFi local network latency was high. Please try restarting your router or selecting another network.</item>
-        <item>"Previous WiFi internet latency was high. Please check your carrier's network or select another network."</item>
-    </string-array>
-    <string-array name="history_net_diag_err_network_rssi">
-        <item>During historical anomalies, Wi-Fi signal strength was weak. Please move to an area with stronger signal for optimal experience.</item>
-        <item>During historical anomalies, Wi-Fi signal strength fluctuated significantly. Please move to an area with stronger signal for optimal experience.</item>
-    </string-array>
-    <string-array name="history_net_diag_err_network_rssi_china">
-        <item>Historical anomalies indicate weak WLAN signal. Please move to an area with stronger signal for optimal experience.</item>
-        <item>Historical anomalies indicate significant fluctuations in WLAN signal. Please move to an area with stronger signal for optimal experience.</item>
-    </string-array>
-    <string-array name="history_net_diag_err_network_topology">
-        <item>During historical anomalies, router network configuration was abnormal. Please check router DHCP settings and Ethernet cable connections.</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-        <item>com.android.phone</item>
-        <item>com.miui.yellowpage</item>
-        <item>com.xiaomi.aiasst.service</item>
-        <item>com.xiaomi.bluetooth</item>
-    </string-array>
-    <string-array name="net_diag_err_network_parameters_china">
-        <item>Switch from static IP to DHCP</item>
-        <item>IPv6 cannot access the Internet under the current WLAN, and the IPv6 function needs to be disabled</item>
-        <item>The current WLAN is configured with a static IP address. IPv6 cannot access the Internet. Please try to change to DHCP and disable the IPv6 function.</item>
-    </string-array>
-    <string-array name="passport_alphabet_table">
-        <item>\#</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-    </string-array>
-    <string-array name="wifi_diag_err_router_info">
-        <item>"The network is currently set to dual-band coexistence. Please try disabling the router's dual-band coexistence feature."</item>
-        <item>"The network is currently configured as a Wi-Fi 7 Mlo network. Please try disabling the router's Mlo option."</item>
-    </string-array>
-    <string-array name="wifi_diag_err_router_info_china">
-        <item>"The network is currently set to dual-band coexistence. Please try disabling the router's dual-band coexistence feature."</item>
-        <item>"The network is currently configured as a WLAN 7 Mlo network. Please try disabling the router's Mlo option."</item>
-    </string-array>
-    <string-array name="wifi_diag_err_sta_settings">
-        <item>The “Block all connections not using VPN” setting is enabled. Please disable it and try again.</item>
-        <item>VPN is enabled. Please disable it and try again.</item>
-        <item>Please try switching to a 5G network or disabling Bluetooth.</item>
-    </string-array>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
     <string name="accessibility_tab_statedesc_unselect">Not selected</string>
     <string name="bluetooth_abnormal_a2dp_no_sound">Phát âm thanh phương tiện nhưng cả loa điện thoại và thiết bị Bluetooth đều không có tiếng</string>
     <string name="bluetooth_abnormal_bond">Không thể ghép nối và kết nối điện thoại với thiết bị Bluetooth</string>
@@ -456,4 +305,155 @@ Delta update size: %2$s"</string>
     <string name="xiaomi_update_sdk_megabytes_unit">%1$sMB</string>
     <string name="xiaomi_update_sdk_update_dialog_cancel">Not now</string>
     <string name="xiaomi_update_sdk_update_dialog_ok">Update</string>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="history_net_diag_err_link_quality">
+        <item>Poor Wi-Fi link quality during historical anomalies. Try changing the router channel or restarting the router.</item>
+        <item>Gateway inaccessible during historical anomalies. Try reconnecting to Wi-Fi or restarting the router.</item>
+        <item>Historical anomalies indicate significant Wi-Fi channel interference. Try changing the router channel or restarting the router.</item>
+    </string-array>
+    <string-array name="history_net_diag_err_link_quality_china">
+        <item>Historical anomalies indicate poor WLAN link quality. Try changing the router channel or restarting the router.</item>
+        <item>Historical data shows the gateway was inaccessible. Please try reconnecting to the WLAN or restarting the router.</item>
+        <item>Historical data shows significant interference on the current WLAN channel. Please try changing the router channel or restarting the router.</item>
+    </string-array>
+    <string-array name="history_net_diag_err_network_latency">
+        <item>Previous WiFi local network latency was high. Please try restarting your router or selecting another network.</item>
+        <item>"Previous WiFi internet latency was high. Please check your carrier's network or select another network."</item>
+    </string-array>
+    <string-array name="history_net_diag_err_network_rssi">
+        <item>During historical anomalies, Wi-Fi signal strength was weak. Please move to an area with stronger signal for optimal experience.</item>
+        <item>During historical anomalies, Wi-Fi signal strength fluctuated significantly. Please move to an area with stronger signal for optimal experience.</item>
+    </string-array>
+    <string-array name="history_net_diag_err_network_rssi_china">
+        <item>Historical anomalies indicate weak WLAN signal. Please move to an area with stronger signal for optimal experience.</item>
+        <item>Historical anomalies indicate significant fluctuations in WLAN signal. Please move to an area with stronger signal for optimal experience.</item>
+    </string-array>
+    <string-array name="history_net_diag_err_network_topology">
+        <item>During historical anomalies, router network configuration was abnormal. Please check router DHCP settings and Ethernet cable connections.</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="net_diag_err_network_parameters_china">
+        <item>Switch from static IP to DHCP</item>
+        <item>IPv6 cannot access the Internet under the current WLAN, and the IPv6 function needs to be disabled</item>
+        <item>The current WLAN is configured with a static IP address. IPv6 cannot access the Internet. Please try to change to DHCP and disable the IPv6 function.</item>
+    </string-array>
+    <string-array name="passport_alphabet_table">
+        <item>\#</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+    </string-array>
+    <string-array name="wifi_diag_err_router_info">
+        <item>"The network is currently set to dual-band coexistence. Please try disabling the router's dual-band coexistence feature."</item>
+        <item>"The network is currently configured as a Wi-Fi 7 Mlo network. Please try disabling the router's Mlo option."</item>
+    </string-array>
+    <string-array name="wifi_diag_err_router_info_china">
+        <item>"The network is currently set to dual-band coexistence. Please try disabling the router's dual-band coexistence feature."</item>
+        <item>"The network is currently configured as a WLAN 7 Mlo network. Please try disabling the router's Mlo option."</item>
+    </string-array>
+    <string-array name="wifi_diag_err_sta_settings">
+        <item>The “Block all connections not using VPN” setting is enabled. Please disable it and try again.</item>
+        <item>VPN is enabled. Please disable it and try again.</item>
+        <item>Please try switching to a 5G network or disabling Bluetooth.</item>
+    </string-array>
 </resources>

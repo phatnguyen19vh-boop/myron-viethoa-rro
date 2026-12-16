@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="layout_animated_icon_customization">
-        <item>.primary:@sud_system_primary_light</item>
-    </string-array>
     <string name="activate_title">Activate Wi-Fi Calling</string>
     <string name="address_update_error">Unable to update the current emergency address at this time. Please try again later.</string>
     <string name="app_label">VoWiFi Activation</string>
@@ -61,4 +58,7 @@
     <string name="tos_continue">Continue</string>
     <string name="tos_title">Terms and Conditions</string>
     <string name="wfc_activation_error">Unable to activate Wi-Fi calling. Please try again later.</string>
+    <string-array name="layout_animated_icon_customization">
+        <item>.primary:@sud_system_primary_light</item>
+    </string-array>
 </resources>

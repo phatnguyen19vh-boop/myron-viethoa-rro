@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="xiaomi_apn_source_service">com.xiaomi.apn/com.xiaomi.apn.service.CarrierStudioApnSourceService</string>
     <string-array name="config_is_kddi_odds_customized">
         <item>aurora</item>
     </string-array>
@@ -35,5 +36,4 @@
         <item>us</item>
         <item>ca</item>
     </string-array>
-    <string name="xiaomi_apn_source_service">com.xiaomi.apn/com.xiaomi.apn.service.CarrierStudioApnSourceService</string>
 </resources>

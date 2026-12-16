@@ -1,125 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="config_show_datatraffic_dialog_mccmnc">
-        <item>21401</item>
-        <item>21405</item>
-        <item>21407</item>
-    </string-array>
-    <string-array name="config_show_setpassword_dialog_mccmnc">
-        <item>20801</item>
-    </string-array>
-    <string-array name="cota_vf_config_disabled_dialpad_tone_mcc_mnc">
-        <item>23003</item>
-        <item>26202</item>
-        <item>21670</item>
-        <item>27201</item>
-        <item>20404</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-        <item>com.android.phone</item>
-        <item>com.miui.yellowpage</item>
-        <item>com.xiaomi.aiasst.service</item>
-        <item>com.xiaomi.bluetooth</item>
-    </string-array>
-    <string-array name="other_settings_auto_update_at_no_simslot_entries">
-        <item>WLAN only</item>
-        <item>Off</item>
-    </string-array>
-    <string-array name="popular_locales">
-        <item>IN</item>
-        <item>ID</item>
-        <item>MY</item>
-        <item>RU</item>
-        <item>TW</item>
-        <item>HK</item>
-    </string-array>
-    <string-array name="special_locale_codes_global">
-        <item>zh_CN</item>
-        <item>zh_TW</item>
-        <item>zh_HK</item>
-        <item>es_US</item>
-        <item>pt_BR</item>
-    </string-array>
-    <string-array name="special_locale_names_global">
-        <item>Tiếng Trung Giản thể</item>
-        <item>Tiếng Trung Phồn thể (Đài Loan)</item>
-        <item>Tiếng Trung Phồn thể (Hong Kong)</item>
-        <item>Español (América)</item>
-        <item>Português (Brasil)</item>
-    </string-array>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
     <string name="accessibility_tab_statedesc_unselect">Not selected</string>
     <string name="calendar_date_picker_day_of_week_column_header">%1$s</string>
     <string name="check_network_status">"Couldn't verify account due to a network error"</string>
@@ -362,4 +242,124 @@
     <string name="switch_network">Switching Network</string>
     <string name="terms_of_label_space">" "</string>
     <string name="wizard_script_uri">android.resource://com.android.provision/raw/wizard_script</string>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="config_show_datatraffic_dialog_mccmnc">
+        <item>21401</item>
+        <item>21405</item>
+        <item>21407</item>
+    </string-array>
+    <string-array name="config_show_setpassword_dialog_mccmnc">
+        <item>20801</item>
+    </string-array>
+    <string-array name="cota_vf_config_disabled_dialpad_tone_mcc_mnc">
+        <item>23003</item>
+        <item>26202</item>
+        <item>21670</item>
+        <item>27201</item>
+        <item>20404</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="other_settings_auto_update_at_no_simslot_entries">
+        <item>WLAN only</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="popular_locales">
+        <item>IN</item>
+        <item>ID</item>
+        <item>MY</item>
+        <item>RU</item>
+        <item>TW</item>
+        <item>HK</item>
+    </string-array>
+    <string-array name="special_locale_codes_global">
+        <item>zh_CN</item>
+        <item>zh_TW</item>
+        <item>zh_HK</item>
+        <item>es_US</item>
+        <item>pt_BR</item>
+    </string-array>
+    <string-array name="special_locale_names_global">
+        <item>Tiếng Trung Giản thể</item>
+        <item>Tiếng Trung Phồn thể (Đài Loan)</item>
+        <item>Tiếng Trung Phồn thể (Hong Kong)</item>
+        <item>Español (América)</item>
+        <item>Português (Brasil)</item>
+    </string-array>
 </resources>

@@ -1,42 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="passport_account_user_gender_name">
-        <item>Male</item>
-        <item>Female</item>
-    </string-array>
-    <string-array name="passport_alphabet_table">
-        <item>\#</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-    </string-array>
-    <plurals name="mtrl_badge_content_description">
-        <item quantity="other">%d new notifications</item>
-        <item quantity="one">%d new notification</item>
-    </plurals>
     <string name="RMB">¥</string>
     <string name="Set_free_password_threshold_success">Cài đặt thanh toán miễn mật khẩu giá trị nhỏ thành công!</string>
     <string name="VIP">VIP</string>
@@ -166,6 +129,7 @@
     <string name="coupon_tab_title_enable">Chưa sử dụng</string>
     <string name="coupon_tab_title_expired">Đã hết hạn</string>
     <string name="coupon_tab_title_used">Đã sử dụng</string>
+    <string name="coupon_time_begin">Bắt đầu %s</string>
     <string name="coupon_time_expire">Có hiệu lực đến: %s</string>
     <string name="coupon_to_use">Đến sử dụng</string>
     <string name="coupon_verify_cancel">Đã hủy xác thực</string>
@@ -314,6 +278,7 @@
     <string name="force_personinfo_protect_tip6">Do bạn chưa đồng ý với chính sách quyền riêng tư nên không thể vào trò chơi. Nếu bạn muốn tiếp tục trải nghiệm trò chơi, vui lòng tắt trò chơi rồi mở lại và đồng ý với Xiaomi Games</string>
     <string name="force_personinfo_protect_tip7">Rất tiếc, thỏa thuận quyền riêng tư dịch vụ trò chơi đã thay đổi, vui lòng đồng ý với phiên bản Xiaomi Game mới</string>
     <string name="force_personinfo_protect_tip8">sau đó mới có thể tiếp tục trò chơi.</string>
+    <string name="force_personinfo_protect_tip9">, tìm hiểu quyền lợi người dùng của bạn và phương pháp xử lý dữ liệu sử dụng liên quan.</string>
     <string name="forget_pwd">Quên mật khẩu</string>
     <string name="format_count_down">（%1$d）</string>
     <string name="format_full_screen_paycode">Mã thanh toán nhập thủ công là: %1$s</string>
@@ -380,6 +345,7 @@
     <string name="gv_sdk_perm_camera_rationale">Dùng cho dịch vụ nhận diện khuôn mặt trong quá trình xác thực tên thật</string>
     <string name="gv_sdk_perm_location_label">Bật dịch vụ định vị</string>
     <string name="gv_sdk_perm_location_rationale">Lấy thông tin vị trí, được sử dụng để hoàn tất kiểm tra môi trường quét khuôn mặt, kiểm tra bảo mật dịch vụ tín dụng hoặc mục đích chống gian lận</string>
+    <string name="gv_sdk_perm_storage_label">Đọc và ghi bộ nhớ ngoài</string>
     <string name="gv_sdk_perm_storage_rationale">Dùng cho dịch vụ nhận diện khuôn mặt trong quá trình xác thực tên thật</string>
     <string name="hasReceived">Đã nhận</string>
     <string name="has_get_bottom">Đã đến cuối trang rồi</string>
@@ -425,6 +391,8 @@
     <string name="jar_intent_error">Không thể chuyển hướng: Lỗi tham số</string>
     <string name="label">Label</string>
     <string name="label_version">Số phiên bản:</string>
+    <string name="lastDay">Kết thúc sau %s ngày</string>
+    <string name="lastHour">Kết thúc sau %s giờ</string>
     <string name="last_login">Đăng nhập lần cuối:</string>
     <string name="launch_app">Khởi chạy</string>
     <string name="launch_deeplink_error_msg">Liên kết này chưa được hỗ trợ</string>
@@ -443,6 +411,7 @@
     <string name="limited_welfare_spend_return_object">Chi tiêu có thể nhận lại hiện vật</string>
     <string name="limited_welfare_yuan">ND</string>
     <string name="linkpay_account">Số thẻ:</string>
+    <string name="linkpay_account_cannot_be_null">Tài khoản không được để trống</string>
     <string name="linkpay_achieve_charge">Hoàn tất nạp tiền</string>
     <string name="linkpay_app_name">Thanh toán</string>
     <string name="linkpay_back_game">Quay lại trò chơi</string>
@@ -458,6 +427,7 @@
     <string name="linkpay_chinamobile">Di chuyển</string>
     <string name="linkpay_chinatelecom">China Telecom</string>
     <string name="linkpay_chinaunicom">China Unicom</string>
+    <string name="linkpay_choice_charge_style">Vui lòng chọn phương thức thanh toán</string>
     <string name="linkpay_choice_charge_style_left">Chọn phương thức thanh toán</string>
     <string name="linkpay_choice_charge_type">Chọn loại thẻ nạp</string>
     <string name="linkpay_choice_pay_money">Chọn số tiền nạp</string>
@@ -477,6 +447,7 @@
     <string name="linkpay_enter_phonenum_msg">Người dùng China Unicom thân mến: Xác thực SMS tính năng thanh toán thất bại, vui lòng nhập số điện thoại để lấy mã xác thực.</string>
     <string name="linkpay_enter_right_phonenumber">Vui lòng nhập số điện thoại chính xác</string>
     <string name="linkpay_enter_right_verificationcode">Mã xác minh không chính xác</string>
+    <string name="linkpay_enter_verificationcode_msg">Vui lòng nhập mã xác minh</string>
     <string name="linkpay_error">Đã có lỗi xảy ra!</string>
     <string name="linkpay_exit">Thoát</string>
     <string name="linkpay_exit_dialog_title">Thoát thanh toán</string>
@@ -487,6 +458,7 @@
     <string name="linkpay_gamename_title">Tên ứng dụng:</string>
     <string name="linkpay_getsmsresult">Nhận</string>
     <string name="linkpay_getsmsresult_error">Sản phẩm đang được thanh toán, vui lòng đợi lát nữa rồi nhấn nút nhận bên dưới để lấy lại thông tin thanh toán</string>
+    <string name="linkpay_hundred_yuan">100 nhân dân tệ</string>
     <string name="linkpay_id">ID:</string>
     <string name="linkpay_mobile_calls_pay">Nền tảng nạp tiền game di động China Unicom</string>
     <string name="linkpay_morethen_300_thismonth">Xin lỗi, hạn mức thanh toán tháng này đã vượt quá 300 nhân dân tệ</string>
@@ -503,6 +475,10 @@
     <string name="linkpay_payment_alert">Chào mừng bạn sử dụng tính năng thanh toán cước điện thoại di động China Unicom, sau khi thanh toán thành công, hệ thống sẽ gửi tin nhắn nhắc nhở cho bạn.</string>
     <string name="linkpay_payment_faild">Thanh toán thất bại</string>
     <string name="linkpay_paymoney">Số tiền thanh toán:</string>
+    <string name="linkpay_please_choose_paycard_type">Vui lòng chọn loại thẻ thanh toán</string>
+    <string name="linkpay_please_choose_paycard_value">Vui lòng chọn mệnh giá thẻ thanh toán</string>
+    <string name="linkpay_please_enter_verificationcode">Vui lòng nhập mã xác minh:</string>
+    <string name="linkpay_please_enter_verificationcode_toast">Vui lòng nhập mã xác minh</string>
     <string name="linkpay_please_use_3gnet">Vui lòng sử dụng mạng 3G để thanh toán</string>
     <string name="linkpay_price">Giá (xu)</string>
     <string name="linkpay_product">Nội dung sản phẩm</string>
@@ -510,6 +486,8 @@
     <string name="linkpay_prompt">Nhắc nhở</string>
     <string name="linkpay_recharge">Nạp tiền</string>
     <string name="linkpay_request_exception">Yêu cầu bất thường</string>
+    <string name="linkpay_rmb_10">10 nhân dân tệ</string>
+    <string name="linkpay_rmb_100">100 nhân dân tệ</string>
     <string name="linkpay_rmb_20">20 tệ</string>
     <string name="linkpay_rmb_30">30 tệ</string>
     <string name="linkpay_rmb_50">50 tệ</string>
@@ -525,6 +503,7 @@
     <string name="linkpay_service_phonenum">Điện thoại CSKH:</string>
     <string name="linkpay_service_system_error">Lỗi hệ thống máy chủ</string>
     <string name="linkpay_shenzhoufu">Shenzhoufu</string>
+    <string name="linkpay_shenzhoufu_alert">Vui lòng chọn đúng loại thẻ và mệnh giá thanh toán, nếu không có thể dẫn đến thanh toán thất bại hoặc mất số dư, tự chịu hậu quả.</string>
     <string name="linkpay_shenzhoufu_charge">Thanh toán Shenzhoufu</string>
     <string name="linkpay_sms_chargeing">Đang nạp tiền</string>
     <string name="linkpay_sms_confirm_sendsms_content">Chào mừng bạn sử dụng tính năng thanh toán tin nhắn Unicom, nhấp vào nút nạp tiền bên dưới để gửi một tin nhắn mua vật phẩm này.</string>
@@ -546,6 +525,7 @@
     <string name="linkpay_step_3_text">Thao tác nạp tiền</string>
     <string name="linkpay_step_4_text">Hoàn tất nạp tiền</string>
     <string name="linkpay_szf_getresult_error">Lấy thông tin thanh toán thất bại, vui lòng kiểm tra thông tin mặt hàng sau</string>
+    <string name="linkpay_ten_yuan">10 nhân dân tệ</string>
     <string name="linkpay_thirty_yuan">30 tệ</string>
     <string name="linkpay_to_buy">Dùng để mua hàng</string>
     <string name="linkpay_twenty_yuan">20 tệ</string>
@@ -601,6 +581,7 @@
     <string name="login_create_subaccount_tip">Tên tài khoản phụ hỗ trợ 2-10 ký tự</string>
     <string name="login_database_error">Tài khoản của bạn đăng nhập thất bại do lỗi mạng, vui lòng thử lại.</string>
     <string name="login_device_notice">Dưới đây là các thiết bị đăng nhập gần đây, nếu không phải do bạn thao tác, vui lòng xóa kịp thời. Sau khi xóa, thiết bị đó cần đăng nhập lại tài khoản này. Hỗ trợ tối đa 5 thiết bị đăng nhập cùng lúc.</string>
+    <string name="login_error_text">Đăng nhập tài khoản thất bại, vui lòng thử đăng nhập lại</string>
     <string name="login_error_text_local_account_remove_error">Bộ nhớ đệm Tài khoản Xiaomi hiện tại bất thường, vui lòng xóa bộ nhớ đệm "Dịch vụ trò chơi" rồi đăng nhập lại</string>
     <string name="login_error_text_network">Trạng thái mạng bất thường, vui lòng kiểm tra mạng rồi đăng nhập lại</string>
     <string name="login_error_text_system_account_error">Trạng thái Tài khoản Xiaomi bất thường, vui lòng vào hệ thống đăng nhập Tài khoản Xiaomi hoặc chọn tài khoản Xiaomi khác để đăng nhập</string>
@@ -632,15 +613,19 @@
     <string name="login_third_account_view_title">Chuyển tài khoản</string>
     <string name="login_third_account_wb">Weibo</string>
     <string name="login_third_account_wx">WeChat</string>
+    <string name="login_tip_20003">Đăng nhập tài khoản thất bại, mã lỗi [10-20003], vui lòng đăng xuất MiChat rồi đăng nhập lại</string>
     <string name="login_tip_20004">Tài khoản của bạn cần xác minh điện thoại, mã lỗi [10-20004]</string>
     <string name="login_tip_20006">Tài khoản của bạn đã bật xác minh hai bước, mã lỗi [10-20006]</string>
     <string name="login_tip_20007">Tài khoản của bạn cần nhập mã xác minh, mã lỗi [10-20007]</string>
     <string name="login_tip_20008">Đăng nhập tài khoản thất bại, mã lỗi [10-20008]</string>
     <string name="login_tip_20009">Xác thực Miliao thất bại, lỗi kết nối máy chủ, mã lỗi [10-20009]</string>
     <string name="login_tip_20010">Xác thực Miliao thất bại, lỗi kết nối máy chủ, mã lỗi [10-20010]</string>
+    <string name="login_tip_20011">Tài khoản bất thường, mã lỗi [10-20011]</string>
+    <string name="login_tip_20012">Tài khoản bất thường, mã lỗi [10-20012]</string>
     <string name="login_tip_40error">Xác thực người dùng thất bại, nếu muốn tiếp tục, vui lòng thử đăng xuất rồi đăng nhập lại</string>
     <string name="login_tip_error1">Tài khoản của bạn chưa được kích hoạt, vui lòng kích hoạt rồi đăng nhập lại</string>
     <string name="login_tip_error2">Bạn đã hủy quá trình đăng nhập, vui lòng đăng nhập tài khoản Xiaomi trước</string>
+    <string name="login_tip_error4">Vui lòng đăng nhập lại</string>
     <string name="login_tip_error_code">Mã lỗi [%1$s]</string>
     <string name="login_tip_error_loadconfiginfo">Tải cấu hình thất bại, vui lòng đăng nhập lại</string>
     <string name="login_tip_error_msg">Lỗi đăng nhập, vui lòng đăng nhập tài khoản Xiaomi trước</string>
@@ -791,8 +776,14 @@ Please check your local date and try again."</string>
     <string name="mifloat_member_text">Thẻ chơi game</string>
     <string name="mifloat_member_text_label">Nhận gói mã giảm giá %s tệ mỗi tháng</string>
     <string name="mifloat_menu_V_diamond">Kim cương V %s</string>
+    <string name="mifloat_menu_can_exchuange">Có thể đổi %s phiếu</string>
     <string name="mifloat_menu_golden_bean">Đậu vàng %s</string>
     <string name="mifloat_menu_max_can_exchuange">Khấu trừ tối đa %sđ</string>
+    <string name="mifloat_menu_received_coupon">Đã nhận %s phiếu</string>
+    <string name="mifloat_menu_received_gift">Đã nhận %s</string>
+    <string name="mifloat_menu_received_welfare">Còn %s phần thưởng chờ nhận</string>
+    <string name="mifloat_menu_unreceived_coupon">Chờ nhận %s phiếu</string>
+    <string name="mifloat_menu_unreceived_gift">Chờ nhận %s</string>
     <string name="mifloat_message">Tin nhắn</string>
     <string name="mifloat_mid">Xiaomi ID</string>
     <string name="mifloat_mine">Của tôi</string>
@@ -1198,6 +1189,7 @@ Please check your local date and try again."</string>
     <string name="payment_buy_coupon_pkg_failed">Mua sản phẩm trong gói voucher thất bại</string>
     <string name="payment_cancel_trade_failed">Hủy đơn hàng thất bại, vui lòng tiến hành thanh toán lại</string>
     <string name="payment_cancel_trade_waiting">Đang chờ kết quả hủy, vui lòng đợi</string>
+    <string name="payment_close_member_agreement_des">*Lựa chọn đồng nghĩa với việc đồng ý</string>
     <string name="payment_confirm_payment">Vui lòng xác nhận xem thanh toán đã hoàn tất chưa</string>
     <string name="payment_continue_pay_timeout">Đơn hàng đã quá hạn, vui lòng tiến hành thanh toán lại</string>
     <string name="payment_count_down">Đếm ngược</string>
@@ -1226,8 +1218,10 @@ Please check your local date and try again."</string>
     <string name="payment_feedback_edittext_problem">Vui lòng bổ sung chi tiết câu hỏi và góp ý (tùy chọn)</string>
     <string name="payment_feedback_normal_cancel">Hủy thanh toán</string>
     <string name="payment_feedback_now">Gửi phản hồi ngay</string>
+    <string name="payment_feedback_problem_title">Vui lòng chọn vấn đề bạn muốn phản hồi (Bắt buộc)</string>
     <string name="payment_feedback_report_error">Lỗi mạng, vui lòng thử lại</string>
     <string name="payment_feedback_report_succeed">Phản hồi thành công</string>
+    <string name="payment_feedback_select_empty">Vui lòng chọn vấn đề bạn muốn phản hồi</string>
     <string name="payment_fullCut">Đơn từ %1$s giảm %2$s</string>
     <string name="payment_fullcut">Đơn từ %s giảm</string>
     <string name="payment_i_known">Đã hiểu</string>
@@ -1298,11 +1292,16 @@ Please check your local date and try again."</string>
     <string name="payment_prize_detail_bt_disable">Đang tiến hành</string>
     <string name="payment_prize_detail_bt_enable">Nhận</string>
     <string name="payment_prize_detail_bt_finished">Đã nhận</string>
+    <string name="payment_prize_detail_desc">Sự kiện sẽ hết hạn sau %s, số tiền mỗi giao dịch cần ≥ %s nhân dân tệ</string>
     <string name="payment_prize_detail_desc_countdown_time">%s:%s:%s</string>
     <string name="payment_prize_detail_desc_time">%d ngày %d giờ</string>
     <string name="payment_prize_detail_desc_timeout">Sự kiện đã hết hạn</string>
     <string name="payment_prize_detail_desc_timeout_today">Sự kiện hôm nay đã hết hạn</string>
+    <string name="payment_prize_detail_name">Phiếu giảm giá %s nhân dân tệ</string>
     <string name="payment_prize_detail_name_discount">Khấu trừ %d</string>
+    <string name="payment_prize_detail_name_discount_new">Phiếu giảm giá %s</string>
+    <string name="payment_prize_detail_name_mibi">Phiếu quà tặng %s Mi Coin</string>
+    <string name="payment_prize_detail_name_mibi_random">Phiếu quà tặng %s Mi Coin</string>
     <string name="payment_prize_detail_time">Giao dịch thứ %d</string>
     <string name="payment_prize_detail_title">Chi tiết sự kiện</string>
     <string name="payment_prize_detail_title_default_postfix">Phần thưởng</string>
@@ -1444,6 +1443,7 @@ Please check your local date and try again."</string>
     <string name="permission_rationale_header">This service requires you to have the following permissions, and we will strictly abide by relevant laws to protect your personal information:</string>
     <string name="permission_rationale_tail">If you do not agree to call the above permissions, this function will not work properly, but it will not affect your use of the basic functions of this application. You can choose to turn off the above permission call in the Privacy Settings of the App to withdraw your consent.</string>
     <string name="permission_rationale_title">Permission Request</string>
+    <string name="permission_read_storage">Đọc và ghi bộ nhớ</string>
     <string name="permission_reject_to_permission_page_prompt">Rất tiếc, quyền Máy ảnh/Bộ nhớ bị Tắt, vui lòng vào trang cài đặt để bật quyền</string>
     <string name="permission_request">Yêu cầu cấp quyền</string>
     <string name="permission_request_camera_verify">Quyền truy cập máy ảnh</string>
@@ -1455,6 +1455,7 @@ Please check your local date and try again."</string>
     <string name="permission_request_read_phone_state">Bật quyền truy cập điện thoại/cuộc gọi</string>
     <string name="permission_request_read_phone_state_des">Dùng để xác thực tính duy nhất của thiết bị, đảm bảo bạn sử dụng ứng dụng bình thường, an toàn và ngăn chặn thông tin bị đánh cắp</string>
     <string name="permission_request_share_title">Để lưu hình ảnh thiệp chúc mừng sinh nhật, vui lòng cho phép chúng tôi truy cập các quyền sau:</string>
+    <string name="permission_request_storage">Đọc và ghi bộ nhớ điện thoại</string>
     <string name="permission_request_storage_verify">Bật quyền lưu trữ</string>
     <string name="permission_request_storage_verify_des">Dùng để tải lên ảnh giấy tờ tùy thân, hoàn thành xác thực tên thật</string>
     <string name="permission_request_to_grant">Đồng ý và tiếp tục</string>
@@ -1475,6 +1476,7 @@ Please check your local date and try again."</string>
     <string name="pos_pwd_display_yiqianbao">Vui lòng nhập mật khẩu thanh toán YiQianBao:</string>
     <string name="ppplugin_accountpay_prompt">Số dư tài khoản Quan Dân Phó</string>
     <string name="ppplugin_accountpay_prompt_unable">Số dư không đủ</string>
+    <string name="ppplugin_add_card_input_prompt">Vui lòng nhập số thẻ ngân hàng</string>
     <string name="ppplugin_add_card_input_wrong_prompt">Số thẻ ngân hàng không chính xác, vui lòng nhập lại</string>
     <string name="ppplugin_add_card_num_prompt">Số thẻ ngân hàng</string>
     <string name="ppplugin_add_card_supportcard_credit">Thẻ tín dụng</string>
@@ -1498,12 +1500,14 @@ Please check your local date and try again."</string>
     <string name="ppplugin_cardinfo_card_prompt_after">Số thẻ</string>
     <string name="ppplugin_cardinfo_card_prompt_front">Vui lòng điền 4 số cuối của bạn là</string>
     <string name="ppplugin_cardname_empty_prompt">Vui lòng nhập tên chủ thẻ</string>
+    <string name="ppplugin_cardphonenum_empty_prompt">Vui lòng nhập số điện thoại đã đăng ký với thẻ ngân hàng</string>
     <string name="ppplugin_cardphonenum_error_prompt">Vui lòng nhập số điện thoại hợp lệ</string>
     <string name="ppplugin_cardtail_prompt">Đuôi số</string>
     <string name="ppplugin_certno_empty_prompt">Vui lòng nhập số căn cước công dân của bạn</string>
     <string name="ppplugin_certno_error_prompt">Số căn cước công dân không chính xác, vui lòng nhập lại</string>
     <string name="ppplugin_checkcard_fail_prompt">Xác thực thông tin thẻ ngân hàng thất bại</string>
     <string name="ppplugin_codepage_title">Thanh toán di động Quan Dân Phó</string>
+    <string name="ppplugin_confirm_pwd_empty_prompt">Vui lòng nhập mật khẩu xác nhận</string>
     <string name="ppplugin_confirm_pwd_hint">Nhập lại mật khẩu thanh toán</string>
     <string name="ppplugin_confirm_pwd_length_prompt">Vui lòng nhập mật khẩu số xác nhận gồm sáu chữ số</string>
     <string name="ppplugin_confirm_pwd_prompt">Xác nhận mật khẩu</string>
@@ -1633,6 +1637,7 @@ Please check your local date and try again."</string>
     <string name="ppplugin_payhelp_passage5">Trước tiên cần vào trang chọn phương thức thanh toán, ở dòng cuối cùng sẽ thấy tùy chọn "Thêm thẻ ngân hàng", chọn mục này sau đó điền thông tin theo yêu cầu để hoàn tất liên kết thẻ mới.</string>
     <string name="ppplugin_payhelp_passage6">Cần vào trang cài đặt, nhấn "Quên mật khẩu", sau đó làm theo hướng dẫn để điền thông tin cần thiết hoàn tất việc đặt lại mật khẩu.</string>
     <string name="ppplugin_payhelp_passage7">Trước tiên hãy vào trang cài đặt, nhấn "Sửa đổi mật khẩu thanh toán" để vào trang sửa đổi.</string>
+    <string name="ppplugin_payhelp_passage_title1">1. Lần đầu sử dụng thanh toán di động toàn dân phú từ xa nhanh chóng</string>
     <string name="ppplugin_payhelp_passage_title2">2. Làm thế nào để chuyển đổi phương thức thanh toán? Làm thế nào để vào trang "Chọn phương thức thanh toán"?</string>
     <string name="ppplugin_payhelp_passage_title3">3. Làm thế nào để vào trang cài đặt?</string>
     <string name="ppplugin_payhelp_passage_title4">4. Làm thế nào để xem thông tin ưu đãi?</string>
@@ -1646,6 +1651,7 @@ Please check your local date and try again."</string>
     <string name="ppplugin_pw_text_newdevice_prompt">Để đảm bảo an toàn cho quỹ của bạn, vui lòng nhập mật khẩu thanh toán di động Quan Dân Phó để đăng nhập trực tiếp. Nếu quên mật khẩu, vui lòng nhấp vào quên mật khẩu thanh toán di động Quan Dân Phó.</string>
     <string name="ppplugin_pw_text_prompt">Bạn là người dùng Quan Dân Phó (All-in-pay), vui lòng nhập mật khẩu thanh toán để đăng nhập trực tiếp, nếu quên mật khẩu thanh toán, vui lòng nhấn Đăng ký mới hoặc Quên mật khẩu thanh toán.</string>
     <string name="ppplugin_pw_text_prompt_yiqianbao">Để đảm bảo an toàn cho quỹ của bạn, vui lòng nhập mật khẩu thanh toán Ví Nhất Để đăng nhập trực tiếp. Nếu quên mật khẩu thanh toán Ví Nhất Để, vui lòng quay lại Ví Nhất Để để cài đặt.</string>
+    <string name="ppplugin_pwd_empty_prompt">Vui lòng nhập mật khẩu thẻ ngân hàng</string>
     <string name="ppplugin_pwd_length_error_prompt">Vui lòng nhập mật khẩu thẻ ngân hàng gồm 6 chữ số</string>
     <string name="ppplugin_qmf_idcard_realname_title">Vui lòng xác thực căn cước công dân trong Quanminfu</string>
     <string name="ppplugin_query_supportcard_prompt">Xem</string>
@@ -1681,7 +1687,9 @@ Please check your local date and try again."</string>
     <string name="ppplugin_toast_dialog_send_content">Thông tin thanh toán đã được gửi!</string>
     <string name="ppplugin_update_card_list">Lấy danh sách liên kết thẻ mới nhất trực tuyến</string>
     <string name="ppplugin_user_agreement_prompt">Thỏa thuận người dùng</string>
+    <string name="ppplugin_validtime_empty_prompt">Vui lòng chọn thời hạn sử dụng</string>
     <string name="ppplugin_verify_prompt">Mã xác minh</string>
+    <string name="ppplugin_verifycode_empty_prompt">Vui lòng nhập mã xác minh tin nhắn</string>
     <string name="ppplugin_webview_title_coupon">Chi tiết ưu đãi</string>
     <string name="ppplugin_yes_prompt">Xác nhận</string>
     <string name="preferential">Ưu đãi</string>
@@ -1717,12 +1725,14 @@ Please check your local date and try again."</string>
     <string name="rebate_coupon_confirm">￥%1$s Xác nhận</string>
     <string name="rebate_coupon_money">Giảm ￥%1$s bằng phiếu</string>
     <string name="rebate_coupon_quan_number">%1$d thẻ</string>
+    <string name="rebate_coupon_reduce_money">-%1$s nhân dân tệ</string>
     <string name="rebate_coupon_tips">Chọn gói thẻ chơi game để tự động khấu trừ</string>
     <string name="rebate_discontent_use">Gói cước Thẻ chơi thả ga bạn chọn không đáp ứng điều kiện sử dụng</string>
     <string name="rebate_title">Phiếu giảm giá thẻ chơi game</string>
     <string name="received">Nhận</string>
     <string name="redeem">Đổi</string>
     <string name="redeem_coupon">Đổi mã giảm giá</string>
+    <string name="refresh_of_purchase_more_coupon">Làm mới %s</string>
     <string name="required_permissions">android.permission.POST_NOTIFICATIONS;</string>
     <string name="result_is_null">Live detection result is null</string>
     <string name="result_page_title">Chi tiết giao dịch</string>
@@ -1741,6 +1751,7 @@ Please check your local date and try again."</string>
     <string name="seed_due_error_info">Khóa cục bộ đã hết hạn, vui lòng kết nối mạng để cập nhật</string>
     <string name="seed_due_pos_error_info">Khóa cục bộ đã hết hạn, vui lòng kết nối mạng để cập nhật</string>
     <string name="select_pay_amount_above">Số tiền thanh toán vượt quá hạn mức cho một giao dịch, vui lòng chọn lại số tiền hợp lệ để thanh toán!</string>
+    <string name="select_pay_type">Vui lòng chọn phương thức thanh toán bạn muốn!</string>
     <string name="select_pay_type_dialog_confirm">Xác nhận</string>
     <string name="select_pay_type_dialog_text">Gửi thành công!</string>
     <string name="select_pic_source">Chọn nguồn ảnh</string>
@@ -1814,6 +1825,7 @@ Please check your local date and try again."</string>
     <string name="text_login_tip">Thông báo đăng nhập</string>
     <string name="text_message_tiptext">Không nhắc lại trong sự kiện này</string>
     <string name="text_minutes_ago">Phút trước</string>
+    <string name="text_modify_account_failed">Cập nhật tên tài khoản thất bại</string>
     <string name="text_modify_account_name">Đang cập nhật tên tài khoản</string>
     <string name="text_modify_id">Sửa ID trò chơi</string>
     <string name="text_networt_error">Không có mạng, vui lòng kiểm tra lại mạng</string>
@@ -1855,6 +1867,7 @@ Please check your local date and try again."</string>
     <string name="toast_dialog_no_bindcard">Vui lòng mở ứng dụng tên thương nhân APP, liên kết ít nhất một thẻ ngân hàng trong thanh toán nhanh Quanminfu của UnionPay để sử dụng tính năng thanh toán di động tại chỗ POS: Người dùng điện thoại chưa liên kết bất kỳ thẻ ngân hàng hoặc tài khoản trừ tiền nào, không thể sử dụng tính năng thanh toán di động tại chỗ</string>
     <string name="toast_dialog_no_bindcard_poshint">Điện thoại người dùng chưa liên kết thẻ ngân hàng hoặc tài khoản trừ tiền nào, không thể sử dụng tính năng thanh toán di động tại chỗ</string>
     <string name="toast_dialog_view_pay_content">Liên lạc giao dịch chưa hoàn tất, vui lòng áp điện thoại gần máy POS</string>
+    <string name="toast_frozen_account">Tài khoản đang bị đóng băng, vui lòng chọn tài khoản khác để đăng nhập</string>
     <string name="toast_install_qq_first">Vui lòng cài đặt QQ trước</string>
     <string name="toast_install_weibo_first">Vui lòng cài đặt Weibo trước</string>
     <string name="toast_not_support">Chưa hỗ trợ</string>
@@ -1868,6 +1881,7 @@ Please check your local date and try again."</string>
     <string name="trade_password_error">Mật khẩu giao dịch không chính xác, vui lòng nhập lại</string>
     <string name="unReceived">Không thể nhận</string>
     <string name="unknown_error_info">Lỗi không xác định</string>
+    <string name="unselect_rebate_quan">Vui lòng chọn gói cước Thẻ Giải Trí trước khi sử dụng</string>
     <string name="upGrade">Cập nhật</string>
     <string name="updateContent">Nội dung cập nhật:</string>
     <string name="upgrade">Cập nhật</string>
@@ -1910,6 +1924,7 @@ Please check your local date and try again."</string>
     <string name="wechat_auth_result_confirm_button">Hủy chờ</string>
     <string name="wechat_auth_result_confirm_title">Đang chờ kết quả ủy quyền WeChat, vui lòng đợi</string>
     <string name="wechat_payment_scancode">Vui lòng sử dụng &lt;font color=#fda13c&gt;WeChat&lt;/font&gt; quét mã để thanh toán&lt;font color=#fda13c&gt; %.02f NDT&lt;/font&gt;</string>
+    <string name="welfareTime_login">Tích lũy đăng nhập %s~%s tặng phiếu giảm giá</string>
     <string name="welfareTime_login_single_rule">Đăng nhập tích lũy %s ngày có thể nhận lại mã giảm giá</string>
     <string name="welfareTime_login_sub_rule">Đăng nhập có thể nhận lại phiếu giảm giá</string>
     <string name="welfareTime_lottery">%s~%s Tiêu dùng có thể tham gia rút thăm trúng thưởng</string>
@@ -1939,4 +1954,41 @@ Please check your local date and try again."</string>
     <string name="xiaomi_market_sdk_update_dialog_ok">Update</string>
     <string name="xiaomi_market_sdk_update_dialog_title">An update is available</string>
     <string name="yuan">%1$.2f nhân dân tệ</string>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d new notifications</item>
+        <item quantity="one">%d new notification</item>
+    </plurals>
+    <string-array name="passport_account_user_gender_name">
+        <item>Male</item>
+        <item>Female</item>
+    </string-array>
+    <string-array name="passport_alphabet_table">
+        <item>\#</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+    </string-array>
 </resources>

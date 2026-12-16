@@ -1,52 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="elderly_man_like_apps">
-        <item>com.tencent.mm</item>
-        <item>com.eg.android.AlipayGphone</item>
-        <item>com.ss.android.ugc.aweme</item>
-        <item>com.xunmeng.pinduoduo</item>
-        <item>com.taobao.taobao</item>
-        <item>com.smile.gifmaker</item>
-        <item>com.ss.android.article.news</item>
-        <item>com.baidu.searchbox</item>
-        <item>com.tencent.mobileqq</item>
-        <item>com.baidu.haokan</item>
-        <item>com.autonavi.minimap</item>
-    </string-array>
-    <string-array name="global_elderly_man_like_apps">
-        <item>com.whatsapp</item>
-        <item>com.google.android.youtube</item>
-        <item>com.facebook.katana</item>
-        <item>com.instagram.android</item>
-        <item>com.facebook.orca</item>
-        <item>com.zhiliaoapp.musically</item>
-        <item>com.facebook.lite</item>
-        <item>com.mxtech.videoplayer.ad</item>
-        <item>com.viber.voip</item>
-        <item>com.nemo.vidmate</item>
-        <item>org.telegram.messenger</item>
-        <item>com.UCMobile.intl</item>
-        <item>app.buzz.share</item>
-        <item>com.lenovo.anyshare.gps</item>
-        <item>video.like</item>
-        <item>com.imo.android.imoim</item>
-        <item>com.vkontakte.android</item>
-        <item>com.snapchat.android</item>
-        <item>in.startv.hotstar</item>
-        <item>com.phonepe.app</item>
-        <item>com.tencent.ig</item>
-        <item>com.dts.freefireth</item>
-        <item>com.twitter.android</item>
-        <item>com.king.candycrushsaga</item>
-        <item>com.flipkart.android</item>
-        <item>com.spotify.music</item>
-        <item>com.jio.myjio</item>
-        <item>ru.sberbankmobile</item>
-        <item>ru.ok.android</item>
-        <item>net.one97.paytm</item>
-        <item>in.amazon.mShop.android.shopping</item>
-        <item>jp.naver.line.android</item>
-    </string-array>
     <string name="all_app_category_all">All</string>
     <string name="all_app_category_communication">Communication</string>
     <string name="all_app_category_default">Category</string>
@@ -152,6 +105,7 @@
     <string name="new_privacy_thumbnail_blur_title">Blur preview for Recents</string>
     <string name="open_pad_personal_assistant_settings">Home screen widgets</string>
     <string name="open_personal_assistant_title">App vault</string>
+    <string name="open_personal_assistant_title_synonyms">Màn hình âm</string>
     <string name="privacy_thumbnail_blur_title">Blur app previews</string>
     <string name="recents_layout_style">Arrange items in Recents</string>
     <string name="recents_layout_style_horizontal">Horizontally</string>
@@ -174,4 +128,51 @@
     <string name="switch_personal_assistant_google">Google Discover</string>
     <string name="switch_screen_button_order">Mirror buttons</string>
     <string name="wallpaper">Wallpaper</string>
+    <string-array name="elderly_man_like_apps">
+        <item>com.tencent.mm</item>
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.xunmeng.pinduoduo</item>
+        <item>com.taobao.taobao</item>
+        <item>com.smile.gifmaker</item>
+        <item>com.ss.android.article.news</item>
+        <item>com.baidu.searchbox</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.baidu.haokan</item>
+        <item>com.autonavi.minimap</item>
+    </string-array>
+    <string-array name="global_elderly_man_like_apps">
+        <item>com.whatsapp</item>
+        <item>com.google.android.youtube</item>
+        <item>com.facebook.katana</item>
+        <item>com.instagram.android</item>
+        <item>com.facebook.orca</item>
+        <item>com.zhiliaoapp.musically</item>
+        <item>com.facebook.lite</item>
+        <item>com.mxtech.videoplayer.ad</item>
+        <item>com.viber.voip</item>
+        <item>com.nemo.vidmate</item>
+        <item>org.telegram.messenger</item>
+        <item>com.UCMobile.intl</item>
+        <item>app.buzz.share</item>
+        <item>com.lenovo.anyshare.gps</item>
+        <item>video.like</item>
+        <item>com.imo.android.imoim</item>
+        <item>com.vkontakte.android</item>
+        <item>com.snapchat.android</item>
+        <item>in.startv.hotstar</item>
+        <item>com.phonepe.app</item>
+        <item>com.tencent.ig</item>
+        <item>com.dts.freefireth</item>
+        <item>com.twitter.android</item>
+        <item>com.king.candycrushsaga</item>
+        <item>com.flipkart.android</item>
+        <item>com.spotify.music</item>
+        <item>com.jio.myjio</item>
+        <item>ru.sberbankmobile</item>
+        <item>ru.ok.android</item>
+        <item>net.one97.paytm</item>
+        <item>in.amazon.mShop.android.shopping</item>
+        <item>jp.naver.line.android</item>
+    </string-array>
 </resources>

@@ -1,5 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="barrage_app_name">Bullet screen notification</string>
+    <string name="barrage_float_reply_title">Open</string>
+    <string name="barrage_float_reply_title2">Reply</string>
+    <string name="game_assistant">Gamer Studio</string>
+    <string name="game_space">Shark Space</string>
     <string-array name="bubble_stye_custom_packages">
         <item>com.android.mms</item>
         <item>com.tencent.mm</item>
@@ -78,9 +83,4 @@
         <item>com.tencent.mobileqq</item>
         <item>com.android.server.telecom</item>
     </string-array>
-    <string name="barrage_app_name">Bullet screen notification</string>
-    <string name="barrage_float_reply_title">Open</string>
-    <string name="barrage_float_reply_title2">Reply</string>
-    <string name="game_assistant">Gamer Studio</string>
-    <string name="game_space">Shark Space</string>
 </resources>

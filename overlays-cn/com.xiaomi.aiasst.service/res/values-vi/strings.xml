@@ -1,173 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="entries_dropdown_preference">
-        <item>Đồ họa</item>
-        <item>Số nội bộ</item>
-        <item>Số bên ngoài</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-        <item>com.android.phone</item>
-        <item>com.miui.yellowpage</item>
-        <item>com.xiaomi.aiasst.service</item>
-        <item>com.xiaomi.bluetooth</item>
-    </string-array>
-    <plurals name="a_hour_ago">
-        <item quantity="other">1 hour ago</item>
-    </plurals>
-    <plurals name="abbrev_a_hour_ago">
-        <item quantity="other">%d hour ago</item>
-    </plurals>
-    <plurals name="abbrev_half_hour_ago">
-        <item quantity="other">Half an hour ago</item>
-    </plurals>
-    <plurals name="abbrev_in_a_hour">
-        <item quantity="other">In %d hour</item>
-    </plurals>
-    <plurals name="abbrev_in_half_hour">
-        <item quantity="other">In half an hour</item>
-    </plurals>
-    <plurals name="abbrev_in_less_than_one_minute">
-        <item quantity="other">Immediately</item>
-    </plurals>
-    <plurals name="abbrev_in_num_minutes">
-        <item quantity="other">In %d mins</item>
-        <item quantity="one">In %d min</item>
-    </plurals>
-    <plurals name="abbrev_less_than_one_minute_ago">
-        <item quantity="other">Just now</item>
-    </plurals>
-    <plurals name="abbrev_num_minutes_ago">
-        <item quantity="other">%d mins ago</item>
-        <item quantity="one">%d min ago</item>
-    </plurals>
-    <plurals name="callNoAnswerTimeFormat">
-        <item quantity="other">Range %1$d times</item>
-        <item quantity="one">Range %1$d time</item>
-    </plurals>
-    <plurals name="callrecordview_item_op_time_only_hours">
-        <item quantity="other">%dh</item>
-        <item quantity="one">%dh</item>
-    </plurals>
-    <plurals name="callrecordview_item_op_time_only_minutes">
-        <item quantity="other">%dm</item>
-        <item quantity="one">%dm</item>
-    </plurals>
-    <plurals name="callrecordview_item_op_time_only_seconds">
-        <item quantity="other">%ds</item>
-        <item quantity="one">%ds</item>
-    </plurals>
-    <plurals name="half_hour_ago">
-        <item quantity="other">Half an hour ago</item>
-    </plurals>
-    <plurals name="in_a_hour">
-        <item quantity="other">In 1 hour</item>
-    </plurals>
-    <plurals name="in_half_hour">
-        <item quantity="other">In half an hour</item>
-    </plurals>
-    <plurals name="in_less_than_one_minute">
-        <item quantity="other">Immediately</item>
-    </plurals>
-    <plurals name="in_num_minutes">
-        <item quantity="other">in %d minutes</item>
-        <item quantity="one">in 1 minute</item>
-    </plurals>
-    <plurals name="less_than_one_minute_ago">
-        <item quantity="other">Just now</item>
-    </plurals>
-    <plurals name="miuix_appcompat_items_selected">
-        <item quantity="other">%d items selected</item>
-        <item quantity="one">%d item selected</item>
-    </plurals>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
-    <plurals name="numSelectedSimContacts">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
-    <plurals name="num_minutes_ago">
-        <item quantity="other">%d minutes ago</item>
-        <item quantity="one">1 minute ago</item>
-    </plurals>
-    <plurals name="search_detail">
-        <item quantity="other">Found %d records</item>
-        <item quantity="one">Found %d record</item>
-    </plurals>
-    <plurals name="search_people">
-        <item quantity="other">Found %s contacts</item>
-        <item quantity="one">Found %s contact</item>
-    </plurals>
     <string name="about">About</string>
     <string name="accessibility_sliding_button_state_description_off">Turned off</string>
     <string name="accessibility_sliding_button_state_description_on">Turned on</string>
@@ -1043,4 +875,558 @@ Have AI reply for you, or type your own replies."</string>
     <string name="yesterday">Yesterday</string>
     <string name="your_are_calling_now_ai_will_quit">Your AI call will be switched to a regular call</string>
     <string name="zero_letter">+</string>
+    <plurals name="a_hour_ago">
+        <item quantity="other">1 hour ago</item>
+    </plurals>
+    <plurals name="abbrev_a_hour_ago">
+        <item quantity="other">%d hour ago</item>
+    </plurals>
+    <plurals name="abbrev_half_hour_ago">
+        <item quantity="other">Half an hour ago</item>
+    </plurals>
+    <plurals name="abbrev_in_a_hour">
+        <item quantity="other">In %d hour</item>
+    </plurals>
+    <plurals name="abbrev_in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="abbrev_in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="abbrev_in_num_minutes">
+        <item quantity="other">In %d mins</item>
+        <item quantity="one">In %d min</item>
+    </plurals>
+    <plurals name="abbrev_less_than_one_minute_ago">
+        <item quantity="other">Just now</item>
+    </plurals>
+    <plurals name="abbrev_num_minutes_ago">
+        <item quantity="other">%d mins ago</item>
+        <item quantity="one">%d min ago</item>
+    </plurals>
+    <plurals name="callNoAnswerTimeFormat">
+        <item quantity="other">Range %1$d times</item>
+        <item quantity="one">Range %1$d time</item>
+    </plurals>
+    <plurals name="callrecordview_item_op_time_only_hours">
+        <item quantity="other">%dh</item>
+        <item quantity="one">%dh</item>
+    </plurals>
+    <plurals name="callrecordview_item_op_time_only_minutes">
+        <item quantity="other">%dm</item>
+        <item quantity="one">%dm</item>
+    </plurals>
+    <plurals name="callrecordview_item_op_time_only_seconds">
+        <item quantity="other">%ds</item>
+        <item quantity="one">%ds</item>
+    </plurals>
+    <plurals name="half_hour_ago">
+        <item quantity="other">Half an hour ago</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">In 1 hour</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">in %d minutes</item>
+        <item quantity="one">in 1 minute</item>
+    </plurals>
+    <plurals name="less_than_one_minute_ago">
+        <item quantity="other">Just now</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">%d items selected</item>
+        <item quantity="one">%d item selected</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="numSelectedSimContacts">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="num_minutes_ago">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">1 minute ago</item>
+    </plurals>
+    <plurals name="search_detail">
+        <item quantity="other">Found %d records</item>
+        <item quantity="one">Found %d record</item>
+    </plurals>
+    <plurals name="search_people">
+        <item quantity="other">Found %s contacts</item>
+        <item quantity="one">Found %s contact</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="entries_dropdown_preference">
+        <item>Đồ họa</item>
+        <item>Số nội bộ</item>
+        <item>Số bên ngoài</item>
+    </string-array>
+    <string-array name="meaningless_words">
+        <item>Ừ</item>
+        <item>Ừ được</item>
+        <item>Ừ ừ</item>
+        <item>Ừ hừ</item>
+        <item>Ừ nhé</item>
+        <item>Vâng</item>
+        <item>Ừ ngài</item>
+        <item>Ừ xin chào</item>
+        <item>Ừ bạn</item>
+        <item>Ừ xin chào</item>
+        <item>Alo</item>
+        <item>Để</item>
+        <item>Alo alo</item>
+        <item>Alo alo alo</item>
+        <item>Alo</item>
+        <item>Alo ừ</item>
+        <item>Alo ê</item>
+        <item>Alo bạn</item>
+        <item>Alo xin chào</item>
+        <item>Vì tốt cho bạn</item>
+        <item>Alo xin chào alo</item>
+        <item>Alo alo bạn</item>
+        <item>Alo alo xin chào</item>
+        <item>Alo ngài</item>
+        <item>Alo xin chào</item>
+        <item>Bạn</item>
+        <item>Xin chào</item>
+        <item>Bạn</item>
+        <item>Xin chào</item>
+        <item>A</item>
+        <item>Này</item>
+        <item>Này alo</item>
+        <item>Này alo bạn</item>
+        <item>Này alo xin chào</item>
+        <item>Ồ</item>
+        <item>Này bạn</item>
+        <item>Này ngài</item>
+        <item>Này chào ngài</item>
+        <item>Này xin chào</item>
+        <item>Ồ</item>
+        <item>Ồ ồ</item>
+        <item>Không</item>
+        <item>Mắt</item>
+        <item>Ăn</item>
+        <item>Số</item>
+        <item>Suỵt</item>
+        <item>Tìm</item>
+        <item>Gấp</item>
+        <item>Đẹp</item>
+        <item>Sạc</item>
+        <item>Canh</item>
+        <item>Trâu</item>
+        <item>Hải</item>
+        <item>Thịt</item>
+        <item>Gì</item>
+        <item>Đó</item>
+        <item>Chưa</item>
+        <item>Ha</item>
+        <item>Chị</item>
+        <item>Lấy</item>
+        <item>Dừng</item>
+        <item>Đảng</item>
+        <item>Bảy</item>
+        <item>Hát</item>
+        <item>Quý</item>
+        <item>Xem</item>
+        <item>Bóp</item>
+        <item>Quân</item>
+        <item>Kim</item>
+        <item>Đỏ</item>
+        <item>Ngày</item>
+        <item>Bộ não</item>
+        <item>Như</item>
+        <item>Sinh</item>
+        <item>Giống</item>
+        <item>Sách</item>
+        <item>Sấm</item>
+        <item>Nhanh</item>
+        <item>Hiểu</item>
+        <item>Nam</item>
+        <item>Thay đổi</item>
+        <item>Sáu</item>
+        <item>Mạng</item>
+        <item>Cao</item>
+        <item>Đoàn</item>
+        <item>Từ</item>
+        <item>Tuần</item>
+        <item>Nháy</item>
+        <item>Lần</item>
+        <item>Trung ương</item>
+        <item>Núi</item>
+        <item>Vi phạm</item>
+        <item>Tốt</item>
+        <item>Có</item>
+        <item>Hỏi</item>
+        <item>Chơi</item>
+        <item>Cuộn</item>
+        <item>Nghĩ</item>
+        <item>Đề</item>
+        <item>Cắt</item>
+        <item>Đứng</item>
+        <item>Mang</item>
+        <item>Bữa ăn</item>
+        <item>Cầu</item>
+        <item>Thoát</item>
+        <item>Giêng</item>
+        <item>Tôm</item>
+        <item>Em gái</item>
+        <item>Đúng</item>
+        <item>Nặng</item>
+        <item>Ta</item>
+        <item>Vừa</item>
+        <item>Vĩ</item>
+        <item>Vật</item>
+        <item>Lông</item>
+        <item>Tháng</item>
+        <item>Gọi</item>
+        <item>Cho</item>
+        <item>Phiền</item>
+        <item>Tim</item>
+        <item>Băng</item>
+        <item>Lừa</item>
+        <item>Tin</item>
+        <item>Xem</item>
+        <item>Thu</item>
+        <item>Vui lòng</item>
+        <item>Sớm</item>
+        <item>Chặt</item>
+        <item>Khô</item>
+        <item>Mặt</item>
+        <item>Lạnh</item>
+        <item>Tính</item>
+        <item>Tuyết</item>
+        <item>Bán</item>
+        <item>Túi</item>
+        <item>Quảng</item>
+        <item>Có</item>
+        <item>Cỏ</item>
+        <item>Nha</item>
+        <item>An</item>
+        <item>Hả</item>
+        <item>Tất cả</item>
+        <item>Ổn</item>
+        <item>Vây</item>
+        <item>Trương</item>
+        <item>Anh</item>
+        <item>Bận</item>
+        <item>Mong</item>
+        <item>Dưa</item>
+        <item>Người</item>
+        <item>Ca</item>
+        <item>Giúp</item>
+        <item>Cũ</item>
+        <item>Đang</item>
+        <item>Trắng</item>
+        <item>Ngựa</item>
+        <item>Lửa</item>
+        <item>Đôi</item>
+        <item>Chim</item>
+        <item>Khó</item>
+        <item>Sẽ</item>
+        <item>Bạc</item>
+        <item>Đơn giản</item>
+        <item>Phải</item>
+        <item>Sợ</item>
+        <item>Vàng</item>
+        <item>Chụp</item>
+        <item>Cười</item>
+        <item>Đèn</item>
+        <item>Sữa</item>
+        <item>Sửa</item>
+        <item>Mười</item>
+        <item>Ngủ</item>
+        <item>Dương</item>
+        <item>Màu sắc</item>
+        <item>Đừng</item>
+        <item>Thần</item>
+        <item>Dài</item>
+        <item>Nhai</item>
+        <item>Sài</item>
+        <item>6</item>
+        <item>Mua</item>
+        <item>Cá</item>
+        <item>Giáp</item>
+        <item>Nhận</item>
+        <item>Như</item>
+        <item>Tiền</item>
+        <item>Làm mới</item>
+        <item>Làm</item>
+        <item>Giường</item>
+        <item>Qua</item>
+        <item>Nào</item>
+        <item>Hạn ngạch</item>
+        <item>Ấm</item>
+        <item>Buồn ngủ</item>
+        <item>Ngoan</item>
+        <item>Năm</item>
+        <item>Khói</item>
+        <item>Đánh</item>
+        <item>Nói</item>
+        <item>Thu</item>
+        <item>Độ</item>
+        <item>Văn</item>
+        <item>Cổ</item>
+        <item>Răng</item>
+        <item>Vàng</item>
+        <item>Giày</item>
+        <item>Thích</item>
+        <item>Nói</item>
+        <item>Có thể</item>
+        <item>Mèo</item>
+        <item>Hội</item>
+        <item>Ai</item>
+        <item>Trò chuyện</item>
+        <item>Cảm ơn</item>
+        <item>Kiểm tra</item>
+        <item>Di chuyển</item>
+        <item>Tối</item>
+        <item>Không</item>
+        <item>Rồng</item>
+        <item>Rộng</item>
+        <item>Mây</item>
+        <item>Đi tiểu</item>
+        <item>Ngày</item>
+        <item>Xe</item>
+        <item>Miệng</item>
+        <item>Dùng</item>
+        <item>Chạy</item>
+        <item>Điện</item>
+        <item>Nước</item>
+        <item>Thân</item>
+        <item>Ngắn</item>
+        <item>Rau</item>
+        <item>Sắt</item>
+        <item>Sáng</item>
+        <item>Sai</item>
+        <item>Tiết</item>
+        <item>Ninh</item>
+        <item>Trong</item>
+        <item>Tôn</item>
+        <item>Chết</item>
+        <item>Sảng khoái</item>
+        <item>Con</item>
+        <item>Một số</item>
+        <item>Dây</item>
+        <item>Ngốc</item>
+        <item>Thêm</item>
+        <item>Thơm</item>
+        <item>Lệch</item>
+        <item>Đau</item>
+        <item>3</item>
+        <item>0</item>
+        <item>Lỗ</item>
+        <item>Cô bé</item>
+        <item>Thương</item>
+        <item>Phan</item>
+        <item>Lười</item>
+        <item>Sói</item>
+        <item>Phùng</item>
+        <item>Mưa</item>
+        <item>Cửa</item>
+        <item>Chua</item>
+        <item>Thắng</item>
+        <item>Đậu</item>
+        <item>Duy trì</item>
+        <item>Lưu</item>
+        <item>Chạm</item>
+        <item>Hồ</item>
+        <item>Chóng mặt</item>
+        <item>Hủy</item>
+        <item>Đường</item>
+        <item>Chuyên</item>
+        <item>Mập</item>
+        <item>Này</item>
+        <item>Cài đặt</item>
+        <item>Gỗ</item>
+        <item>Cơm</item>
+        <item>Béo</item>
+        <item>Quang</item>
+        <item>Sau</item>
+        <item>Chân</item>
+        <item>Dám</item>
+        <item>Ngọc</item>
+        <item>Khéo</item>
+        <item>Hỏng</item>
+        <item>Phật</item>
+        <item>Mặc</item>
+        <item>À</item>
+        <item>Ngu ngốc</item>
+        <item>À</item>
+        <item>Oa</item>
+        <item>Nhé</item>
+        <item>Này</item>
+        <item>Nha</item>
+        <item>Chờ</item>
+        <item>Lợn</item>
+        <item>Đinh</item>
+        <item>Miếng</item>
+        <item>Khóc</item>
+        <item>Ngôn từ</item>
+        <item>Nhé</item>
+        <item>Bản</item>
+        <item>Trấn</item>
+        <item>Sửu</item>
+        <item>Giấm</item>
+        <item>Hố</item>
+        <item>2</item>
+        <item>Giây</item>
+        <item>4</item>
+        <item>9</item>
+        <item>7</item>
+        <item>Phục</item>
+        <item>8</item>
+        <item>Nhìn</item>
+        <item>Phi</item>
+        <item>Đủ</item>
+        <item>Thẻ</item>
+        <item>Nhé</item>
+        <item>y</item>
+        <item>Cắn</item>
+        <item>Cô độc</item>
+        <item>Nơi</item>
+        <item>Búp bê</item>
+        <item>Nhận thức</item>
+        <item>Mất</item>
+        <item>Cường</item>
+        <item>Sâu</item>
+        <item>Ẩn</item>
+        <item>Vang</item>
+        <item>Khu</item>
+        <item>Khuôn mặt</item>
+        <item>Chậm</item>
+        <item>Đào</item>
+        <item>5</item>
+        <item>Tuổi</item>
+        <item>Nha</item>
+        <item>Gạo</item>
+        <item>Bông</item>
+        <item>Cọ xát</item>
+        <item>Giấy</item>
+        <item>Ừ</item>
+        <item>Vực</item>
+        <item>Cái</item>
+        <item>Nắp</item>
+        <item>Nhóm</item>
+        <item>Cầu</item>
+        <item>Ở</item>
+        <item>Lực</item>
+        <item>Mới</item>
+        <item>Đặng</item>
+        <item>Chó</item>
+        <item>Phần mềm</item>
+        <item>Quét</item>
+        <item>Sao</item>
+        <item>Vinh</item>
+        <item>Tranh</item>
+        <item>Doãn</item>
+        <item>Hét</item>
+        <item>Tên</item>
+        <item>Hùng</item>
+        <item>Thanh</item>
+        <item>Tào</item>
+        <item>Sống</item>
+        <item>Vòng</item>
+        <item>Bánh Nan</item>
+        <item>Trạch</item>
+        <item>Khổng</item>
+        <item>Tang</item>
+        <item>Hán</item>
+        <item>Trái</item>
+        <item>Kim cương</item>
+        <item>1</item>
+        <item>Lư</item>
+        <item>Thảo</item>
+        <item>Một</item>
+        <item>Hai</item>
+        <item>Ba</item>
+        <item>Tư</item>
+        <item>Năm</item>
+        <item>Sáu</item>
+        <item>Bảy</item>
+        <item>Tám</item>
+        <item>Chín</item>
+        <item>Mười</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
 </resources>

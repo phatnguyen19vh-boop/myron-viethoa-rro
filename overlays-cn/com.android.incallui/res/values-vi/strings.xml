@@ -1,307 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="absent_num">
-        <item>ABSENT NUMBER</item>
-        <item>ABSENTNUMBER</item>
-    </string-array>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="config_disableAnimationDevices">
-        <item>redwood</item>
-        <item>ziyi</item>
-        <item>taoyao</item>
-        <item>zijin</item>
-        <item>yuechu</item>
-        <item>fire</item>
-        <item>earth</item>
-        <item>camellia</item>
-        <item>river</item>
-        <item>veux</item>
-        <item>Air</item>
-        <item>ruan</item>
-        <item>beryl</item>
-        <item>lake</item>
-        <item>malachite</item>
-        <item>flame</item>
-        <item>amethyst</item>
-        <item>warm</item>
-        <item>obsidian</item>
-        <item>tanzanite</item>
-        <item>onyx</item>
-        <item>spring</item>
-        <item>luming</item>
-        <item>dali</item>
-        <item>goya</item>
-        <item>klimt</item>
-        <item>tornado</item>
-        <item>lapis</item>
-        <item>kunzite</item>
-        <item>flourite</item>
-        <item>organ</item>
-        <item>myron</item>
-        <item>annibale</item>
-        <item>charoite</item>
-        <item>spinel</item>
-    </string-array>
-    <string-array name="config_enable_satellite_ui_Devices">
-        <item>aurora</item>
-        <item>shennong</item>
-        <item>goku</item>
-        <item>xuanyuan</item>
-    </string-array>
-    <string-array name="config_foldInnerScreenSupportCamera">
-        <item>babylon</item>
-        <item>goku</item>
-    </string-array>
-    <string-array name="config_lhasa">
-        <item>lhasa</item>
-    </string-array>
-    <string-array name="config_navigationMapBubbleAnswer">
-        <item>com.baidu.BaiduMap</item>
-        <item>com.autonavi.minimap</item>
-        <item>com.tencent.map</item>
-        <item>com.google.android.apps.maps</item>
-    </string-array>
-    <string-array name="config_not_support_float_algrithem">
-        <item>shennong_t</item>
-        <item>shennong</item>
-    </string-array>
-    <string-array name="config_portraitScreenBubbleAnswerDevices">
-        <item>cannon</item>
-        <item>vili</item>
-    </string-array>
-    <string-array name="config_quickCalibrateSensorDevices">
-        <item>goku</item>
-    </string-array>
-    <string-array name="config_supportAnsweringDropsFgCallExtraDevices_mtk">
-        <item>rodin</item>
-    </string-array>
-    <string-array name="config_supportNewCallDevices">
-        <item>aurora</item>
-        <item>rothko</item>
-        <item>ruyi</item>
-        <item>goku</item>
-        <item>xuanyuan</item>
-        <item>haotian</item>
-        <item>dada</item>
-        <item>rodin</item>
-        <item>zorn</item>
-        <item>miro</item>
-        <item>luming</item>
-        <item>bixi</item>
-        <item>onyx</item>
-        <item>dali</item>
-        <item>nezha</item>
-        <item>popsicle</item>
-        <item>pudding</item>
-        <item>klee</item>
-        <item>myron</item>
-        <item>pandora</item>
-    </string-array>
-    <string-array name="config_supportScreenShare_mtk">
-        <item>22095RA98C</item>
-        <item>23124RN87C</item>
-        <item>2312DRAABC</item>
-        <item>2311FRAFDC</item>
-        <item>24094RAD4C</item>
-        <item>25082RNC1C</item>
-    </string-array>
-    <string-array name="config_supportScreenShare_qcom">
-        <item>sky</item>
-        <item>breeze</item>
-        <item>flame</item>
-        <item>kunzite</item>
-    </string-array>
-    <string-array name="config_supportScreenShare_unisoc">
-        <item>somalia</item>
-    </string-array>
-    <string-array name="config_wideColorGamutDevices">
-        <item>ishtar</item>
-        <item>liuqin</item>
-        <item>pipa</item>
-        <item>yudi</item>
-        <item>shennong</item>
-        <item>houji</item>
-        <item>sheng</item>
-        <item>ruyi</item>
-        <item>goku</item>
-        <item>peridot</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-    </string-array>
-    <plurals name="antispam_marked_count">
-        <item quantity="other">Reported by %d MIUI users</item>
-        <item quantity="one">Reported by %d MIUI user</item>
-    </plurals>
-    <plurals name="auto_disconnect_timer_tip">
-        <item quantity="other">Hanging up in %1$s secs…</item>
-        <item quantity="one">Hanging up in %1$s sec…</item>
-    </plurals>
-    <plurals name="call_log_day_in">
-        <item quantity="other">This number called you %1$s days ago</item>
-        <item quantity="one">This number called you %1$s day ago</item>
-    </plurals>
-    <plurals name="call_log_day_out">
-        <item quantity="other">You called this number %1$s days ago</item>
-        <item quantity="one">You called this number %1$s day ago</item>
-    </plurals>
-    <plurals name="call_log_hour_in">
-        <item quantity="other">This number called you %1$s hrs ago</item>
-        <item quantity="one">This number called you %1$s hr ago</item>
-    </plurals>
-    <plurals name="call_log_hour_out">
-        <item quantity="other">You called this number %1$s hrs ago</item>
-        <item quantity="one">You called this number %1$s hr ago</item>
-    </plurals>
-    <plurals name="call_log_minute_in">
-        <item quantity="other">This number called you %1$s mins ago</item>
-        <item quantity="one">This number called you %1$s min ago</item>
-    </plurals>
-    <plurals name="call_log_minute_out">
-        <item quantity="other">You called this number %1$s mins ago</item>
-        <item quantity="one">You called this number %1$s min ago</item>
-    </plurals>
-    <plurals name="call_log_month_in">
-        <item quantity="other">This number called you %1$s months ago</item>
-        <item quantity="one">This number called you %1$s month ago</item>
-    </plurals>
-    <plurals name="call_log_month_out">
-        <item quantity="other">You called this number %1$s months ago</item>
-        <item quantity="one">You called this number %1$s month ago</item>
-    </plurals>
-    <plurals name="call_log_year_in">
-        <item quantity="other">This number called you %1$s years ago</item>
-        <item quantity="one">This number called you %1$s year ago</item>
-    </plurals>
-    <plurals name="call_log_year_out">
-        <item quantity="other">You called this number %1$s years ago</item>
-        <item quantity="one">You called this number %1$s year ago</item>
-    </plurals>
-    <plurals name="call_recording_notification_complete">
-        <item quantity="other">Recorded %d calls.</item>
-        <item quantity="one">Recorded %d call.</item>
-    </plurals>
-    <plurals name="call_title_redialing_with_times">
-        <item quantity="other">Redialed %d times</item>
-        <item quantity="one">Redialed %d time</item>
-    </plurals>
-    <plurals name="conference_call_number">
-        <item quantity="other">%s people</item>
-        <item quantity="one">%s person</item>
-    </plurals>
-    <plurals name="duration_hours">
-        <item quantity="other">%d hours</item>
-        <item quantity="one">%d hour</item>
-    </plurals>
-    <plurals name="duration_minutes">
-        <item quantity="other">%d minutes</item>
-        <item quantity="one">%d minute</item>
-    </plurals>
-    <plurals name="duration_seconds">
-        <item quantity="other">%d seconds</item>
-        <item quantity="one">%d second</item>
-    </plurals>
-    <plurals name="half_hour_ago">
-        <item quantity="other">Half an hour ago</item>
-    </plurals>
-    <plurals name="in_a_hour">
-        <item quantity="other">In 1 hour</item>
-    </plurals>
-    <plurals name="in_half_hour">
-        <item quantity="other">In half an hour</item>
-    </plurals>
-    <plurals name="in_less_than_one_minute">
-        <item quantity="other">Immediately</item>
-    </plurals>
-    <plurals name="in_num_minutes">
-        <item quantity="other">in %d minutes</item>
-        <item quantity="one">in 1 minute</item>
-    </plurals>
-    <plurals name="miuix_appcompat_items_selected">
-        <item quantity="other">%d items selected</item>
-        <item quantity="one">%d item selected</item>
-    </plurals>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
-    <plurals name="num_minutes_ago">
-        <item quantity="other">%d minutes ago</item>
-        <item quantity="one">1 minute ago</item>
-    </plurals>
-    <plurals name="satellite_state_fail">
-        <item quantity="other">"%d seconds have passed without connection to the satellite.
-You can keep trying or exit now."</item>
-        <item quantity="one">"%d second has passed without connection to the satellite.
-You can keep trying or exit now."</item>
-    </plurals>
     <string name="accessibility_sliding_button_state_description_off">Turned off</string>
     <string name="accessibility_sliding_button_state_description_on">Turned on</string>
     <string name="accessibility_state_off_talkback">Off</string>
@@ -1097,4 +795,306 @@ LTE"</string>
     <string name="wednesday_shortest">Wed</string>
     <string name="wifi_call">"Vo
 WiFi"</string>
+    <plurals name="antispam_marked_count">
+        <item quantity="other">Reported by %d MIUI users</item>
+        <item quantity="one">Reported by %d MIUI user</item>
+    </plurals>
+    <plurals name="auto_disconnect_timer_tip">
+        <item quantity="other">Hanging up in %1$s secs…</item>
+        <item quantity="one">Hanging up in %1$s sec…</item>
+    </plurals>
+    <plurals name="call_log_day_in">
+        <item quantity="other">This number called you %1$s days ago</item>
+        <item quantity="one">This number called you %1$s day ago</item>
+    </plurals>
+    <plurals name="call_log_day_out">
+        <item quantity="other">You called this number %1$s days ago</item>
+        <item quantity="one">You called this number %1$s day ago</item>
+    </plurals>
+    <plurals name="call_log_hour_in">
+        <item quantity="other">This number called you %1$s hrs ago</item>
+        <item quantity="one">This number called you %1$s hr ago</item>
+    </plurals>
+    <plurals name="call_log_hour_out">
+        <item quantity="other">You called this number %1$s hrs ago</item>
+        <item quantity="one">You called this number %1$s hr ago</item>
+    </plurals>
+    <plurals name="call_log_minute_in">
+        <item quantity="other">This number called you %1$s mins ago</item>
+        <item quantity="one">This number called you %1$s min ago</item>
+    </plurals>
+    <plurals name="call_log_minute_out">
+        <item quantity="other">You called this number %1$s mins ago</item>
+        <item quantity="one">You called this number %1$s min ago</item>
+    </plurals>
+    <plurals name="call_log_month_in">
+        <item quantity="other">This number called you %1$s months ago</item>
+        <item quantity="one">This number called you %1$s month ago</item>
+    </plurals>
+    <plurals name="call_log_month_out">
+        <item quantity="other">You called this number %1$s months ago</item>
+        <item quantity="one">You called this number %1$s month ago</item>
+    </plurals>
+    <plurals name="call_log_year_in">
+        <item quantity="other">This number called you %1$s years ago</item>
+        <item quantity="one">This number called you %1$s year ago</item>
+    </plurals>
+    <plurals name="call_log_year_out">
+        <item quantity="other">You called this number %1$s years ago</item>
+        <item quantity="one">You called this number %1$s year ago</item>
+    </plurals>
+    <plurals name="call_recording_notification_complete">
+        <item quantity="other">Recorded %d calls.</item>
+        <item quantity="one">Recorded %d call.</item>
+    </plurals>
+    <plurals name="call_title_redialing_with_times">
+        <item quantity="other">Redialed %d times</item>
+        <item quantity="one">Redialed %d time</item>
+    </plurals>
+    <plurals name="conference_call_number">
+        <item quantity="other">%s people</item>
+        <item quantity="one">%s person</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="other">%d hours</item>
+        <item quantity="one">%d hour</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="other">%d minutes</item>
+        <item quantity="one">%d minute</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="other">%d seconds</item>
+        <item quantity="one">%d second</item>
+    </plurals>
+    <plurals name="half_hour_ago">
+        <item quantity="other">Half an hour ago</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">In 1 hour</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">in %d minutes</item>
+        <item quantity="one">in 1 minute</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">%d items selected</item>
+        <item quantity="one">%d item selected</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="num_minutes_ago">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">1 minute ago</item>
+    </plurals>
+    <plurals name="satellite_state_fail">
+        <item quantity="other">"%d seconds have passed without connection to the satellite.
+You can keep trying or exit now."</item>
+        <item quantity="one">"%d second has passed without connection to the satellite.
+You can keep trying or exit now."</item>
+    </plurals>
+    <string-array name="absent_num">
+        <item>ABSENT NUMBER</item>
+        <item>ABSENTNUMBER</item>
+    </string-array>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="config_disableAnimationDevices">
+        <item>redwood</item>
+        <item>ziyi</item>
+        <item>taoyao</item>
+        <item>zijin</item>
+        <item>yuechu</item>
+        <item>fire</item>
+        <item>earth</item>
+        <item>camellia</item>
+        <item>river</item>
+        <item>veux</item>
+        <item>Air</item>
+        <item>ruan</item>
+        <item>beryl</item>
+        <item>lake</item>
+        <item>malachite</item>
+        <item>flame</item>
+        <item>amethyst</item>
+        <item>warm</item>
+        <item>obsidian</item>
+        <item>tanzanite</item>
+        <item>onyx</item>
+        <item>spring</item>
+        <item>luming</item>
+        <item>dali</item>
+        <item>goya</item>
+        <item>klimt</item>
+        <item>tornado</item>
+        <item>lapis</item>
+        <item>kunzite</item>
+        <item>flourite</item>
+        <item>organ</item>
+        <item>myron</item>
+        <item>annibale</item>
+        <item>charoite</item>
+        <item>spinel</item>
+    </string-array>
+    <string-array name="config_enable_satellite_ui_Devices">
+        <item>aurora</item>
+        <item>shennong</item>
+        <item>goku</item>
+        <item>xuanyuan</item>
+    </string-array>
+    <string-array name="config_foldInnerScreenSupportCamera">
+        <item>babylon</item>
+        <item>goku</item>
+    </string-array>
+    <string-array name="config_lhasa">
+        <item>lhasa</item>
+    </string-array>
+    <string-array name="config_navigationMapBubbleAnswer">
+        <item>com.baidu.BaiduMap</item>
+        <item>com.autonavi.minimap</item>
+        <item>com.tencent.map</item>
+        <item>com.google.android.apps.maps</item>
+    </string-array>
+    <string-array name="config_not_support_float_algrithem">
+        <item>shennong_t</item>
+        <item>shennong</item>
+    </string-array>
+    <string-array name="config_portraitScreenBubbleAnswerDevices">
+        <item>cannon</item>
+        <item>vili</item>
+    </string-array>
+    <string-array name="config_quickCalibrateSensorDevices">
+        <item>goku</item>
+    </string-array>
+    <string-array name="config_supportAnsweringDropsFgCallExtraDevices_mtk">
+        <item>rodin</item>
+    </string-array>
+    <string-array name="config_supportNewCallDevices">
+        <item>aurora</item>
+        <item>rothko</item>
+        <item>ruyi</item>
+        <item>goku</item>
+        <item>xuanyuan</item>
+        <item>haotian</item>
+        <item>dada</item>
+        <item>rodin</item>
+        <item>zorn</item>
+        <item>miro</item>
+        <item>luming</item>
+        <item>bixi</item>
+        <item>onyx</item>
+        <item>dali</item>
+        <item>nezha</item>
+        <item>popsicle</item>
+        <item>pudding</item>
+        <item>klee</item>
+        <item>myron</item>
+        <item>pandora</item>
+    </string-array>
+    <string-array name="config_supportScreenShare_mtk">
+        <item>22095RA98C</item>
+        <item>23124RN87C</item>
+        <item>2312DRAABC</item>
+        <item>2311FRAFDC</item>
+        <item>24094RAD4C</item>
+        <item>25082RNC1C</item>
+    </string-array>
+    <string-array name="config_supportScreenShare_qcom">
+        <item>sky</item>
+        <item>breeze</item>
+        <item>flame</item>
+        <item>kunzite</item>
+    </string-array>
+    <string-array name="config_supportScreenShare_unisoc">
+        <item>somalia</item>
+    </string-array>
+    <string-array name="config_wideColorGamutDevices">
+        <item>ishtar</item>
+        <item>liuqin</item>
+        <item>pipa</item>
+        <item>yudi</item>
+        <item>shennong</item>
+        <item>houji</item>
+        <item>sheng</item>
+        <item>ruyi</item>
+        <item>goku</item>
+        <item>peridot</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+    </string-array>
 </resources>

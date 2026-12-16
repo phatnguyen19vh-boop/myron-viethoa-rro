@@ -1,199 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="coolsound_area_mash_up">
-        <item>file:///system/media/audio/ui/AmazonAnimals_preview.ogg</item>
-        <item>file:///system/media/audio/ui/AfricaAnimals_preview.ogg</item>
-        <item>file:///system/media/audio/ui/AustraliaAnimals_preview.ogg</item>
-        <item>file:///system/media/audio/ui/ArcticAnimals_preview.ogg</item>
-    </string-array>
-    <string-array name="coolsound_area_mash_up_names">
-        <item>AmazonAnimals_preview</item>
-        <item>AfricaAnimals_preview</item>
-        <item>AustraliaAnimals_preview</item>
-        <item>ArcticAnimals_preview</item>
-    </string-array>
-    <string-array name="coolsound_source_calendar">
-        <item>ui/BirdCicada_preview.ogg</item>
-        <item>ui/WaterDrop_preview.ogg</item>
-        <item>notifications/WindChime.ogg</item>
-        <item>notifications/NotificationXylophone.ogg</item>
-        <item>notifications/Guitar.ogg</item>
-    </string-array>
-    <string-array name="coolsound_source_notification">
-        <item>ui/BirdCicada_preview.ogg</item>
-        <item>ui/WaterDrop_preview.ogg</item>
-    </string-array>
-    <string-array name="coolsound_source_ringtone">
-        <item>ringtones/MiRemix.ogg</item>
-        <item>ringtones/MiJazz.ogg</item>
-        <item>ringtones/MiHouse.ogg</item>
-    </string-array>
-    <string-array name="disable_apptitmer_device_list">
-        <item>cactus</item>
-        <item>pine</item>
-        <item>rosy</item>
-        <item>willow</item>
-        <item>olive</item>
-        <item>tiare</item>
-        <item>cereus</item>
-        <item>riva</item>
-        <item>rolex</item>
-        <item>markw</item>
-        <item>santoni</item>
-        <item>land</item>
-        <item>vince</item>
-        <item>nikel</item>
-        <item>ugglite</item>
-        <item>ugg</item>
-        <item>kate</item>
-        <item>prada</item>
-        <item>dandelion</item>
-        <item>lime</item>
-        <item>citrus</item>
-        <item>cannon</item>
-        <item>lemon</item>
-        <item>rainbow</item>
-        <item>camellian</item>
-        <item>camellia</item>
-        <item>earth</item>
-    </string-array>
-    <string-array name="focus_mode_limit_time">
-        <item>20</item>
-        <item>30</item>
-        <item>45</item>
-        <item>60</item>
-        <item>90</item>
-    </string-array>
-    <string-array name="gradient_colors">
-        <item>\#FF48EAF6</item>
-        <item>\#B72372FF</item>
-        <item>\#8DD31FF6</item>
-        <item>\#97FF0E0E</item>
-        <item>\#D2FFD10F</item>
-        <item>\#FF4AFD99</item>
-        <item>\#FF5CF7F3</item>
-    </string-array>
-    <string-array name="gradient_positions">
-        <item>0f</item>
-        <item>0.16f</item>
-        <item>0.3f</item>
-        <item>0.49f</item>
-        <item>0.69f</item>
-        <item>0.87f</item>
-        <item>1f</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-        <item>com.android.phone</item>
-        <item>com.miui.yellowpage</item>
-        <item>com.xiaomi.aiasst.service</item>
-        <item>com.xiaomi.bluetooth</item>
-    </string-array>
-    <string-array name="steady_on_screen_time">
-        <item>20</item>
-        <item>30</item>
-        <item>40</item>
-        <item>50</item>
-        <item>60</item>
-        <item>70</item>
-        <item>80</item>
-        <item>90</item>
-        <item>100</item>
-        <item>110</item>
-        <item>120</item>
-    </string-array>
-    <string-array name="usagestats_app_category_list">
-        <item>usagestats_app_category_miui_system</item>
-        <item>usagestats_app_category_miui_shopping</item>
-        <item>usagestats_app_category_miui_video_etc</item>
-        <item>usagestats_app_category_miui_news</item>
-        <item>usagestats_app_category_miui_entainment</item>
-        <item>usagestats_app_category_miui_undefined</item>
-        <item>usagestats_app_category_miui_social</item>
-        <item>usagestats_app_category_miui_productivity</item>
-        <item>usagestats_app_category_miui_financial</item>
-        <item>usagestats_app_category_miui_education</item>
-        <item>usagestats_app_category_miui_travel</item>
-        <item>usagestats_app_category_miui_sport</item>
-        <item>usagestats_app_category_miui_life</item>
-        <item>usagestats_app_category_miui_tools</item>
-        <item>usagestats_app_category_miui_medicine</item>
-        <item>usagestats_app_category_miui_reading</item>
-        <item>usagestats_app_category_miui_game</item>
-        <item>usagestats_app_category_miui_photo</item>
-    </string-array>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
     <string name="accessibility_tab_statedesc_unselect">Not selected</string>
     <string name="anti_flicker_mode_new_data">Universal DC dimming</string>
     <string name="anti_flicker_mode_summary_new_data">Use at full brightness to reduce visual fatigue</string>
@@ -391,4 +197,198 @@
     <string name="unlimited_app_duration">Không giới hạn thời gian ứng dụng</string>
     <string name="usage_new_home_by_category">Theo phân loại</string>
     <string name="usage_new_home_by_limit">Theo tình trạng giới hạn</string>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="coolsound_area_mash_up">
+        <item>file:///system/media/audio/ui/AmazonAnimals_preview.ogg</item>
+        <item>file:///system/media/audio/ui/AfricaAnimals_preview.ogg</item>
+        <item>file:///system/media/audio/ui/AustraliaAnimals_preview.ogg</item>
+        <item>file:///system/media/audio/ui/ArcticAnimals_preview.ogg</item>
+    </string-array>
+    <string-array name="coolsound_area_mash_up_names">
+        <item>AmazonAnimals_preview</item>
+        <item>AfricaAnimals_preview</item>
+        <item>AustraliaAnimals_preview</item>
+        <item>ArcticAnimals_preview</item>
+    </string-array>
+    <string-array name="coolsound_source_calendar">
+        <item>ui/BirdCicada_preview.ogg</item>
+        <item>ui/WaterDrop_preview.ogg</item>
+        <item>notifications/WindChime.ogg</item>
+        <item>notifications/NotificationXylophone.ogg</item>
+        <item>notifications/Guitar.ogg</item>
+    </string-array>
+    <string-array name="coolsound_source_notification">
+        <item>ui/BirdCicada_preview.ogg</item>
+        <item>ui/WaterDrop_preview.ogg</item>
+    </string-array>
+    <string-array name="coolsound_source_ringtone">
+        <item>ringtones/MiRemix.ogg</item>
+        <item>ringtones/MiJazz.ogg</item>
+        <item>ringtones/MiHouse.ogg</item>
+    </string-array>
+    <string-array name="disable_apptitmer_device_list">
+        <item>cactus</item>
+        <item>pine</item>
+        <item>rosy</item>
+        <item>willow</item>
+        <item>olive</item>
+        <item>tiare</item>
+        <item>cereus</item>
+        <item>riva</item>
+        <item>rolex</item>
+        <item>markw</item>
+        <item>santoni</item>
+        <item>land</item>
+        <item>vince</item>
+        <item>nikel</item>
+        <item>ugglite</item>
+        <item>ugg</item>
+        <item>kate</item>
+        <item>prada</item>
+        <item>dandelion</item>
+        <item>lime</item>
+        <item>citrus</item>
+        <item>cannon</item>
+        <item>lemon</item>
+        <item>rainbow</item>
+        <item>camellian</item>
+        <item>camellia</item>
+        <item>earth</item>
+    </string-array>
+    <string-array name="focus_mode_limit_time">
+        <item>20</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+        <item>90</item>
+    </string-array>
+    <string-array name="gradient_colors">
+        <item>\#FF48EAF6</item>
+        <item>\#B72372FF</item>
+        <item>\#8DD31FF6</item>
+        <item>\#97FF0E0E</item>
+        <item>\#D2FFD10F</item>
+        <item>\#FF4AFD99</item>
+        <item>\#FF5CF7F3</item>
+    </string-array>
+    <string-array name="gradient_positions">
+        <item>0f</item>
+        <item>0.16f</item>
+        <item>0.3f</item>
+        <item>0.49f</item>
+        <item>0.69f</item>
+        <item>0.87f</item>
+        <item>1f</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="steady_on_screen_time">
+        <item>20</item>
+        <item>30</item>
+        <item>40</item>
+        <item>50</item>
+        <item>60</item>
+        <item>70</item>
+        <item>80</item>
+        <item>90</item>
+        <item>100</item>
+        <item>110</item>
+        <item>120</item>
+    </string-array>
+    <string-array name="usagestats_app_category_list">
+        <item>usagestats_app_category_miui_system</item>
+        <item>usagestats_app_category_miui_shopping</item>
+        <item>usagestats_app_category_miui_video_etc</item>
+        <item>usagestats_app_category_miui_news</item>
+        <item>usagestats_app_category_miui_entainment</item>
+        <item>usagestats_app_category_miui_undefined</item>
+        <item>usagestats_app_category_miui_social</item>
+        <item>usagestats_app_category_miui_productivity</item>
+        <item>usagestats_app_category_miui_financial</item>
+        <item>usagestats_app_category_miui_education</item>
+        <item>usagestats_app_category_miui_travel</item>
+        <item>usagestats_app_category_miui_sport</item>
+        <item>usagestats_app_category_miui_life</item>
+        <item>usagestats_app_category_miui_tools</item>
+        <item>usagestats_app_category_miui_medicine</item>
+        <item>usagestats_app_category_miui_reading</item>
+        <item>usagestats_app_category_miui_game</item>
+        <item>usagestats_app_category_miui_photo</item>
+    </string-array>
 </resources>

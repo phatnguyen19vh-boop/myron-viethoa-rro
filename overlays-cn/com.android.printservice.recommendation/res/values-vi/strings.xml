@@ -1,21 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="known_print_vendor_info_for_hp">
-        <item>com.hp.android.printservice</item>
-        <item>HP</item>
-        <item>HP</item>
-        <item>Hewlett-Packard</item>
-        <item>Hewlett Packard</item>
-    </string-array>
-    <string-array name="known_print_vendor_info_for_mopria">
-        <item>org.mopria.printplugin</item>
-        <item>WFDS</item>
-    </string-array>
-    <string-array name="known_print_vendor_info_for_xerox">
-        <item>com.xerox.printservice</item>
-        <item>Xerox</item>
-        <item>Xerox</item>
-    </string-array>
     <string name="app_label">Print Service Recommendation Service</string>
     <string name="call_notification_answer_action">Answer</string>
     <string name="call_notification_answer_video_action">Video</string>
@@ -35,4 +19,20 @@
     <string name="plugin_vendor_morpia">Mopria</string>
     <string name="plugin_vendor_samsung">Samsung</string>
     <string name="plugin_vendor_xerox">Xerox</string>
+    <string-array name="known_print_vendor_info_for_hp">
+        <item>com.hp.android.printservice</item>
+        <item>HP</item>
+        <item>HP</item>
+        <item>Hewlett-Packard</item>
+        <item>Hewlett Packard</item>
+    </string-array>
+    <string-array name="known_print_vendor_info_for_mopria">
+        <item>org.mopria.printplugin</item>
+        <item>WFDS</item>
+    </string-array>
+    <string-array name="known_print_vendor_info_for_xerox">
+        <item>com.xerox.printservice</item>
+        <item>Xerox</item>
+        <item>Xerox</item>
+    </string-array>
 </resources>

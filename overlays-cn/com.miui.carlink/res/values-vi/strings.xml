@@ -1,342 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="cta_permission_desc">
-        <item>"For playing ringtones and calls from your vehicle's speakers"</item>
-        <item>For accessing your photos in order to set wallpapers and Gallery highlights on the vehicle display</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-        <item>com.android.phone</item>
-        <item>com.miui.yellowpage</item>
-        <item>com.xiaomi.aiasst.service</item>
-        <item>com.xiaomi.bluetooth</item>
-    </string-array>
-    <string-array name="passport_account_user_gender_name">
-        <item>Male</item>
-        <item>Female</item>
-    </string-array>
-    <string-array name="passport_alphabet_table">
-        <item>\#</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-    </string-array>
-    <string-array name="tian_gan">
-        <item>Tý</item>
-        <item>Sửu</item>
-        <item>Dần</item>
-        <item>Mão</item>
-        <item>Thìn</item>
-        <item>Tỵ</item>
-        <item>Ngọ</item>
-        <item>Mùi</item>
-        <item>Thân</item>
-        <item>Dậu</item>
-        <item>Tuất</item>
-        <item>Hợi</item>
-    </string-array>
-    <string-array name="ucar_debug_key_voice_buffer_area">
-        <item>Default</item>
-        <item>Lowest</item>
-        <item>Low</item>
-        <item>Medium</item>
-        <item>High</item>
-        <item>Highest</item>
-    </string-array>
-    <string-array name="ucar_debug_key_voice_packet_size">
-        <item>Default</item>
-        <item>Low</item>
-        <item>Medium</item>
-        <item>High</item>
-    </string-array>
-    <string-array name="ucar_debug_key_voice_track_num">
-        <item>Default</item>
-        <item>Stereo</item>
-        <item>Mono</item>
-    </string-array>
-    <string-array name="ucar_debug_key_voice_type">
-        <item>Media</item>
-        <item>Navigation</item>
-        <item>Voice messages</item>
-        <item>Calls</item>
-        <item>Ringtone</item>
-    </string-array>
-    <string-array name="ucar_debug_value_audio_video_synchronization">
-        <item>0</item>
-        <item>300</item>
-        <item>600</item>
-        <item>900</item>
-        <item>1200</item>
-        <item>1500</item>
-        <item>1800</item>
-    </string-array>
-    <string-array name="ucar_debug_value_connect_wlan_duration">
-        <item>0</item>
-        <item>60</item>
-        <item>90</item>
-        <item>120</item>
-    </string-array>
-    <string-array name="ucar_debug_value_video_code_rate">
-        <item>0</item>
-        <item>100000</item>
-        <item>200000</item>
-        <item>400000</item>
-        <item>800000</item>
-        <item>1080000</item>
-        <item>2560000</item>
-        <item>3690000</item>
-        <item>6000000</item>
-        <item>11000000</item>
-    </string-array>
-    <string-array name="ucar_debug_value_video_code_rate_mode">
-        <item>3</item>
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
-    <string-array name="ucar_debug_value_video_level">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>4</item>
-        <item>8</item>
-        <item>16</item>
-        <item>32</item>
-        <item>64</item>
-        <item>128</item>
-        <item>256</item>
-        <item>512</item>
-        <item>1024</item>
-        <item>2048</item>
-        <item>4096</item>
-        <item>8192</item>
-        <item>16384</item>
-        <item>32768</item>
-    </string-array>
-    <string-array name="ucar_debug_value_video_profile">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>4</item>
-        <item>8</item>
-    </string-array>
-    <string-array name="ucar_debug_value_voice_buffer_area">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-    </string-array>
-    <string-array name="ucar_debug_value_voice_packet_size">
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
-    <string-array name="ucar_debug_value_voice_quality">
-        <item>0</item>
-        <item>48000</item>
-        <item>44100</item>
-        <item>32000</item>
-        <item>22050</item>
-        <item>16000</item>
-    </string-array>
-    <string-array name="ucar_debug_value_voice_receive_buffer">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-    </string-array>
-    <string-array name="ucar_debug_value_voice_track_num">
-        <item>0</item>
-        <item>12</item>
-        <item>16</item>
-    </string-array>
-    <string-array name="ucar_debug_value_voice_type">
-        <item>media_</item>
-        <item>tts_</item>
-        <item>vr_</item>
-        <item>modemCall_</item>
-        <item>ringing_</item>
-    </string-array>
-    <plurals name="call_recording_notification_complete">
-        <item quantity="other">Recorded %d calls.</item>
-        <item quantity="one">Recorded %d call.</item>
-    </plurals>
-    <plurals name="choose_witch">
-        <item quantity="other">%d</item>
-        <item quantity="one">%d</item>
-    </plurals>
-    <plurals name="detected_address_count">
-        <item quantity="other">Found %1$d addresses</item>
-        <item quantity="one">Found %1$d address</item>
-    </plurals>
-    <plurals name="half_hour_ago">
-        <item quantity="other">Half an hour ago</item>
-    </plurals>
-    <plurals name="in_a_hour">
-        <item quantity="other">In 1 hour</item>
-    </plurals>
-    <plurals name="in_half_hour">
-        <item quantity="other">In half an hour</item>
-    </plurals>
-    <plurals name="in_less_than_one_minute">
-        <item quantity="other">Immediately</item>
-    </plurals>
-    <plurals name="in_num_minutes">
-        <item quantity="other">in %d minutes</item>
-        <item quantity="one">in 1 minute</item>
-    </plurals>
-    <plurals name="miuix_appcompat_items_selected">
-        <item quantity="other">%d items selected</item>
-        <item quantity="one">%d item selected</item>
-    </plurals>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
-    <plurals name="mtrl_badge_content_description">
-        <item quantity="other">%d new notifications</item>
-        <item quantity="one">%d new notification</item>
-    </plurals>
-    <plurals name="num_minutes_ago">
-        <item quantity="other">%d minutes ago</item>
-        <item quantity="one">1 minute ago</item>
-    </plurals>
-    <plurals name="photo_delete_tip_btn">
-        <item quantity="other">Delete %d photos now?</item>
-        <item quantity="one">Delete %d photo now?</item>
-    </plurals>
-    <plurals name="receive_tips_content_audio">
-        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d bản nhạc, tổng cộng %3$s.</item>
-        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d bản nhạc, tổng cộng %3$s.</item>
-    </plurals>
-    <plurals name="receive_tips_content_doc">
-        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d tài liệu, tổng cộng %3$s.</item>
-        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d tài liệu, tổng cộng %3$s.</item>
-    </plurals>
-    <plurals name="receive_tips_content_image">
-        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d hình ảnh, tổng cộng %3$s.</item>
-        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d hình ảnh, tổng cộng %3$s.</item>
-    </plurals>
-    <plurals name="receive_tips_content_other">
-        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d tệp, tổng cộng %3$s.</item>
-        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d tệp, tổng cộng %3$s.</item>
-    </plurals>
-    <plurals name="receive_tips_content_video">
-        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d video, tổng cộng %3$s.</item>
-        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d video, tổng cộng %3$s.</item>
-    </plurals>
-    <plurals name="the_day_before">
-        <item quantity="other">%d ngày trước</item>
-        <item quantity="one">%d ngày trước</item>
-    </plurals>
-    <plurals name="the_month_before">
-        <item quantity="other">%d tháng trước</item>
-        <item quantity="one">%d tháng trước</item>
-    </plurals>
-    <plurals name="ucar_click_title">
-        <item quantity="other">"Tap \"Check for updates\" 5 times within 1 second to show the log switch. You've already tapped %d times."</item>
-        <item quantity="one">"Tap \"Check for updates\" 5 times within 1 second to show the log switch. You've already tapped %d time."</item>
-    </plurals>
-    <plurals name="ucar_debug_click_title">
-        <item quantity="other">"Tap %2$d times within %1$d second to open configurations. You've tapped %3$d times."</item>
-        <item quantity="one">"Tap %2$d times within %1$d second to open configurations. You've tapped %3$d time."</item>
-    </plurals>
     <string name="Failed_open_gallery">"Couldn't open Gallery"</string>
     <string name="accessbilityop_only_support_chinese">This skill currently supports only Mandarin Chinese</string>
     <string name="accessbilityop_record_excute_finish">Done</string>
@@ -390,6 +53,7 @@
     <string name="alert_repeat_keyword">Mỗi</string>
     <string name="alert_repeat_type_every_day">Hàng ngày</string>
     <string name="alert_repeat_type_work_day">Thứ hai đến thứ sáu hàng tuần</string>
+    <string name="alert_timer_from_device_zmi">(Từ thiết bị: Loa đồng hồ báo thức ZMI)</string>
     <string name="alert_timer_query_day_the_day_after_tomorrow">Ngày kia</string>
     <string name="alert_timer_query_day_three_day_from_now">Ngày kia</string>
     <string name="alert_timer_query_day_tomorrow">Ngày mai</string>
@@ -448,6 +112,7 @@ Note: You'll receive a routine system warning when you turn on accessibility fea
     <string name="asr_detection_failed_dialog_text_6">Thích, cảm xúc phong phú thêm chút nữa sẽ hoàn hảo hơn</string>
     <string name="asr_detection_failed_dialog_text_7">Cảm giác giọng nói của bạn như được thiên thần hôn vậy</string>
     <string name="asr_detection_failed_dialog_text_8">Giọng của bạn hay thật đấy</string>
+    <string name="asr_detection_start_dialog_text">Đang kiểm tra chất lượng âm thanh...</string>
     <string name="asr_network_error">Mạng không ổn định, vui lòng đợi lát</string>
     <string name="asr_network_loading">Mạng hơi chậm, vui lòng đợi</string>
     <string name="asr_tts_nlp_network_error">Mạng không ổn định, vui lòng kiểm tra cài đặt mạng nhé</string>
@@ -758,6 +423,8 @@ For details, refer to the Baidu CarLife+ &lt;font color=\"#0C84FF\"&gt;&lt;/colo
     <string name="chinese_youth_day_tradition">Ngày Thanh niên</string>
     <string name="chip_text">Chip text</string>
     <string name="choose_map_hint">Nhấn để chọn ứng dụng bản đồ</string>
+    <string name="chose_a_map_app_to_use">Vui lòng chọn ứng dụng bản đồ muốn sử dụng</string>
+    <string name="chose_a_media_app_to_use">Vui lòng chọn ứng dụng phương tiện muốn sử dụng</string>
     <string name="christmas_day">Giáng sinh</string>
     <string name="christmas_day_tradition">Giáng sinh</string>
     <string name="clear_and_bright">Thanh minh</string>
@@ -816,6 +483,7 @@ For details, refer to the Baidu CarLife+ &lt;font color=\"#0C84FF\"&gt;&lt;/colo
     <string name="detected_address_count">Nhận diện thông minh %1$d địa chỉ</string>
     <string name="detecting_address_info">CarWith is checking for addresses…</string>
     <string name="device_verification_failed">Xác thực thiết bị thất bại</string>
+    <string name="dialer_choose_sim_card">Vui lòng chọn thẻ điện thoại để gọi</string>
     <string name="dialer_function">Tính năng</string>
     <string name="dialer_keyboard">Bàn phím</string>
     <string name="dialer_text_hang_off">Đã tạm dừng</string>
@@ -838,6 +506,7 @@ For details, refer to the Baidu CarLife+ &lt;font color=\"#0C84FF\"&gt;&lt;/colo
     <string name="display_text_title">Nội dung thực tế trong sdcard://insInput.txt:</string>
     <string name="dock_action_tip">Drag the blue area horizontally to adjust</string>
     <string name="dock_bottom_move_hint">Phiên bản điện thoại quá thấp, cần nâng cấp lên Android 14 để hỗ trợ hiển thị ở phía dưới</string>
+    <string name="dock_choose_an_app_to_use">Vui lòng chọn ứng dụng muốn mở</string>
     <string name="dock_config_default">Restore</string>
     <string name="dock_connected_tip">"%1$d. Your changes will take effect the next time you connect a device.
 %2$d. Saving changes or restoring to default settings will end the current connection.
@@ -878,6 +547,7 @@ To add a new Bluetooth device, connect to the device on the Bluetooth page. If i
     <string name="earthly_branches_you">Dậu</string>
     <string name="earthly_branches_zi">Tý</string>
     <string name="easyconn_mirror_fail_for_single_app">Không thể nhận quyền truyền màn hình của ứng dụng khác, vui lòng Bật quyền ghi hoặc truyền "Toàn bộ màn hình"</string>
+    <string name="easyconn_mirror_loss">Vui lòng kết nối lại, tính năng quay màn hình có thể đang bị chiếm dụng</string>
     <string name="easyconnect_text">EasyConnection display</string>
     <string name="edu_vid_invalid">Không tìm thấy tài nguyên tương ứng, hãy thử lại cái khác nhé</string>
     <string name="edu_vid_net_error">Mạng bất thường, hãy kiểm tra mạng trước</string>
@@ -1029,6 +699,7 @@ To add a new Bluetooth device, connect to the device on the Bluetooth page. If i
     <string name="great_cold_tradition">Đại hàn</string>
     <string name="great_heat">Đại thử</string>
     <string name="great_heat_tradition">Đại thử</string>
+    <string name="group_achievement_board_loss">Thất bại</string>
     <string name="group_achievement_board_score">Điểm tích lũy</string>
     <string name="group_achievement_board_tie">Bằng</string>
     <string name="group_achievement_board_winning">Thắng</string>
@@ -1167,6 +838,7 @@ To add a new Bluetooth device, connect to the device on the Bluetooth page. If i
     <string name="markt_app_open">Bật</string>
     <string name="markt_download_manager">Quản lý tải xuống</string>
     <string name="media_ai_no_media_app">Không tìm thấy trình phát đa phương tiện khả dụng cho tính năng chiếu màn hình ô tô</string>
+    <string name="media_ai_no_resources">Không tìm thấy tài nguyên bạn muốn cho %s</string>
     <string name="media_ai_nonsupport">Không hỗ trợ thao tác này</string>
     <string name="media_ai_ok">Được</string>
     <string name="media_item_empty_load_error">Tải dữ liệu ứng dụng bất thường, vui lòng thử lại sau</string>
@@ -1736,8 +1408,11 @@ For best results, select photos with a similar aspect ratio to the Gallery highl
     <string name="query_bluetooth_battery">Kiểm tra thiết bị Bluetooth còn bao nhiêu pin</string>
     <string name="query_earphone_battery">Kiểm tra tai nghe còn bao nhiêu pin</string>
     <string name="query_edit_string">%1$s</string>
+    <string name="query_max_group_answer_1">%s là nhóm phát lì xì nhiều nhất, nơi tụ hội của đại gia!</string>
+    <string name="query_max_group_answer_2">%s là nhóm phát lì xì nhiều nhất, chúc bạn lần nào cũng nhận được lì xì may mắn nhất</string>
     <string name="query_max_group_zero_answer_1">Chưa nhận được lì xì nhóm, hãy dùng Xiao AI gửi một phong bao lì xì để gọi những người đang lặn ngụp lên nào</string>
     <string name="query_max_group_zero_answer_2">Vậy mà vẫn chưa có lì xì nhóm, hãy dùng Xiao AI phát lì xì để bắt đầu cơn mưa lì xì nhé</string>
+    <string name="query_max_person_answer_1">%s là người phát lì xì cho bạn nhiều nhất, đích thị là chân ái</string>
     <string name="query_max_person_answer_2">Tôi đoán %s là người yêu bạn nhất, vì anh ấy gửi lì xì cho bạn nhiều nhất</string>
     <string name="query_max_person_zero_answer_1">Chưa có ai gửi lì xì riêng cho bạn, nhưng Xiao AI vẫn luôn ở đây</string>
     <string name="query_max_person_zero_answer_2">Mọi người có thấy số tiền lì xì quá nhỏ nên không gửi lì xì cho bạn, mà chuyển khoản trực tiếp không</string>
@@ -1774,6 +1449,7 @@ For best results, select photos with a similar aspect ratio to the Gallery highl
     <string name="radio_button_description">Nút chọn đơn</string>
     <string name="radio_button_description_selected">Đã chọn</string>
     <string name="radio_button_description_un_selected">Chưa chọn</string>
+    <string name="read_contacts_permission_refused">Quyền đọc danh bạ đã bị từ chối, vui lòng vào cài đặt ứng dụng trên điện thoại để Bật</string>
     <string name="read_phone_permission_refused">Quyền truy cập thông tin điện thoại đã bị từ chối, vui lòng vào cài đặt ứng dụng trên điện thoại để bật</string>
     <string name="receive_tips_cancel">Từ chối</string>
     <string name="receive_tips_sure">Nhận</string>
@@ -1792,7 +1468,9 @@ For best results, select photos with a similar aspect ratio to the Gallery highl
     <string name="record_quit_continue_dialog_rerecord">Nhập lại</string>
     <string name="record_quit_continue_dialog_text">Bạn có đoạn ghi âm chưa hoàn tất, có tiếp tục ghi âm không</string>
     <string name="record_quit_continue_dialog_title">Nhắc nhở</string>
+    <string name="record_recommend_text_11">1. Môi trường ghi âm yên tĩnh</string>
     <string name="record_recommend_text_12">Ví dụ: phòng yên tĩnh hoặc trong xe chưa nổ máy.</string>
+    <string name="record_recommend_text_21">2. Gợi ý đọc</string>
     <string name="record_recommend_text_22">Vui lòng đọc theo văn bản ghi âm bằng tiếng phổ thông, tốc độ vừa phải, phát âm rõ ràng, không đọc sót hoặc đọc thừa.</string>
     <string name="record_recommend_text_31">3. Tư thế ghi âm chính xác</string>
     <string name="record_recommend_text_32">Vui lòng giữ khoảng cách 10cm với điện thoại khi ghi âm để tránh khoảng cách quá gần gây hiện tượng âm gió.</string>
@@ -1803,6 +1481,10 @@ For best results, select photos with a similar aspect ratio to the Gallery highl
     <string name="record_text_choice_description_02">Khoảnh khắc bạn đã thích trên vòng bạn bè gọi là bánh rán ngọt ngào.</string>
     <string name="record_text_choice_description_03">Cuộc đời như một chuyến đi, chúng ta vừa nói lời tạm biệt, vừa lại gặp gỡ.</string>
     <string name="record_text_choice_description_04">Tôi thích quà của ông già Noel.</string>
+    <string name="record_text_choice_love_title_02">(20 câu)</string>
+    <string name="record_text_choice_movie_title_03">(20 câu)</string>
+    <string name="record_text_choice_simple_title_04">(30 câu)</string>
+    <string name="record_text_choice_story_title_01">(20 câu)</string>
     <string name="record_text_choice_title_01">Văn bản câu chuyện</string>
     <string name="record_text_choice_title_02">Lời tỏ tình sến súa</string>
     <string name="record_text_choice_title_03">Lời thoại phim</string>
@@ -2032,8 +1714,10 @@ For best results, select photos with a similar aspect ratio to the Gallery highl
     <string name="text_card_theme_type3">Bản đồ &amp; Nhạc</string>
     <string name="text_connect_no_tip">"Don't show again"</string>
     <string name="text_connect_success_msg">Thiết bị đã kết nối thành công, vui lòng thao tác trên màn hình ô tô.</string>
+    <string name="text_connect_success_tip">*Lần sau sẽ tự động kết nối với ô tô, nếu cần tắt, vui lòng thao tác thủ công trong cài đặt CarWith</string>
     <string name="text_connect_tip">"Note: After selecting this option, you'll need to manually turn this feature on again in Settings."</string>
     <string name="text_dark_mode">Dark mode</string>
+    <string name="text_debug_priority">Chế độ gỡ lỗi</string>
     <string name="text_experience_app">Experi</string>
     <string name="text_experience_app_manager">Khu vực trải nghiệm ứng dụng</string>
     <string name="text_experience_app_text">Beta apps</string>
@@ -2584,4 +2268,341 @@ For more details, refer to the &lt;font color=\"#0C84FF\"&gt;&lt;/color&gt;&lt;a
     <string name="zxing_button_ok">OK</string>
     <string name="zxing_msg_camera_framework_bug">Sorry, the Android camera encountered a problem. You may need to restart the device.</string>
     <string name="zxing_msg_default_status">Place a barcode inside the viewfinder rectangle to scan it.</string>
+    <plurals name="call_recording_notification_complete">
+        <item quantity="other">Recorded %d calls.</item>
+        <item quantity="one">Recorded %d call.</item>
+    </plurals>
+    <plurals name="choose_witch">
+        <item quantity="other">%d</item>
+        <item quantity="one">%d</item>
+    </plurals>
+    <plurals name="detected_address_count">
+        <item quantity="other">Found %1$d addresses</item>
+        <item quantity="one">Found %1$d address</item>
+    </plurals>
+    <plurals name="half_hour_ago">
+        <item quantity="other">Half an hour ago</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">In 1 hour</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">in %d minutes</item>
+        <item quantity="one">in 1 minute</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">%d items selected</item>
+        <item quantity="one">%d item selected</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d new notifications</item>
+        <item quantity="one">%d new notification</item>
+    </plurals>
+    <plurals name="num_minutes_ago">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">1 minute ago</item>
+    </plurals>
+    <plurals name="photo_delete_tip_btn">
+        <item quantity="other">Delete %d photos now?</item>
+        <item quantity="one">Delete %d photo now?</item>
+    </plurals>
+    <plurals name="receive_tips_content_audio">
+        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d bản nhạc, tổng cộng %3$s.</item>
+        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d bản nhạc, tổng cộng %3$s.</item>
+    </plurals>
+    <plurals name="receive_tips_content_doc">
+        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d tài liệu, tổng cộng %3$s.</item>
+        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d tài liệu, tổng cộng %3$s.</item>
+    </plurals>
+    <plurals name="receive_tips_content_image">
+        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d hình ảnh, tổng cộng %3$s.</item>
+        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d hình ảnh, tổng cộng %3$s.</item>
+    </plurals>
+    <plurals name="receive_tips_content_other">
+        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d tệp, tổng cộng %3$s.</item>
+        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d tệp, tổng cộng %3$s.</item>
+    </plurals>
+    <plurals name="receive_tips_content_video">
+        <item quantity="other">"%1$s" chuẩn bị gửi cho bạn %2$d video, tổng cộng %3$s.</item>
+        <item quantity="one">"%1$s" chuẩn bị gửi cho bạn %2$d video, tổng cộng %3$s.</item>
+    </plurals>
+    <plurals name="the_day_before">
+        <item quantity="other">%d ngày trước</item>
+        <item quantity="one">%d ngày trước</item>
+    </plurals>
+    <plurals name="the_month_before">
+        <item quantity="other">%d tháng trước</item>
+        <item quantity="one">%d tháng trước</item>
+    </plurals>
+    <plurals name="ucar_click_title">
+        <item quantity="other">"Tap \"Check for updates\" 5 times within 1 second to show the log switch. You've already tapped %d times."</item>
+        <item quantity="one">"Tap \"Check for updates\" 5 times within 1 second to show the log switch. You've already tapped %d time."</item>
+    </plurals>
+    <plurals name="ucar_debug_click_title">
+        <item quantity="other">"Tap %2$d times within %1$d second to open configurations. You've tapped %3$d times."</item>
+        <item quantity="one">"Tap %2$d times within %1$d second to open configurations. You've tapped %3$d time."</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="cta_permission_desc">
+        <item>"For playing ringtones and calls from your vehicle's speakers"</item>
+        <item>For accessing your photos in order to set wallpapers and Gallery highlights on the vehicle display</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="passport_account_user_gender_name">
+        <item>Male</item>
+        <item>Female</item>
+    </string-array>
+    <string-array name="passport_alphabet_table">
+        <item>\#</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+    </string-array>
+    <string-array name="tian_gan">
+        <item>Tý</item>
+        <item>Sửu</item>
+        <item>Dần</item>
+        <item>Mão</item>
+        <item>Thìn</item>
+        <item>Tỵ</item>
+        <item>Ngọ</item>
+        <item>Mùi</item>
+        <item>Thân</item>
+        <item>Dậu</item>
+        <item>Tuất</item>
+        <item>Hợi</item>
+    </string-array>
+    <string-array name="ucar_debug_key_voice_buffer_area">
+        <item>Default</item>
+        <item>Lowest</item>
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+        <item>Highest</item>
+    </string-array>
+    <string-array name="ucar_debug_key_voice_packet_size">
+        <item>Default</item>
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
+    <string-array name="ucar_debug_key_voice_track_num">
+        <item>Default</item>
+        <item>Stereo</item>
+        <item>Mono</item>
+    </string-array>
+    <string-array name="ucar_debug_key_voice_type">
+        <item>Media</item>
+        <item>Navigation</item>
+        <item>Voice messages</item>
+        <item>Calls</item>
+        <item>Ringtone</item>
+    </string-array>
+    <string-array name="ucar_debug_value_audio_video_synchronization">
+        <item>0</item>
+        <item>300</item>
+        <item>600</item>
+        <item>900</item>
+        <item>1200</item>
+        <item>1500</item>
+        <item>1800</item>
+    </string-array>
+    <string-array name="ucar_debug_value_connect_wlan_duration">
+        <item>0</item>
+        <item>60</item>
+        <item>90</item>
+        <item>120</item>
+    </string-array>
+    <string-array name="ucar_debug_value_video_code_rate">
+        <item>0</item>
+        <item>100000</item>
+        <item>200000</item>
+        <item>400000</item>
+        <item>800000</item>
+        <item>1080000</item>
+        <item>2560000</item>
+        <item>3690000</item>
+        <item>6000000</item>
+        <item>11000000</item>
+    </string-array>
+    <string-array name="ucar_debug_value_video_code_rate_mode">
+        <item>3</item>
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="ucar_debug_value_video_level">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+        <item>16</item>
+        <item>32</item>
+        <item>64</item>
+        <item>128</item>
+        <item>256</item>
+        <item>512</item>
+        <item>1024</item>
+        <item>2048</item>
+        <item>4096</item>
+        <item>8192</item>
+        <item>16384</item>
+        <item>32768</item>
+    </string-array>
+    <string-array name="ucar_debug_value_video_profile">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+    </string-array>
+    <string-array name="ucar_debug_value_voice_buffer_area">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="ucar_debug_value_voice_packet_size">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="ucar_debug_value_voice_quality">
+        <item>0</item>
+        <item>48000</item>
+        <item>44100</item>
+        <item>32000</item>
+        <item>22050</item>
+        <item>16000</item>
+    </string-array>
+    <string-array name="ucar_debug_value_voice_receive_buffer">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="ucar_debug_value_voice_track_num">
+        <item>0</item>
+        <item>12</item>
+        <item>16</item>
+    </string-array>
+    <string-array name="ucar_debug_value_voice_type">
+        <item>media_</item>
+        <item>tts_</item>
+        <item>vr_</item>
+        <item>modemCall_</item>
+        <item>ringing_</item>
+    </string-array>
 </resources>

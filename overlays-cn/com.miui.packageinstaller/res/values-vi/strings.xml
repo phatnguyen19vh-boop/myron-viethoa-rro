@@ -1,252 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="alphabet_table">
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="alphabet_table_with_starred">
-        <item>!</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-        <item>\#</item>
-    </string-array>
-    <string-array name="multi_floating_package_allow_list">
-        <item>com.miui.securitycenter</item>
-        <item>com.miui.weather2</item>
-        <item>com.android.calendar</item>
-        <item>com.android.contacts</item>
-        <item>com.android.mms</item>
-        <item>com.miui.notes</item>
-        <item>com.android.settings</item>
-        <item>com.miui.gallery</item>
-        <item>com.miui.cloudservice</item>
-        <item>com.android.deskclock</item>
-    </string-array>
-    <string-array name="passport_account_user_gender_name">
-        <item>Male</item>
-        <item>Female</item>
-    </string-array>
-    <string-array name="passport_alphabet_table">
-        <item>\#</item>
-        <item>A</item>
-        <item>B</item>
-        <item>C</item>
-        <item>D</item>
-        <item>E</item>
-        <item>F</item>
-        <item>G</item>
-        <item>H</item>
-        <item>I</item>
-        <item>J</item>
-        <item>K</item>
-        <item>L</item>
-        <item>M</item>
-        <item>N</item>
-        <item>O</item>
-        <item>P</item>
-        <item>Q</item>
-        <item>R</item>
-        <item>S</item>
-        <item>T</item>
-        <item>U</item>
-        <item>V</item>
-        <item>W</item>
-        <item>X</item>
-        <item>Y</item>
-        <item>Z</item>
-    </string-array>
-    <string-array name="permission_risk_privacy">
-        <item>android.permission.SYSTEM_CAMERA</item>
-        <item>android.permission.MANAGE_OWN_CALLS</item>
-        <item>android.permission.GET_TASKS</item>
-        <item>android.permission.CALL_COMPANION_APP</item>
-        <item>android.permission.WRITE_EXTERNAL_STORAGE</item>
-        <item>android.permission.WRITE_CALENDAR</item>
-        <item>android.permission.RECORD_AUDIO</item>
-        <item>android.permission.RECEIVE_WAP_PUSH</item>
-        <item>android.permission.RECEIVE_SMS</item>
-        <item>android.permission.RECEIVE_MMS</item>
-        <item>android.permission.READ_SMS</item>
-        <item>android.permission.READ_PHONE_STATE</item>
-        <item>android.permission.READ_PHONE_NUMBERS</item>
-        <item>android.permission.READ_EXTERNAL_STORAGE</item>
-        <item>android.permission.READ_CONTACTS</item>
-        <item>android.permission.READ_CELL_BROADCASTS</item>
-        <item>android.permission.READ_CALL_LOG</item>
-        <item>android.permission.READ_CALENDAR</item>
-        <item>android.permission.GET_ACCOUNTS</item>
-        <item>android.permission.CAMERA</item>
-        <item>android.permission.BODY_SENSORS</item>
-        <item>android.permission.ACTIVITY_RECOGNITION</item>
-        <item>android.permission.ACCESS_MEDIA_LOCATION</item>
-        <item>android.permission.ACCESS_FINE_LOCATION</item>
-        <item>android.permission.ACCESS_COARSE_LOCATION</item>
-        <item>android.permission.ACCESS_BACKGROUND_LOCATION</item>
-        <item>android.permission.GET_INSTALLED_APPS</item>
-        <item>android.permission.PERMLAB_BLUETOOTH_SCAN</item>
-        <item>android.permission.ACCESS_NOTIFICATIONS</item>
-    </string-array>
-    <string-array name="permission_risk_security">
-        <item>android.permission.ACCESS_LOCATION_EXTRA_COMMANDS</item>
-        <item>android.permission.ACCESS_MOCK_LOCATION</item>
-        <item>android.permission.BROADCAST_PACKAGE_REMOVED</item>
-        <item>android.permission.BROADCAST_SMS</item>
-        <item>android.permission.BROADCAST_STICKY</item>
-        <item>android.permission.BROADCAST_WAP_PUSH</item>
-        <item>android.permission.CHANGE_COMPONENT_ENABLED_STATE</item>
-        <item>android.permission.DELETE_PACKAGES</item>
-        <item>android.permission.INJECT_EVENTS</item>
-        <item>android.permission.INSTALL_PACKAGES</item>
-        <item>android.permission.INTERNET</item>
-        <item>android.permission.MODIFY_AUDIO_SETTINGS</item>
-        <item>android.permission.MODIFY_PHONE_STATE</item>
-        <item>android.permission.PERFORM_CDMA_PROVISIONING</item>
-        <item>android.permission.PROCESS_OUTGOING_CALLS</item>
-        <item>android.permission.REMOVE_TASKS</item>
-        <item>android.permission.REORDER_TASKS</item>
-        <item>android.permission.SET_ACTIVITY_WATCHER</item>
-        <item>android.permission.SET_DEBUG_APP</item>
-        <item>android.permission.SET_PREFERRED_APPLICATIONS</item>
-        <item>android.permission.SUBSCRIBED_FEEDS_WRITE</item>
-        <item>android.permission.SYSTEM_ALERT_WINDOW</item>
-        <item>android.permission.WRITE_APN_SETTINGS</item>
-        <item>android.permission.WRITE_CALENDAR</item>
-        <item>android.permission.WRITE_CONTACTS</item>
-        <item>android.permission.WRITE_SETTINGS</item>
-        <item>android.permission.WRITE_SMS</item>
-        <item>android.permission.WRITE_SOCIAL_STREAM</item>
-        <item>com.android.browser.permission.WRITE_HISTORY_BOOKMARKS</item>
-    </string-array>
-    <plurals name="app_info_permission_count">
-        <item quantity="other">%1$s permissions</item>
-        <item quantity="one">%1$s permission</item>
-    </plurals>
-    <plurals name="app_info_permission_count_">
-        <item quantity="other">%1$s permissions,</item>
-        <item quantity="one">%1$s permission,</item>
-    </plurals>
-    <plurals name="app_info_private_permission_count">
-        <item quantity="other">%1$s privacy-related permissions</item>
-        <item quantity="one">%1$s privacy-related permission</item>
-    </plurals>
-    <plurals name="comment_count">
-        <item quantity="other">%1$s reviews</item>
-        <item quantity="one">%1$s review</item>
-    </plurals>
-    <plurals name="fingerprint_authrioze_retry_after_seconds">
-        <item quantity="other">"Couldn't verify your fingerprint %1$dtimes. Try again in %2$d seconds."</item>
-        <item quantity="one">"Couldn't verify your fingerprint %1$dtimes. Try again in %2$d second."</item>
-    </plurals>
-    <plurals name="in_a_hour">
-        <item quantity="other">In 1 hour</item>
-    </plurals>
-    <plurals name="in_half_hour">
-        <item quantity="other">In half an hour</item>
-    </plurals>
-    <plurals name="in_less_than_one_minute">
-        <item quantity="other">Immediately</item>
-    </plurals>
-    <plurals name="in_num_minutes">
-        <item quantity="other">in %d minutes</item>
-        <item quantity="one">in 1 minute</item>
-    </plurals>
-    <plurals name="input_text_count_limit_talkback_one">
-        <item quantity="other">Entered %1$d characters.</item>
-        <item quantity="one">Entered %1$d character.</item>
-    </plurals>
-    <plurals name="input_text_count_limit_talkback_two">
-        <item quantity="other">Enter up to %1$d characters total.</item>
-        <item quantity="one">Enter up to %1$d character total.</item>
-    </plurals>
-    <plurals name="miuix_appcompat_items_selected">
-        <item quantity="other">%d items selected</item>
-        <item quantity="one">%d item selected</item>
-    </plurals>
-    <plurals name="miuix_indexer_selected">
-        <item quantity="other">Selected %1$d items</item>
-        <item quantity="one">Selected %1$d item</item>
-    </plurals>
-    <plurals name="password_wrong_retry_msg">
-        <item quantity="other">Too many unsuccessful attempts. Try again in %1$S seconds.</item>
-        <item quantity="one">Too many unsuccessful attempts. Try again in %1$S second.</item>
-    </plurals>
-    <plurals name="pure_mode_guard_day">
-        <item quantity="other">Secure mode has been on for %d days</item>
-        <item quantity="one">Secure mode has been on for %d day</item>
-    </plurals>
-    <plurals name="quick_game_install_count">
-        <item quantity="other">%1$s installs</item>
-        <item quantity="one">%1$s install</item>
-    </plurals>
-    <plurals name="quick_game_playing_count">
-        <item quantity="other">%1$s players</item>
-        <item quantity="one">%1$s player</item>
-    </plurals>
-    <plurals name="settings_security_mode_enable_count">
-        <item quantity="other">Secure mode is working on &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; devices</item>
-        <item quantity="one">Secure mode is working on &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; device</item>
-    </plurals>
-    <plurals name="settings_security_mode_protect_count">
-        <item quantity="other">Neutralized &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; risks</item>
-        <item quantity="one">Neutralized &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; risk</item>
-    </plurals>
-    <plurals name="settings_security_mode_protect_days">
-        <item quantity="other">Secure mode has been on for &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; days</item>
-        <item quantity="one">Secure mode has been on for &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; day</item>
-    </plurals>
-    <plurals name="settings_security_mode_title_on_msg">
-        <item quantity="other">Secure mode has been on for %1$s days</item>
-        <item quantity="one">Secure mode has been on for %1$s day</item>
-    </plurals>
     <string name="Parse_error_dlg_text">There was a problem parsing the package.</string>
     <string name="about_pure_mode">About Mi Protect</string>
     <string name="about_safe_mode">Learn more about Mi Protect</string>
@@ -1823,4 +1576,251 @@ come from"</string>
     <string name="xiaomi_market_sdk_update_dialog_ok">Update</string>
     <string name="xiaomi_market_sdk_update_dialog_title">An update is available</string>
     <string name="yesterday">Yesterday</string>
+    <plurals name="app_info_permission_count">
+        <item quantity="other">%1$s permissions</item>
+        <item quantity="one">%1$s permission</item>
+    </plurals>
+    <plurals name="app_info_permission_count_">
+        <item quantity="other">%1$s permissions,</item>
+        <item quantity="one">%1$s permission,</item>
+    </plurals>
+    <plurals name="app_info_private_permission_count">
+        <item quantity="other">%1$s privacy-related permissions</item>
+        <item quantity="one">%1$s privacy-related permission</item>
+    </plurals>
+    <plurals name="comment_count">
+        <item quantity="other">%1$s reviews</item>
+        <item quantity="one">%1$s review</item>
+    </plurals>
+    <plurals name="fingerprint_authrioze_retry_after_seconds">
+        <item quantity="other">"Couldn't verify your fingerprint %1$dtimes. Try again in %2$d seconds."</item>
+        <item quantity="one">"Couldn't verify your fingerprint %1$dtimes. Try again in %2$d second."</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">In 1 hour</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">in %d minutes</item>
+        <item quantity="one">in 1 minute</item>
+    </plurals>
+    <plurals name="input_text_count_limit_talkback_one">
+        <item quantity="other">Entered %1$d characters.</item>
+        <item quantity="one">Entered %1$d character.</item>
+    </plurals>
+    <plurals name="input_text_count_limit_talkback_two">
+        <item quantity="other">Enter up to %1$d characters total.</item>
+        <item quantity="one">Enter up to %1$d character total.</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">%d items selected</item>
+        <item quantity="one">%d item selected</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="password_wrong_retry_msg">
+        <item quantity="other">Too many unsuccessful attempts. Try again in %1$S seconds.</item>
+        <item quantity="one">Too many unsuccessful attempts. Try again in %1$S second.</item>
+    </plurals>
+    <plurals name="pure_mode_guard_day">
+        <item quantity="other">Secure mode has been on for %d days</item>
+        <item quantity="one">Secure mode has been on for %d day</item>
+    </plurals>
+    <plurals name="quick_game_install_count">
+        <item quantity="other">%1$s installs</item>
+        <item quantity="one">%1$s install</item>
+    </plurals>
+    <plurals name="quick_game_playing_count">
+        <item quantity="other">%1$s players</item>
+        <item quantity="one">%1$s player</item>
+    </plurals>
+    <plurals name="settings_security_mode_enable_count">
+        <item quantity="other">Secure mode is working on &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; devices</item>
+        <item quantity="one">Secure mode is working on &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; device</item>
+    </plurals>
+    <plurals name="settings_security_mode_protect_count">
+        <item quantity="other">Neutralized &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; risks</item>
+        <item quantity="one">Neutralized &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; risk</item>
+    </plurals>
+    <plurals name="settings_security_mode_protect_days">
+        <item quantity="other">Secure mode has been on for &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; days</item>
+        <item quantity="one">Secure mode has been on for &lt;font color=#0D84FF&gt;%1$s&lt;/font&gt; day</item>
+    </plurals>
+    <plurals name="settings_security_mode_title_on_msg">
+        <item quantity="other">Secure mode has been on for %1$s days</item>
+        <item quantity="one">Secure mode has been on for %1$s day</item>
+    </plurals>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+    </string-array>
+    <string-array name="passport_account_user_gender_name">
+        <item>Male</item>
+        <item>Female</item>
+    </string-array>
+    <string-array name="passport_alphabet_table">
+        <item>\#</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+    </string-array>
+    <string-array name="permission_risk_privacy">
+        <item>android.permission.SYSTEM_CAMERA</item>
+        <item>android.permission.MANAGE_OWN_CALLS</item>
+        <item>android.permission.GET_TASKS</item>
+        <item>android.permission.CALL_COMPANION_APP</item>
+        <item>android.permission.WRITE_EXTERNAL_STORAGE</item>
+        <item>android.permission.WRITE_CALENDAR</item>
+        <item>android.permission.RECORD_AUDIO</item>
+        <item>android.permission.RECEIVE_WAP_PUSH</item>
+        <item>android.permission.RECEIVE_SMS</item>
+        <item>android.permission.RECEIVE_MMS</item>
+        <item>android.permission.READ_SMS</item>
+        <item>android.permission.READ_PHONE_STATE</item>
+        <item>android.permission.READ_PHONE_NUMBERS</item>
+        <item>android.permission.READ_EXTERNAL_STORAGE</item>
+        <item>android.permission.READ_CONTACTS</item>
+        <item>android.permission.READ_CELL_BROADCASTS</item>
+        <item>android.permission.READ_CALL_LOG</item>
+        <item>android.permission.READ_CALENDAR</item>
+        <item>android.permission.GET_ACCOUNTS</item>
+        <item>android.permission.CAMERA</item>
+        <item>android.permission.BODY_SENSORS</item>
+        <item>android.permission.ACTIVITY_RECOGNITION</item>
+        <item>android.permission.ACCESS_MEDIA_LOCATION</item>
+        <item>android.permission.ACCESS_FINE_LOCATION</item>
+        <item>android.permission.ACCESS_COARSE_LOCATION</item>
+        <item>android.permission.ACCESS_BACKGROUND_LOCATION</item>
+        <item>android.permission.GET_INSTALLED_APPS</item>
+        <item>android.permission.PERMLAB_BLUETOOTH_SCAN</item>
+        <item>android.permission.ACCESS_NOTIFICATIONS</item>
+    </string-array>
+    <string-array name="permission_risk_security">
+        <item>android.permission.ACCESS_LOCATION_EXTRA_COMMANDS</item>
+        <item>android.permission.ACCESS_MOCK_LOCATION</item>
+        <item>android.permission.BROADCAST_PACKAGE_REMOVED</item>
+        <item>android.permission.BROADCAST_SMS</item>
+        <item>android.permission.BROADCAST_STICKY</item>
+        <item>android.permission.BROADCAST_WAP_PUSH</item>
+        <item>android.permission.CHANGE_COMPONENT_ENABLED_STATE</item>
+        <item>android.permission.DELETE_PACKAGES</item>
+        <item>android.permission.INJECT_EVENTS</item>
+        <item>android.permission.INSTALL_PACKAGES</item>
+        <item>android.permission.INTERNET</item>
+        <item>android.permission.MODIFY_AUDIO_SETTINGS</item>
+        <item>android.permission.MODIFY_PHONE_STATE</item>
+        <item>android.permission.PERFORM_CDMA_PROVISIONING</item>
+        <item>android.permission.PROCESS_OUTGOING_CALLS</item>
+        <item>android.permission.REMOVE_TASKS</item>
+        <item>android.permission.REORDER_TASKS</item>
+        <item>android.permission.SET_ACTIVITY_WATCHER</item>
+        <item>android.permission.SET_DEBUG_APP</item>
+        <item>android.permission.SET_PREFERRED_APPLICATIONS</item>
+        <item>android.permission.SUBSCRIBED_FEEDS_WRITE</item>
+        <item>android.permission.SYSTEM_ALERT_WINDOW</item>
+        <item>android.permission.WRITE_APN_SETTINGS</item>
+        <item>android.permission.WRITE_CALENDAR</item>
+        <item>android.permission.WRITE_CONTACTS</item>
+        <item>android.permission.WRITE_SETTINGS</item>
+        <item>android.permission.WRITE_SMS</item>
+        <item>android.permission.WRITE_SOCIAL_STREAM</item>
+        <item>com.android.browser.permission.WRITE_HISTORY_BOOKMARKS</item>
+    </string-array>
 </resources>

@@ -1,28 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="config_support_modem_pad">
-        <item>ruan</item>
-        <item>koto</item>
-        <item>organ</item>
-    </string-array>
-    <string-array name="local_registry_results">
-        <item>register_success</item>
-        <item>decode_error</item>
-        <item>check_error</item>
-    </string-array>
-    <string-array name="original_registry_results">
-        <item>Success</item>
-        <item>Decode error</item>
-        <item>Check error</item>
-    </string-array>
-    <string-array name="satellite_boxes">
-        <item>zhuque</item>
-        <item>suiren</item>
-    </string-array>
-    <plurals name="mtrl_badge_content_description">
-        <item quantity="other">%d new notifications</item>
-        <item quantity="one">%d new notification</item>
-    </plurals>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="autoRegName">Carrier Services</string>
     <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
@@ -89,4 +66,27 @@
     <string name="size_peta_byte">PB</string>
     <string name="size_suffix">%1$s%2$s</string>
     <string name="size_tera_byte">TB</string>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d new notifications</item>
+        <item quantity="one">%d new notification</item>
+    </plurals>
+    <string-array name="config_support_modem_pad">
+        <item>ruan</item>
+        <item>koto</item>
+        <item>organ</item>
+    </string-array>
+    <string-array name="local_registry_results">
+        <item>register_success</item>
+        <item>decode_error</item>
+        <item>check_error</item>
+    </string-array>
+    <string-array name="original_registry_results">
+        <item>Success</item>
+        <item>Decode error</item>
+        <item>Check error</item>
+    </string-array>
+    <string-array name="satellite_boxes">
+        <item>zhuque</item>
+        <item>suiren</item>
+    </string-array>
 </resources>

@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="miui_nature_sound_array">
+        <item>/system/media/audio/ui/WaterDrop_preview.ogg</item>
+        <item>/system/media/audio/ui/BirdCicada_preview.ogg</item>
+    </string-array>
+    <string-array name="cta_permission_names">
+        <item>access network</item>
+        <item>read SMS</item>
+        <item>modify SMS</item>
+        <item>receive SMS</item>
+        <item>send SMS</item>
+        <item>call phone</item>
+        <item>read contacts</item>
+        <item>modify contacts</item>
+        <item>read call log</item>
+        <item>modify call log</item>
+        <item>access camera</item>
+        <item>access location</item>
+    </string-array>
+    <string-array name="cta_permissions">
+        <item>PERMISSION_ACCESS_NETWORK</item>
+        <item>PERMISSION_READ_SMS</item>
+        <item>PERMISSION_WRITE_SMS</item>
+        <item>PERMISSION_RECEIVE_SMS</item>
+        <item>PERMISSION_SEND_SMS</item>
+        <item>PERMISSION_CALL_PHONE</item>
+        <item>PERMISSION_READ_CONTACTS</item>
+        <item>PERMISSION_WRITE_CONTACTS</item>
+        <item>PERMISSION_READ_CALL_LOG</item>
+        <item>PERMISSION_WRITE_CALL_LOG</item>
+        <item>PERMISSION_CAMERA</item>
+        <item>PERMISSION_ACCESS_LOCATION</item>
+    </string-array>
+    <string-array name="di_zhi">
+        <item>Tý</item>
+        <item>Sửu</item>
+        <item>Dần</item>
+        <item>Mão</item>
+        <item>Thìn</item>
+        <item>Tỵ</item>
+        <item>Ngọ</item>
+        <item>Mùi</item>
+        <item>Thân</item>
+        <item>Dậu</item>
+        <item>Tuất</item>
+        <item>Hợi</item>
+    </string-array>
+    <string-array name="eu_regions">
+        <item>AT</item>
+        <item>BE</item>
+        <item>BG</item>
+        <item>CY</item>
+        <item>CZ</item>
+        <item>DE</item>
+        <item>DK</item>
+        <item>EE</item>
+        <item>ES</item>
+        <item>FI</item>
+        <item>FR</item>
+        <item>GB</item>
+        <item>GR</item>
+        <item>HR</item>
+        <item>HU</item>
+        <item>IE</item>
+        <item>IT</item>
+        <item>LT</item>
+        <item>LU</item>
+        <item>LV</item>
+        <item>MT</item>
+        <item>NL</item>
+        <item>PL</item>
+        <item>PT</item>
+        <item>RO</item>
+        <item>SE</item>
+        <item>SI</item>
+        <item>SK</item>
+    </string-array>
+    <string-array name="jia_zi">
+        <item>Giáp Tý</item>
+        <item>Ất Sửu</item>
+        <item>Bính Dần</item>
+        <item>Đinh Mão</item>
+        <item>Mậu Thìn</item>
+        <item>Kỷ Tỵ</item>
+        <item>Canh Ngọ</item>
+        <item>Tân Mùi</item>
+        <item>Nhâm Thân</item>
+        <item>Quý Dậu</item>
+        <item>Giáp Tuất</item>
+        <item>Ất Hợi</item>
+        <item>Bính Tý</item>
+        <item>Đinh Sửu</item>
+        <item>Mậu Dần</item>
+        <item>Kỷ Mão</item>
+        <item>Canh Thìn</item>
+        <item>Tân Tỵ</item>
+        <item>Nhâm Ngọ</item>
+        <item>Quý Mùi</item>
+        <item>Giáp Thân</item>
+        <item>Ất Dậu</item>
+        <item>Bính Tuất</item>
+        <item>Đinh Hợi</item>
+        <item>Mậu Tý</item>
+        <item>Kỷ Sửu</item>
+        <item>Canh Dần</item>
+        <item>Tân Mão</item>
+        <item>Nhâm Thìn</item>
+        <item>Quý Tỵ</item>
+        <item>Giáp Ngọ</item>
+        <item>Ất Mùi</item>
+        <item>Bính Thân</item>
+        <item>Đinh Dậu</item>
+        <item>Mậu Tuất</item>
+        <item>Kỷ Hợi</item>
+        <item>Canh Tý</item>
+        <item>Tân Sửu</item>
+        <item>Nhâm Dần</item>
+        <item>Quý Mão</item>
+        <item>Giáp Thìn</item>
+        <item>Ất Tỵ</item>
+        <item>Bính Ngọ</item>
+        <item>Đinh Mùi</item>
+        <item>Mậu Thân</item>
+        <item>Kỷ Dậu</item>
+        <item>Canh Tuất</item>
+        <item>Tân Hợi</item>
+        <item>Nhâm Tý</item>
+        <item>Quý Sửu</item>
+        <item>Giáp Dần</item>
+        <item>Ất Mão</item>
+        <item>Bính Thìn</item>
+        <item>Đinh Tỵ</item>
+        <item>Mậu Ngọ</item>
+        <item>Kỷ Mùi</item>
+        <item>Canh Thân</item>
+        <item>Tân Dậu</item>
+        <item>Nhâm Tuất</item>
+        <item>Quý Hợi</item>
+    </string-array>
+    <string-array name="tian_gan">
+        <item>Giáp</item>
+        <item>Ất</item>
+        <item>Bính</item>
+        <item>Đinh</item>
+        <item>Mậu</item>
+        <item>Kỷ</item>
+        <item>Canh</item>
+        <item>Tân</item>
+        <item>Nhâm</item>
+        <item>Quý</item>
+    </string-array>
+</resources>

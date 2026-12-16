@@ -1,9 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <plurals name="mtrl_badge_content_description">
-        <item quantity="other">%d new notifications</item>
-        <item quantity="one">%d new notification</item>
-    </plurals>
     <string name="alpha_build">" | Alpha"</string>
     <string name="app_name">RegService</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
@@ -73,4 +69,8 @@
     <string name="size_tera_byte">TB</string>
     <string name="stable_build">" | Stable"</string>
     <string name="system_info">system info</string>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d new notifications</item>
+        <item quantity="one">%d new notification</item>
+    </plurals>
 </resources>

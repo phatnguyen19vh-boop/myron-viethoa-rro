@@ -1,8 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string-array name="support_data_merge_authorities">
-        <item>com.android.contacts</item>
-    </string-array>
     <string name="app_name">MiCloudSync</string>
     <string name="error_data_in_transfer">Sync will finish in %s hours.</string>
     <string name="error_forbidden">Sync has been disabled due to problems with your Mi Account.</string>
@@ -13,4 +10,7 @@
     <string name="micloud_send_message_desc">Sending Mi Message</string>
     <string name="required_permissions">android.permission.READ_EXTERNAL_STORAGE;android.permission.WRITE_EXTERNAL_STORAGE;android.permission.READ_PHONE_STATE;android.permission.READ_CALENDAR;android.permission.WRITE_CALENDAR;android.permission.READ_SMS;android.permission.READ_CONTACTS;android.permission.WRITE_CONTACTS;android.permission.READ_CALL_LOG;android.permission.WRITE_CALL_LOG;</string>
     <string name="xiaomi_account_type">com.xiaomi</string>
+    <string-array name="support_data_merge_authorities">
+        <item>com.android.contacts</item>
+    </string-array>
 </resources>
