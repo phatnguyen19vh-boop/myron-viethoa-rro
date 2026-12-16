@@ -227,27 +227,46 @@ jobs:
               for xf in xmls:
                   shutil.copy2(xf, dst_dir)
               saved_pkgs += 1
-
-          if os.path.isdir("frameworks_new") and os.listdir("frameworks_new"):
-              if os.path.isdir("frameworks"):
-                  shutil.rmtree("frameworks")
-              shutil.move("frameworks_new", "frameworks")
-
+              
           with open("overlays/.version", "w", encoding="utf-8") as vf:
               vf.write(LATEST_VER + "\n")
 
           print(f"[HOÀN TẤT] Đã trích xuất values-vi cho {saved_pkgs} gói hệ thống Global ({LATEST_VER})!")
           EOF
 
-      - name: 5. Commit overlays & frameworks mới lên repo
+      - name: 5. Đẩy gói frameworks lên Release cố định (không lưu vào Git)
+        if: steps.check.outputs.should_run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ls frameworks_new/*.apk >/dev/null 2>&1; then
+            zip -j9 frameworks-latest.zip frameworks_new/*.apk
+            if gh release view frameworks-latest >/dev/null 2>&1; then
+              gh release upload frameworks-latest frameworks-latest.zip --clobber
+            else
+              gh release create frameworks-latest frameworks-latest.zip \
+                --title "Frameworks Cache (Auto-managed)" \
+                --notes "Gói framework APK dùng nội bộ cho build-rro.yml, không cần tải về điện thoại." \
+                --prerelease
+            fi
+          fi
+          rm -rf frameworks_new frameworks-latest.zip
+
+      - name: 6. Commit chỉ thư mục overlays lên repo
+        id: commit_step
         if: steps.check.outputs.should_run == 'true'
         run: |
-          rm -rf raw_gl frameworks_new apktool.jar payload-dumper-go*
+          rm -rf raw_gl apktool.jar payload-dumper-go*
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A overlays frameworks
-          git diff --staged --quiet || git commit -m "chore(global): update values-vi overlays to ${{ steps.check.outputs.latest_ver }}"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push && break
-            sleep 3
-          done
+          git add -A overlays
+          if git diff --staged --quiet; then
+            echo "pushed=false" >> $GITHUB_OUTPUT
+          else
+            git commit -m "chore(global): update values-vi overlays to ${{ steps.check.outputs.latest_ver }}"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              sleep 3
+            done
+            echo "pushed=true" >> $GITHUB_OUTPUT
+          fi
