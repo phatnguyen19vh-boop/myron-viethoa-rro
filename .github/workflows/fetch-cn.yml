@@ -28,7 +28,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     outputs:
       updated: ${{ steps.check.outputs.should_run }}
     steps:
@@ -120,14 +120,14 @@ jobs:
             --summary-interval=15 \
             -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
 
-      - name: 3. Bung payload.bin & Giải mã APK hệ thống
+      - name: 3. Bung payload.bin & Giải mã APK đa luồng (4 luồng)
         if: steps.check.outputs.should_run == 'true'
         run: |
           wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
           wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
 
-          BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
+          export BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
           mkdir -p work_ext raw_cn raw_tmp
 
           echo "[STEP] Giải nén payload.bin..."
@@ -139,32 +139,40 @@ jobs:
             ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
           rm -f work_ext/payload.bin
 
+          decode_one_apk() {
+            apk="$1"
+            echo "$apk" | grep -qi "overlay" && return 0
+            PKG=$("$BUILD_TOOLS/aapt2" dump packagename "$apk" </dev/null 2>/dev/null || true)
+            case "$PKG" in
+              android|com.android.*|com.miui.*|com.xiaomi.*|miui.*)
+                tmp_dir="raw_tmp/${PKG}_$$"
+                rm -rf "$tmp_dir"
+                java -jar apktool.jar d -f -s "$apk" -o "$tmp_dir" </dev/null >/dev/null 2>&1 || true
+                if [ -d "$tmp_dir/res/values" ]; then
+                  rm -rf "raw_cn/$PKG"
+                  mv "$tmp_dir" "raw_cn/$PKG"
+                else
+                  rm -rf "$tmp_dir"
+                fi
+                ;;
+            esac
+          }
+          export -f decode_one_apk
+
           for part in system system_ext product mi_ext; do
             img="work_ext/imgs/${part}.img"
             [ -f "$img" ] || continue
-            echo "[STEP] Quét APK trong ${part}.img..."
+            echo "[STEP] Quét và giải mã APK trong ${part}.img..."
             mkdir -p mnt_tmp
             sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
-            find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null | while read -r apk; do
-              echo "$apk" | grep -qi "overlay" && continue
-              PKG=$("$BUILD_TOOLS/aapt2" dump packagename "$apk" </dev/null 2>/dev/null || true)
-              case "$PKG" in
-                android|com.android.*|com.miui.*|com.xiaomi.*|miui.*)
-                  rm -rf raw_tmp/cur
-                  java -jar apktool.jar d -f -s "$apk" -o raw_tmp/cur </dev/null >/dev/null 2>&1 || true
-                  if [ -d "raw_tmp/cur/res/values" ]; then
-                    rm -rf "raw_cn/$PKG"
-                    mv raw_tmp/cur "raw_cn/$PKG"
-                  fi
-                  ;;
-              esac
-            done
+            find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null \
+              | xargs -P 4 -I {} bash -c 'decode_one_apk "$@"' _ {}
             sudo umount mnt_tmp
           done
           rm -rf work_ext mnt_tmp raw_tmp
           echo "[DONE] Đã giải mã xong $(ls -1 raw_cn | wc -l) gói APK."
 
-      - name: 4. Lọc dòng độc quyền & Dịch chuẩn HyperOS
+      - name: 4. Gom trùng lặp toàn cục & Dịch siêu tốc (3 luồng x 80 câu)
         if: steps.check.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -173,8 +181,9 @@ jobs:
         run: |
           pip3 install -q deep-translator requests
           python3 -u - << 'EOF'
-          import os, re, glob, json, time, socket, shutil, requests
+          import os, re, glob, json, time, socket, shutil, threading, requests
           import xml.etree.ElementTree as ET
+          from concurrent.futures import ThreadPoolExecutor, as_completed
           from deep_translator import GoogleTranslator
 
           socket.setdefaulttimeout(15)
@@ -257,7 +266,11 @@ jobs:
           EXACT_UI_MAP = {
               "开启": "Bật", "关闭": "Tắt", "确定": "OK", "取消": "Hủy",
               "完成": "Xong", "下一步": "Tiếp theo", "返回": "Quay lại",
-              "设置": "Cài đặt", "权限": "Quyền", "允许": "Cho phép", "拒绝": "Từ chối"
+              "设置": "Cài đặt", "权限": "Quyền", "允许": "Cho phép", "拒绝": "Từ chối",
+              "是": "Có", "否": "Không", "删除": "Xóa", "编辑": "Chỉnh sửa",
+              "保存": "Lưu", "搜索": "Tìm kiếm", "更多": "Thêm", "全部": "Tất cả",
+              "未知": "Không xác định", "默认": "Mặc định", "重置": "Đặt lại",
+              "重试": "Thử lại", "继续": "Tiếp tục", "跳过": "Bỏ qua", "知道了": "Đã hiểu"
           }
 
           def is_invalid_ref(txt):
@@ -297,15 +310,13 @@ jobs:
                   text = text[0].upper() + text[1:]
               return sanitize_vi_output(text)
 
-          def _call_gemini_chunk(url, sub_items):
-              batch = [{"k": k, "zh": zh} for k, zh in sub_items]
+          def _call_gemini_indexed(url, sub_zh_list):
+              batch = [{"i": idx, "z": zh} for idx, zh in enumerate(sub_zh_list)]
               prompt = (
-                  "Bạn là chuyên gia Việt hóa ROM Xiaomi HyperOS (Android). "
-                  "Dịch danh sách JSON sau từ tiếng Trung sang tiếng Việt chuẩn ngôn ngữ giao diện hệ thống Xiaomi Global "
+                  "Dịch mảng JSON sau từ tiếng Trung sang tiếng Việt chuẩn giao diện hệ thống Xiaomi HyperOS Global "
                   "(开启=Bật, 关闭=Tắt, 桌面=Màn hình chính, 小窗=Cửa sổ nổi, 息屏显示=Màn hình luôn bật, 后台=chạy ngầm, 刷新率=Tần số quét). "
-                  "Dựa vào khóa 'k' để chọn đúng ngữ cảnh tiêu đề, nút bấm hoặc mô tả. "
                   "Giữ nguyên các biến %s, %d, %1$s, \\n và thẻ HTML. "
-                  "Chỉ trả về mảng JSON hợp lệ dạng [{\"k\":\"...\",\"vi\":\"...\"}], không giải thích.\n"
+                  "Chỉ trả về mảng JSON hợp lệ dạng [{\"i\":0,\"v\":\"...\"}], không giải thích.\n"
                   + json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
               )
               last_err = None
@@ -325,7 +336,6 @@ jobs:
                       )
                       if resp.status_code in (429, 500, 502, 503, 504):
                           wait_s = attempt * 5
-                          print(f"[RETRY] Gemini bận ({resp.status_code}), chờ {wait_s}s thử lại lần {attempt}/3...")
                           time.sleep(wait_s)
                           continue
                       resp.raise_for_status()
@@ -333,83 +343,125 @@ jobs:
                       parsed = json.loads(raw_out)
                       out = {}
                       for obj in parsed:
-                          if isinstance(obj, dict) and "k" in obj and "vi" in obj:
-                              out[obj["k"]] = sanitize_vi_output(obj["vi"])
+                          if isinstance(obj, dict) and "i" in obj and "v" in obj:
+                              idx = int(obj["i"])
+                              if 0 <= idx < len(sub_zh_list):
+                                  out[sub_zh_list[idx]] = sanitize_vi_output(obj["v"])
                       return out
                   except Exception as e:
                       last_err = e
                       if attempt < 3:
                           time.sleep(attempt * 3)
-              raise RuntimeError(last_err or "Gemini API không phản hồi sau 3 lần thử")
+              raise RuntimeError(last_err or "Gemini API lỗi sau 3 lần thử")
 
-          def translate_batch_gemini(items):
+          def translate_unique_gemini(unique_zh_list):
               res = {}
-              CHUNK = 40
+              CHUNK = 80
               url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_KEY}"
-              for i in range(0, len(items), CHUNK):
-                  sub = items[i:i+CHUNK]
+              chunks = [unique_zh_list[i:i+CHUNK] for i in range(0, len(unique_zh_list), CHUNK)]
+              total_chunks = len(chunks)
+              print(f"[API] Tổng {len(unique_zh_list)} câu độc nhất -> chia thành {total_chunks} lô (3 luồng song song)...")
+
+              def process_chunk(chunk_idx, sub):
                   try:
-                      res.update(_call_gemini_chunk(url, sub))
-                      time.sleep(1.5)
+                      out = _call_gemini_indexed(url, sub)
+                      time.sleep(0.8)
+                      return chunk_idx, out, None
                   except Exception as e:
-                      print(f"[WARN] Lô {i//CHUNK + 1} lỗi ({e}), tự bẻ nhỏ thành 5 câu/lần...")
-                      for j in range(0, len(sub), 5):
-                          mini = sub[j:j+5]
+                      sub_out = {}
+                      for j in range(0, len(sub), 10):
+                          mini = sub[j:j+10]
                           try:
-                              res.update(_call_gemini_chunk(url, mini))
-                              time.sleep(1.5)
-                          except Exception as e2:
-                              print(f"[SKIP] Bỏ qua 5 câu lỗi: {e2}")
+                              sub_out.update(_call_gemini_indexed(url, mini))
+                              time.sleep(0.8)
+                          except Exception:
+                              pass
+                      return chunk_idx, sub_out, str(e)
+
+              done_cnt = 0
+              with ThreadPoolExecutor(max_workers=3) as executor:
+                  futures = [executor.submit(process_chunk, idx, ch) for idx, ch in enumerate(chunks, 1)]
+                  for fut in as_completed(futures):
+                      c_idx, out_map, warn = fut.result()
+                      res.update(out_map)
+                      done_cnt += 1
+                      if warn:
+                          print(f"[WARN] Lô {c_idx}/{total_chunks} bẻ nhỏ ({len(out_map)} câu xong) | Tiến độ: {done_cnt}/{total_chunks}")
+                      elif done_cnt % 5 == 0 or done_cnt == total_chunks:
+                          print(f"[TIẾN ĐỘ] Hoàn thành {done_cnt}/{total_chunks} lô ({len(res)} câu đã dịch)")
               return res
 
-          def translate_batch_glossary(items):
+          def translate_unique_glossary(unique_zh_list):
               gt = GoogleTranslator(source="zh-CN", target="vi")
               res = {}
               to_api = []
-              for key, zh in items:
-                  if zh in EXACT_UI_MAP:
-                      res[key] = EXACT_UI_MAP[zh]
-                  else:
-                      pre = zh
-                      for cn_term, vi_term in HYPEROS_GLOSSARY:
-                          pre = pre.replace(cn_term, f" {vi_term} ")
-                      prot, toks = protect_placeholders(pre)
-                      to_api.append((key, prot, toks))
+              for zh in unique_zh_list:
+                  pre = zh
+                  for cn_term, vi_term in HYPEROS_GLOSSARY:
+                      pre = pre.replace(cn_term, f" {vi_term} ")
+                  prot, toks = protect_placeholders(pre)
+                  to_api.append((zh, prot, toks))
 
               CHUNK = 30
               fail_streak = 0
               for i in range(0, len(to_api), CHUNK):
                   if fail_streak >= 3:
-                      print("[WARN] Google Translate đang giới hạn IP, dừng dịch máy.")
                       break
                   batch = to_api[i:i+CHUNK]
                   joined = "\n".join(f"@{idx}@ {x[1]}" for idx, x in enumerate(batch))
                   try:
                       lines = gt.translate(joined).splitlines()
                       if len(lines) == len(batch):
-                          for (key, _, toks), line in zip(batch, lines):
+                          for (zh, _, toks), line in zip(batch, lines):
                               cleaned = re.sub(r'^@\d+@\s*', '', line)
-                              res[key] = restore_and_polish_ui(cleaned, toks)
+                              res[zh] = restore_and_polish_ui(cleaned, toks)
                           fail_streak = 0
                           time.sleep(0.8)
-                          continue
-                  except Exception as e:
+                  except Exception:
                       fail_streak += 1
-                      print(f"[WARN] Lô {i//CHUNK + 1} lỗi ({e})...")
                       time.sleep(2)
               return res
 
-          print(f"[MODE] Chế độ dịch: {'Gemini AI (Lô 40 câu + Timeout 60m)' if GEMINI_KEY else 'Từ điển HyperOS'}")
-
+          # 1. Dọn app rác cũ
           for sp in sorted(SKIP_PACKAGES):
               old_spam_dir = f"overlays-cn/{sp}"
               if os.path.isdir(old_spam_dir):
                   shutil.rmtree(old_spam_dir, ignore_errors=True)
                   print(f"[CLEAN] Đã xóa thư mục app rác cũ: {old_spam_dir}")
 
+          # 2. Nạp cache cũ theo (pkg, key)
+          cached_by_pkg_key = {}
+          if not CLEAR_CACHE and os.path.isdir("overlays-cn"):
+              for pkg in os.listdir("overlays-cn"):
+                  old_cn = f"overlays-cn/{pkg}/res/values-vi/strings.xml"
+                  if not os.path.isfile(old_cn):
+                      continue
+                  try:
+                      for el in ET.parse(old_cn).getroot():
+                          nm = el.attrib.get("name")
+                          if not nm:
+                              continue
+                          if el.tag == "string" and el.text:
+                              cached_by_pkg_key[(pkg, f"s:{nm}")] = el.text
+                          elif el.tag == "plurals":
+                              for idx, it in enumerate(el.findall("item")):
+                                  if it.text:
+                                      cached_by_pkg_key[(pkg, f"p:{nm}:{it.attrib.get('quantity','other')}:{idx}")] = it.text
+                          elif el.tag == "string-array":
+                              for idx, it in enumerate(el.findall("item")):
+                                  if it.text:
+                                      cached_by_pkg_key[(pkg, f"a:{nm}:{idx}")] = it.text
+                  except Exception:
+                      pass
+
+          # 3. Quét toàn bộ APK, tái sử dụng câu trùng giữa các app & gom câu mới
+          global_zh_to_vi = dict(EXACT_UI_MAP)
+          unique_zh_needed = set()
+          all_pkg_plans = []
+          total_raw_items = 0
+
           for pkg in sorted(os.listdir("raw_cn")):
               if pkg in SKIP_PACKAGES:
-                  print(f"[SKIP-APP] Bỏ qua app rác nội địa: {pkg}")
                   continue
               val_dir = os.path.join("raw_cn", pkg, "res", "values")
               if not os.path.isdir(val_dir):
@@ -424,29 +476,24 @@ jobs:
                   except Exception:
                       pass
 
-              cached_cn = {}
-              old_cn = f"overlays-cn/{pkg}/res/values-vi/strings.xml"
-              if not CLEAR_CACHE and os.path.isfile(old_cn):
-                  try:
-                      for el in ET.parse(old_cn).getroot():
-                          nm = el.attrib.get("name")
-                          if not nm:
-                              continue
-                          if el.tag == "string" and el.text:
-                              cached_cn[f"s:{nm}"] = el.text
-                          elif el.tag == "plurals":
-                              for idx, it in enumerate(el.findall("item")):
-                                  if it.text:
-                                      cached_cn[f"p:{nm}:{it.attrib.get('quantity','other')}:{idx}"] = it.text
-                          elif el.tag == "string-array":
-                              for idx, it in enumerate(el.findall("item")):
-                                  if it.text:
-                                      cached_cn[f"a:{nm}:{idx}"] = it.text
-                  except Exception:
-                      pass
-
-              pending = []
+              key_to_source = {}
               structures = []
+
+              def register_item(k, raw):
+                  global total_raw_items
+                  total_raw_items += 1
+                  if (pkg, k) in cached_by_pkg_key:
+                      vi_val = cached_by_pkg_key[(pkg, k)]
+                      key_to_source[k] = ("direct", vi_val)
+                      if re.search(r'[\u4e00-\u9fff]', raw):
+                          global_zh_to_vi[raw] = vi_val
+                  elif not re.search(r'[\u4e00-\u9fff]', raw):
+                      key_to_source[k] = ("direct", raw)
+                  elif raw in global_zh_to_vi:
+                      key_to_source[k] = ("zh", raw)
+                  else:
+                      unique_zh_needed.add(raw)
+                      key_to_source[k] = ("zh", raw)
 
               for xf in sorted(glob.glob(os.path.join(val_dir, "*.xml"))):
                   try:
@@ -465,11 +512,8 @@ jobs:
                           if not raw or is_invalid_ref(raw):
                               continue
                           k = f"s:{nm}"
-                          if k in cached_cn:
-                              structures.append(("string", nm, k))
-                          elif re.search(r'[\u4e00-\u9fff]', raw):
-                              pending.append((k, raw))
-                              structures.append(("string", nm, k))
+                          register_item(k, raw)
+                          structures.append(("string", nm, k))
 
                       elif el.tag == "plurals":
                           items_meta = []
@@ -481,11 +525,7 @@ jobs:
                                   break
                               q = it.attrib.get("quantity", "other")
                               k = f"p:{nm}:{q}:{idx}"
-                              if k not in cached_cn:
-                                  if re.search(r'[\u4e00-\u9fff]', raw):
-                                      pending.append((k, raw))
-                                  else:
-                                      cached_cn[k] = raw
+                              register_item(k, raw)
                               items_meta.append((q, k))
                           if valid_p and items_meta:
                               structures.append(("plurals", nm, items_meta))
@@ -499,53 +539,72 @@ jobs:
                                   valid_a = False
                                   break
                               k = f"a:{nm}:{idx}"
-                              if k not in cached_cn:
-                                  if re.search(r'[\u4e00-\u9fff]', raw):
-                                      pending.append((k, raw))
-                                  else:
-                                      cached_cn[k] = raw
+                              register_item(k, raw)
                               items_meta.append(k)
                           if valid_a and items_meta:
                               structures.append(("string-array", nm, items_meta))
 
-              if pending:
-                  print(f"[DỊCH] {pkg}: {len(pending)} câu còn thiếu...")
-                  if GEMINI_KEY:
-                      cached_cn.update(translate_batch_gemini(pending))
-                  else:
-                      cached_cn.update(translate_batch_glossary(pending))
+              if structures:
+                  all_pkg_plans.append((pkg, structures, key_to_source))
 
+          # Loại bỏ những câu đã có trong global_zh_to_vi sau khi quét hết cache các app
+          final_to_translate = sorted(z for z in unique_zh_needed if z not in global_zh_to_vi)
+          print(f"[THỐNG KÊ] Tổng {total_raw_items} mục CN | Chỉ cần dịch mới {len(final_to_translate)} câu độc nhất.")
+
+          if final_to_translate:
+              t0 = time.time()
+              if GEMINI_KEY:
+                  global_zh_to_vi.update(translate_unique_gemini(final_to_translate))
+              else:
+                  global_zh_to_vi.update(translate_unique_glossary(final_to_translate))
+              print(f"[DONE-API] Dịch xong sau {int(time.time() - t0)} giây!")
+
+          # 4. Ghi file XML cho từng gói ứng dụng
+          def resolve_val(k, key_to_source):
+              mode, val = key_to_source[k]
+              if mode == "direct":
+                  return val
+              return global_zh_to_vi.get(val)
+
+          total_pkgs_saved = 0
+          for pkg, structures, key_to_source in all_pkg_plans:
               out_root = ET.Element("resources")
               written = 0
               for kind, nm, meta in structures:
-                  if kind == "string" and meta in cached_cn:
-                      sub = ET.SubElement(out_root, "string", name=nm)
-                      sub.text = cached_cn[meta]
-                      written += 1
-                  elif kind == "plurals" and all(k in cached_cn for _, k in meta):
-                      p_el = ET.SubElement(out_root, "plurals", name=nm)
-                      for q, k in meta:
-                          it_el = ET.SubElement(p_el, "item", quantity=q)
-                          it_el.text = cached_cn[k]
-                      written += 1
-                  elif kind == "string-array" and all(k in cached_cn for k in meta):
-                      a_el = ET.SubElement(out_root, "string-array", name=nm)
-                      for k in meta:
-                          it_el = ET.SubElement(a_el, "item")
-                          it_el.text = cached_cn[k]
-                      written += 1
+                  if kind == "string":
+                      txt = resolve_val(meta, key_to_source)
+                      if txt:
+                          sub = ET.SubElement(out_root, "string", name=nm)
+                          sub.text = txt
+                          written += 1
+                  elif kind == "plurals":
+                      vals = [(q, resolve_val(k, key_to_source)) for q, k in meta]
+                      if all(v for _, v in vals):
+                          p_el = ET.SubElement(out_root, "plurals", name=nm)
+                          for q, v in vals:
+                              it_el = ET.SubElement(p_el, "item", quantity=q)
+                              it_el.text = v
+                          written += 1
+                  elif kind == "string-array":
+                      vals = [resolve_val(k, key_to_source) for k in meta]
+                      if all(vals):
+                          a_el = ET.SubElement(out_root, "string-array", name=nm)
+                          for v in vals:
+                              it_el = ET.SubElement(a_el, "item")
+                              it_el.text = v
+                          written += 1
 
               if written > 0:
                   dst_dir = f"overlays-cn/{pkg}/res/values-vi"
                   os.makedirs(dst_dir, exist_ok=True)
                   ET.indent(out_root, space="    ")
                   ET.ElementTree(out_root).write(f"{dst_dir}/strings.xml", encoding="utf-8", xml_declaration=True)
-                  print(f"[OK] {pkg}: lưu {written} mục")
+                  total_pkgs_saved += 1
 
           os.makedirs("overlays-cn", exist_ok=True)
           with open("overlays-cn/.version", "w", encoding="utf-8") as vf:
               vf.write(LATEST_VER + "\n")
-          print("[DONE] Đã hoàn tất dịch toàn bộ các gói CN!")
+          print(f"[HOÀN TẤT] Đã xuất dữ liệu Việt hóa CN cho {total_pkgs_saved} gói hệ thống!")
           EOF
 
       - name: 5. Commit overlays-cn mới lên repo (lưu cả khi chạy dở)
