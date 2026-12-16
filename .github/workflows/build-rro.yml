@@ -126,7 +126,14 @@ jobs:
                   str_count = 0
                   for xf in glob.glob(os.path.join(res_dir, "**", "*.xml"), recursive=True):
                       rel = os.path.relpath(xf, res_dir)
-                      str_count += sanitize_and_copy(xf, os.path.join(clean_res, rel))
+                      dst_file = os.path.join(clean_res, rel)
+                      added = sanitize_and_copy(xf, dst_file)
+                      str_count += added
+                      # Nhân bản sang values/ để aapt2 link không xóa mất tài nguyên values-vi
+                      if added > 0 and rel.startswith("values-vi" + os.sep):
+                          fallback_file = os.path.join(clean_res, "values", rel[len("values-vi") + 1:])
+                          os.makedirs(os.path.dirname(fallback_file), exist_ok=True)
+                          shutil.copy2(dst_file, fallback_file)
 
                   if str_count == 0:
                       continue
@@ -164,7 +171,8 @@ jobs:
                   os.makedirs(dest, exist_ok=True)
                   shutil.copy(signed_apk, dest)
                   built_total += 1
-                  print(f"[OK] {signed_apk} ({str_count} items, priority={priority})")
+                  apk_kb = os.path.getsize(signed_apk) // 1024
+                  print(f"[OK] {signed_apk} ({str_count} items, {apk_kb} KB, priority={priority})")
 
           if built_total == 0:
               raise SystemExit("Lỗi: Không có gói RRO nào được biên dịch thành công!")
