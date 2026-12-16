@@ -1,0 +1,320 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="bubble_body_line_spacing_multiplier">
+        <item>1.1</item>
+        <item>1.1</item>
+        <item>1.2</item>
+        <item>1.05</item>
+        <item>1</item>
+        <item>0.85</item>
+    </string-array>
+    <string-array name="contact_values">
+        <item>vnd.android.cursor.item/name</item>
+        <item>vnd.android.cursor.item/nickname</item>
+        <item>vnd.android.cursor.item/phone_v2</item>
+        <item>vnd.android.cursor.item/email_v2</item>
+        <item>vnd.android.cursor.item/organization</item>
+        <item>vnd.android.cursor.item/im</item>
+        <item>vnd.android.cursor.item/sip_address</item>
+        <item>vnd.android.cursor.item/contact_event</item>
+        <item>vnd.android.cursor.item/website</item>
+        <item>vnd.android.cursor.item/postal-address_v2</item>
+        <item>vnd.android.cursor.item/note</item>
+        <item>vnd.android.cursor.item/relation</item>
+    </string-array>
+    <string-array name="entries_mms_validity_period_value">
+        <item>0</item>
+        <item>172800</item>
+    </string-array>
+    <string-array name="entries_sms_validity_period_value">
+        <item>-1</item>
+        <item>60</item>
+        <item>360</item>
+        <item>720</item>
+        <item>1440</item>
+        <item>635040</item>
+    </string-array>
+    <string-array name="message_type">
+        <item>RCS</item>
+        <item>SMS/MMS</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="switch_sdk_value">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="values_pref_key_voice_report">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <plurals name="half_hour_ago">
+        <item quantity="other">Half an hour ago</item>
+    </plurals>
+    <plurals name="max_audio_length">
+        <item quantity="other">Audio messages can be up to %1$4d secs long</item>
+        <item quantity="one">Audio messages can be up to %1$4d sec long</item>
+    </plurals>
+    <plurals name="max_file_size">
+        <item quantity="other">Send files up to %1$4d MB</item>
+        <item quantity="one">Send files up to %1$4d MB</item>
+    </plurals>
+    <plurals name="max_recipients_size">
+        <item quantity="other">Send message to up to %1$4d contacts</item>
+        <item quantity="one">Send message to up to %1$4d contact</item>
+    </plurals>
+    <plurals name="max_text_size">
+        <item quantity="other">Messages can contain up to %1$4d characters</item>
+        <item quantity="one">Messages can contain up to %1$4d character</item>
+    </plurals>
+    <plurals name="max_video_length">
+        <item quantity="other">Videos can be up to %1$4d secs long</item>
+        <item quantity="one">Videos can be up to %1$4d sec long</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="num_minutes_ago">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">1 minute ago</item>
+    </plurals>
+    <string name="chinese_day_1">Mùng 1</string>
+    <string name="chinese_day_10">Mùng 10</string>
+    <string name="chinese_day_11">11</string>
+    <string name="chinese_day_12">12</string>
+    <string name="chinese_day_13">13</string>
+    <string name="chinese_day_14">14</string>
+    <string name="chinese_day_15">15</string>
+    <string name="chinese_day_16">16</string>
+    <string name="chinese_day_17">17</string>
+    <string name="chinese_day_18">18</string>
+    <string name="chinese_day_19">19</string>
+    <string name="chinese_day_2">Mùng 2</string>
+    <string name="chinese_day_20">20</string>
+    <string name="chinese_day_21">21</string>
+    <string name="chinese_day_22">22</string>
+    <string name="chinese_day_23">23</string>
+    <string name="chinese_day_24">24</string>
+    <string name="chinese_day_25">25</string>
+    <string name="chinese_day_26">26</string>
+    <string name="chinese_day_27">27</string>
+    <string name="chinese_day_28">28</string>
+    <string name="chinese_day_29">29</string>
+    <string name="chinese_day_3">Mùng 3</string>
+    <string name="chinese_day_30">30</string>
+    <string name="chinese_day_4">Mùng 4</string>
+    <string name="chinese_day_5">Mùng 5</string>
+    <string name="chinese_day_6">Mùng 6</string>
+    <string name="chinese_day_7">Mùng 7</string>
+    <string name="chinese_day_8">Mùng 8</string>
+    <string name="chinese_day_9">Mùng 9</string>
+    <string name="chinese_digit_eight">Tám</string>
+    <string name="chinese_digit_five">Năm</string>
+    <string name="chinese_digit_four">Bốn</string>
+    <string name="chinese_digit_nine">Chín</string>
+    <string name="chinese_digit_one">Một</string>
+    <string name="chinese_digit_seven">Bảy</string>
+    <string name="chinese_digit_six">Sáu</string>
+    <string name="chinese_digit_ten">Mười</string>
+    <string name="chinese_digit_three">Ba</string>
+    <string name="chinese_digit_two">Hai</string>
+    <string name="chinese_leap">Nhuận</string>
+    <string name="chinese_month">Tháng</string>
+    <string name="chinese_month_april">Tư</string>
+    <string name="chinese_month_august">Tám</string>
+    <string name="chinese_month_december">Chạp</string>
+    <string name="chinese_month_february">Hai</string>
+    <string name="chinese_month_january">Giêng</string>
+    <string name="chinese_month_july">Bảy</string>
+    <string name="chinese_month_june">Sáu</string>
+    <string name="chinese_month_march">Ba</string>
+    <string name="chinese_month_may">Năm</string>
+    <string name="chinese_month_november">Mười một</string>
+    <string name="chinese_month_october">Mười</string>
+    <string name="chinese_month_september">Chín</string>
+    <string name="chinese_symbol_animals_chicken">Gà</string>
+    <string name="chinese_symbol_animals_cow">Trâu</string>
+    <string name="chinese_symbol_animals_dog">Chó</string>
+    <string name="chinese_symbol_animals_dragon">Rồng</string>
+    <string name="chinese_symbol_animals_horse">Ngựa</string>
+    <string name="chinese_symbol_animals_monkey">Khỉ</string>
+    <string name="chinese_symbol_animals_mouse">Chuột</string>
+    <string name="chinese_symbol_animals_pig">Lợn</string>
+    <string name="chinese_symbol_animals_rabbit">Mèo</string>
+    <string name="chinese_symbol_animals_sheep">Dê</string>
+    <string name="chinese_symbol_animals_snake">Rắn</string>
+    <string name="chinese_symbol_animals_tiger">Hổ</string>
+    <string name="earthly_branches_chen">Thìn</string>
+    <string name="earthly_branches_chou">Sửu</string>
+    <string name="earthly_branches_hai">Hợi</string>
+    <string name="earthly_branches_mao">Mão</string>
+    <string name="earthly_branches_shen">Thân</string>
+    <string name="earthly_branches_si">Tỵ</string>
+    <string name="earthly_branches_wei">Mùi</string>
+    <string name="earthly_branches_wu">Ngọ</string>
+    <string name="earthly_branches_xu">Tuất</string>
+    <string name="earthly_branches_yin">Dần</string>
+    <string name="earthly_branches_you">Dậu</string>
+    <string name="earthly_branches_zi">Tý</string>
+    <string name="go_to">Đi đến</string>
+    <string name="heavenly_stems_bing">Bính</string>
+    <string name="heavenly_stems_ding">Đinh</string>
+    <string name="heavenly_stems_geng">Canh</string>
+    <string name="heavenly_stems_gui">Quý</string>
+    <string name="heavenly_stems_ji">Kỷ</string>
+    <string name="heavenly_stems_jia">Giáp</string>
+    <string name="heavenly_stems_ren">Nhâm</string>
+    <string name="heavenly_stems_wu">Mậu</string>
+    <string name="heavenly_stems_xin">Tân</string>
+    <string name="heavenly_stems_yi">Ất</string>
+    <string name="lunar_chinese_holiday_101">Tết Nguyên Đán</string>
+    <string name="lunar_chinese_holiday_115">Tết Nguyên Tiêu</string>
+    <string name="lunar_chinese_holiday_1208">Lễ Lạp Bát</string>
+    <string name="lunar_chinese_holiday_202">Lễ Long Đẩu</string>
+    <string name="lunar_chinese_holiday_505">Tết Đoan Ngọ</string>
+    <string name="lunar_chinese_holiday_707">Lễ Thất Tịch</string>
+    <string name="lunar_chinese_holiday_715">Lễ Trung Nguyên</string>
+    <string name="lunar_chinese_holiday_815">Tết Trung Thu</string>
+    <string name="lunar_chinese_holiday_909">Tết Trùng Dương</string>
+    <string name="mms_icp">Mã ICP: Kinh ICP chuẩn 10046444 số-33A</string>
+    <string name="rcs_service_5g_all_log">Bật/tắt nhật ký toàn bộ tin nhắn 5G</string>
+    <string name="rcs_service_5g_all_log_tip">Bao gồm xuất nhật ký gỡ lỗi như đăng ký, cấu hình, điểm tới điểm, MAAP, v.v.</string>
+    <string name="rcs_service_5g_log_show">Xem nhật ký tin nhắn 5G</string>
+    <string name="rcs_service_5g_setting">Cài đặt nâng cao tin nhắn 5G</string>
+    <string name="rcs_service_cap_input_number">Vui lòng nhập số điện thoại cần truy vấn</string>
+    <string name="rcs_service_cap_query">Truy vấn tính năng tin nhắn 5G</string>
+    <string name="rcs_service_cap_query_all_contacts">Tìm kiếm toàn cục danh bạ</string>
+    <string name="rcs_service_cap_query_all_contacts_hint">Kiểm tra tất cả liên hệ trong danh bạ cục bộ</string>
+    <string name="rcs_service_cap_query_button">Truy vấn</string>
+    <string name="rcs_service_cap_query_hint">Lấy tính năng tin nhắn 5G của số điện thoại từ phía nền tảng</string>
+    <string name="rcs_service_cap_query_number_tips">Truy vấn tính năng số điện thoại</string>
+    <string name="rcs_service_cap_query_result_tips">Kết quả phát hiện tính năng</string>
+    <string name="rcs_service_capability">Phát hiện tính năng</string>
+    <string name="rcs_service_clear_dm_summary">Xóa cấu hình DM cục bộ</string>
+    <string name="rcs_service_clear_dm_title">Nhấn để xóa cấu hình</string>
+    <string name="rcs_service_context_null_tip">Nội dung trống, cài đặt thất bại</string>
+    <string name="rcs_service_dm_setting">Cài đặt DM</string>
+    <string name="rcs_service_dm_url_custom">Địa chỉ DM tùy chỉnh</string>
+    <string name="rcs_service_dm_url_default">Mạng hiện tại</string>
+    <string name="rcs_service_dynamic_switch_summary">Có bật chiến lược nhịp tim động hay không</string>
+    <string name="rcs_service_dynamic_switch_title">Bật công tắc nhịp tim động</string>
+    <string name="rcs_service_edit_dm_tip">Vui lòng nhập địa chỉ máy chủ DM</string>
+    <string name="rcs_service_get_dm_summary">Lấy cấu hình liên quan đến DM từ phía nền tảng</string>
+    <string name="rcs_service_get_dm_title">Nhấn để lấy cấu hình</string>
+    <string name="rcs_service_hide_function_click">Nhấn vào số phiên bản thêm %1$d lần nữa để khám phá thêm nhiều tính năng</string>
+    <string name="rcs_service_hide_function_tip">Tính năng ẩn đã được bật, không cần thực hiện thao tác này</string>
+    <string name="rcs_service_know">Đã hiểu</string>
+    <string name="rcs_service_more_setting">Cài đặt bổ sung</string>
+    <string name="rcs_service_runner_test_tip">Sử dụng cho kiểm tra Runner, vui lòng chọn tùy chọn này</string>
+    <string name="rcs_service_sdk_version">Phiên bản:</string>
+    <string name="rcs_service_setting_dm_url">Cài đặt địa chỉ DM</string>
+    <string name="rcs_service_show_dm_summary">Xem cấu hình DM hiện tại</string>
+    <string name="rcs_service_show_dm_title">Xem cấu hình</string>
+    <string name="rcs_service_specical_summary">Bao gồm Chatbot khẩn cấp và danh sách đen mạng</string>
+    <string name="rcs_service_specical_title">Nhận Chatbot đặc biệt</string>
+    <string name="rcs_service_stack_version">Phiên bản thành phần giao thức</string>
+    <string name="rcs_service_state_offline">Trạng thái tin nhắn 5G: ngoại tuyến</string>
+    <string name="rcs_service_state_online">Trạng thái tin nhắn 5G: trực tuyến</string>
+    <string name="rcs_service_state_registering">Trạng thái tin nhắn 5G: Đang kết nối</string>
+    <string name="rcs_service_test_switch_summary">Gỡ lỗi dịch vụ truyền tệp, khám phá khả năng, v.v.</string>
+    <string name="rcs_service_test_switch_title">Công tắc gỡ lỗi tin nhắn 5G</string>
+    <string name="rcs_service_write_file_summary">Lưu nhật ký vào bộ nhớ cục bộ</string>
+    <string name="rcs_service_write_file_title">Ghi nhật ký vào tệp</string>
+    <string name="solar_chinese_holiday_1001">Quốc khánh</string>
+    <string name="solar_chinese_holiday_101">Tết Dương lịch</string>
+    <string name="solar_chinese_holiday_1031">Đêm hội Halloween</string>
+    <string name="solar_chinese_holiday_110">Ngày Cảnh sát</string>
+    <string name="solar_chinese_holiday_1213">Ngày tưởng niệm quốc gia</string>
+    <string name="solar_chinese_holiday_1224">Đêm Giáng sinh</string>
+    <string name="solar_chinese_holiday_1225">Lễ Giáng sinh</string>
+    <string name="solar_chinese_holiday_214">Ngày Lễ Tình nhân</string>
+    <string name="solar_chinese_holiday_308">Ngày Quốc tế Phụ nữ</string>
+    <string name="solar_chinese_holiday_312">Ngày Tết trồng cây</string>
+    <string name="solar_chinese_holiday_315">Ngày Quyền của người tiêu dùng</string>
+    <string name="solar_chinese_holiday_401">Ngày Cá tháng Tư</string>
+    <string name="solar_chinese_holiday_501">Ngày Quốc tế Lao động</string>
+    <string name="solar_chinese_holiday_504">Ngày Thanh niên</string>
+    <string name="solar_chinese_holiday_512">Ngày Quốc tế Điều dưỡng</string>
+    <string name="solar_chinese_holiday_601">Ngày Quốc tế Thiếu nhi</string>
+    <string name="solar_chinese_holiday_701">Ngày thành lập Đảng</string>
+    <string name="solar_chinese_holiday_707">Sự kiện Lư Cầu Kiều</string>
+    <string name="solar_chinese_holiday_801">Ngày thành lập Quân đội</string>
+    <string name="solar_chinese_holiday_903">Ngày chiến thắng kháng chiến</string>
+    <string name="solar_chinese_holiday_910">Ngày Nhà giáo</string>
+    <string name="solar_chinese_holiday_918">Ngày 18 tháng 9</string>
+</resources>

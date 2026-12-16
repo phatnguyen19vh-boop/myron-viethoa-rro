@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="alphabet_sub_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+    </string-array>
+    <string name="chinese_day_1">Mùng 1</string>
+    <string name="chinese_day_10">Mùng 10</string>
+    <string name="chinese_day_11">11</string>
+    <string name="chinese_day_12">12</string>
+    <string name="chinese_day_13">13</string>
+    <string name="chinese_day_14">14</string>
+    <string name="chinese_day_15">15</string>
+    <string name="chinese_day_16">16</string>
+    <string name="chinese_day_17">17</string>
+    <string name="chinese_day_18">18</string>
+    <string name="chinese_day_19">19</string>
+    <string name="chinese_day_2">Mùng 2</string>
+    <string name="chinese_day_20">20</string>
+    <string name="chinese_day_21">21</string>
+    <string name="chinese_day_22">22</string>
+    <string name="chinese_day_23">23</string>
+    <string name="chinese_day_24">24</string>
+    <string name="chinese_day_25">25</string>
+    <string name="chinese_day_26">26</string>
+    <string name="chinese_day_27">27</string>
+    <string name="chinese_day_28">28</string>
+    <string name="chinese_day_29">29</string>
+    <string name="chinese_day_3">Mùng 3</string>
+    <string name="chinese_day_30">30</string>
+    <string name="chinese_day_4">Mùng 4</string>
+    <string name="chinese_day_5">Mùng 5</string>
+    <string name="chinese_day_6">Mùng 6</string>
+    <string name="chinese_day_7">Mùng 7</string>
+    <string name="chinese_day_8">Mùng 8</string>
+    <string name="chinese_day_9">Mùng 9</string>
+    <string name="chinese_day_elementary">Mùng</string>
+    <string name="chinese_digit_eight">Tám</string>
+    <string name="chinese_digit_five">Năm</string>
+    <string name="chinese_digit_four">Bốn</string>
+    <string name="chinese_digit_nine">Chín</string>
+    <string name="chinese_digit_one">Một</string>
+    <string name="chinese_digit_seven">Bảy</string>
+    <string name="chinese_digit_six">Sáu</string>
+    <string name="chinese_digit_ten">Mười</string>
+    <string name="chinese_digit_three">Ba</string>
+    <string name="chinese_digit_two">Hai</string>
+    <string name="chinese_leap">Nhuận</string>
+    <string name="chinese_month">Tháng</string>
+    <string name="chinese_month_april">Tư</string>
+    <string name="chinese_month_august">Tám</string>
+    <string name="chinese_month_december">Chạp</string>
+    <string name="chinese_month_february">Hai</string>
+    <string name="chinese_month_january">Giêng</string>
+    <string name="chinese_month_july">Bảy</string>
+    <string name="chinese_month_june">Sáu</string>
+    <string name="chinese_month_march">Ba</string>
+    <string name="chinese_month_may">Năm</string>
+    <string name="chinese_month_november">Mười một</string>
+    <string name="chinese_month_october">Mười</string>
+    <string name="chinese_month_september">Chín</string>
+    <string name="chinese_symbol_animals_chicken">Gà</string>
+    <string name="chinese_symbol_animals_cow">Trâu</string>
+    <string name="chinese_symbol_animals_dog">Chó</string>
+    <string name="chinese_symbol_animals_dragon">Rồng</string>
+    <string name="chinese_symbol_animals_horse">Ngựa</string>
+    <string name="chinese_symbol_animals_monkey">Khỉ</string>
+    <string name="chinese_symbol_animals_mouse">Chuột</string>
+    <string name="chinese_symbol_animals_pig">Lợn</string>
+    <string name="chinese_symbol_animals_rabbit">Mèo</string>
+    <string name="chinese_symbol_animals_sheep">Dê</string>
+    <string name="chinese_symbol_animals_snake">Rắn</string>
+    <string name="chinese_symbol_animals_tiger">Hổ</string>
+    <string name="earthly_branches_chen">Thìn</string>
+    <string name="earthly_branches_chou">Sửu</string>
+    <string name="earthly_branches_hai">Hợi</string>
+    <string name="earthly_branches_mao">Mão</string>
+    <string name="earthly_branches_shen">Thân</string>
+    <string name="earthly_branches_si">Tỵ</string>
+    <string name="earthly_branches_wei">Mùi</string>
+    <string name="earthly_branches_wu">Ngọ</string>
+    <string name="earthly_branches_xu">Tuất</string>
+    <string name="earthly_branches_yin">Dần</string>
+    <string name="earthly_branches_you">Dậu</string>
+    <string name="earthly_branches_zi">Tý</string>
+    <string name="heavenly_stems_bing">Bính</string>
+    <string name="heavenly_stems_ding">Đinh</string>
+    <string name="heavenly_stems_geng">Canh</string>
+    <string name="heavenly_stems_gui">Quý</string>
+    <string name="heavenly_stems_ji">Kỷ</string>
+    <string name="heavenly_stems_jia">Giáp</string>
+    <string name="heavenly_stems_ren">Nhâm</string>
+    <string name="heavenly_stems_wu">Mậu</string>
+    <string name="heavenly_stems_xin">Tân</string>
+    <string name="heavenly_stems_yi">Ất</string>
+</resources>

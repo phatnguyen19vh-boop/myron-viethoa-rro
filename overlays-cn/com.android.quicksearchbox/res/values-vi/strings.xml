@@ -1,0 +1,378 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="app_fix">
+        <item>MIUI, mở, tải xuống</item>
+        <item>tải xuống, phần mềm, mở, ở đâu, thế nào, ứng dụng, tải ứng dụng, tải và cài đặt, ứng dụng, tải xuống miễn phí</item>
+    </string-array>
+    <string-array name="default_corpora">
+        <item>com.android.quicksearchbox/.applications.ApplicationLauncher</item>
+        <item>com.android.quicksearchbox/.provider2.AppIndexActivity2</item>
+        <item>com.android.quicksearchbox/.settings.SettingsSourceActivity</item>
+        <item>com.xiaomi.providers.appindex/.MainActivity</item>
+        <item>com.android.settings/.search.provider.SettingsProvider</item>
+        <item>com.android.fileexplorer/.FileExplorerTabActivity</item>
+        <item>com.android.quicksearchbox/.xiaomi.XiaomiSearch</item>
+        <item>com.android.contacts/.activities.PeopleActivity</item>
+        <item>com.miui.notes/.ui.NotesListActivity</item>
+        <item>com.android.email/com.kingsoft.email2.ui.MailActivityEmail</item>
+        <item>com.miui.newhome/.home.ui.favorite.GlobalSearchActivity</item>
+    </string-array>
+    <string-array name="default_corpora_suggest_uris">
+        <item>content://com.android.contacts/search_suggest_query</item>
+    </string-array>
+    <string-array name="func_fix">
+        <item>MIUI, mở, tải xuống</item>
+        <item>tải xuống, phần mềm, mở, ở đâu, thế nào, cài đặt, cách cài đặt</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="setting_fix">
+        <item>Xiaomi, Redmi, hệ thống, MIUI, thế nào, cài đặt, mở, hủy, Tắt</item>
+        <item>tải xuống, mở, phần mềm, ở đâu, thế nào, cài đặt, hủy, giải pháp, điện thoại, Tắt, cách cài đặt</item>
+    </string-array>
+    <plurals name="abbrev_a_hour_ago">
+        <item quantity="other">%d hour ago</item>
+    </plurals>
+    <plurals name="abbrev_half_hour_ago">
+        <item quantity="other">Half an hour ago</item>
+    </plurals>
+    <plurals name="abbrev_in_a_hour">
+        <item quantity="other">In %d hour</item>
+    </plurals>
+    <plurals name="abbrev_in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="abbrev_in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="abbrev_in_num_minutes">
+        <item quantity="other">In %d mins</item>
+        <item quantity="one">In %d min</item>
+    </plurals>
+    <plurals name="abbrev_less_than_one_minute_ago">
+        <item quantity="other">Just now</item>
+    </plurals>
+    <plurals name="abbrev_num_minutes_ago">
+        <item quantity="other">%d mins ago</item>
+        <item quantity="one">%d min ago</item>
+    </plurals>
+    <plurals name="favor_delete_message">
+        <item quantity="other">Delete %d selected items?</item>
+        <item quantity="one">Delete %d selected item?</item>
+    </plurals>
+    <plurals name="favor_delete_succeed">
+        <item quantity="other">Deleted %d items</item>
+        <item quantity="one">Deleted %d item</item>
+    </plurals>
+    <plurals name="favor_select_num">
+        <item quantity="other">Selected %d items</item>
+        <item quantity="one">Selected %d item</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">In 1 hour</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">in %d minutes</item>
+        <item quantity="one">in 1 minute</item>
+    </plurals>
+    <plurals name="miuix_appcompat_items_selected">
+        <item quantity="other">%d items selected</item>
+        <item quantity="one">%d item selected</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="num_minutes_ago">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">1 minute ago</item>
+    </plurals>
+    <plurals name="switch_prompt_content">
+        <item quantity="other">"You haven't allowed search for %d items"</item>
+        <item quantity="one">"You haven't allowed search for %d item"</item>
+    </plurals>
+    <string name="ad_feedback_ad_too_much">Xuất hiện quá thường xuyên</string>
+    <string name="ad_feedback_bad_content">Chất lượng kém</string>
+    <string name="ad_feedback_no_interest">Không quan tâm</string>
+    <string name="ad_feedback_toast">Cảm ơn phản hồi của bạn</string>
+    <string name="ai_search_guide_text">Đã ra mắt dịch vụ tìm kiếm AI hỗ trợ suy nghĩ sâu, chạm để chuyển đổi</string>
+    <string name="ai_search_photos_title">"Hiểu" bộ sưu tập của bạn, tìm kiếm ảnh chính xác</string>
+    <string name="album">Thư viện</string>
+    <string name="app_download_exits">Tác vụ đã tồn tại</string>
+    <string name="app_install_fail">Cài đặt thất bại</string>
+    <string name="app_installing">Đang cài đặt</string>
+    <string name="apprec_download">Cài đặt</string>
+    <string name="apprec_open">Xem</string>
+    <string name="apprec_title">Phổ biến</string>
+    <string name="card_all_search_history">Tất cả</string>
+    <string name="card_clear_search_history">Xóa</string>
+    <string name="card_done_search_history">Xong</string>
+    <string name="card_reader_history">Giá sách của tôi</string>
+    <string name="card_title_recent_apps">Ứng dụng đề xuất</string>
+    <string name="chinese_day_1">Mùng 1</string>
+    <string name="chinese_day_10">Mùng 10</string>
+    <string name="chinese_day_11">11</string>
+    <string name="chinese_day_12">12</string>
+    <string name="chinese_day_13">13</string>
+    <string name="chinese_day_14">14</string>
+    <string name="chinese_day_15">15</string>
+    <string name="chinese_day_16">16</string>
+    <string name="chinese_day_17">17</string>
+    <string name="chinese_day_18">18</string>
+    <string name="chinese_day_19">19</string>
+    <string name="chinese_day_2">Mùng 2</string>
+    <string name="chinese_day_20">20</string>
+    <string name="chinese_day_21">21</string>
+    <string name="chinese_day_22">22</string>
+    <string name="chinese_day_23">23</string>
+    <string name="chinese_day_24">Hai tư</string>
+    <string name="chinese_day_25">Hai lăm</string>
+    <string name="chinese_day_26">Hai sáu</string>
+    <string name="chinese_day_27">Hai bảy</string>
+    <string name="chinese_day_28">Hai tám</string>
+    <string name="chinese_day_29">Hai chín</string>
+    <string name="chinese_day_3">Mùng ba</string>
+    <string name="chinese_day_30">Ba mươi</string>
+    <string name="chinese_day_4">Mùng bốn</string>
+    <string name="chinese_day_5">Mùng năm</string>
+    <string name="chinese_day_6">Mùng sáu</string>
+    <string name="chinese_day_7">Mùng bảy</string>
+    <string name="chinese_day_8">Mùng tám</string>
+    <string name="chinese_day_9">Mùng chín</string>
+    <string name="chinese_day_elementary">Mùng</string>
+    <string name="chinese_digit_eight">Tám</string>
+    <string name="chinese_digit_five">Năm</string>
+    <string name="chinese_digit_four">Bốn</string>
+    <string name="chinese_digit_nine">Chín</string>
+    <string name="chinese_digit_one">Một</string>
+    <string name="chinese_digit_seven">Bảy</string>
+    <string name="chinese_digit_six">Sáu</string>
+    <string name="chinese_digit_ten">Mười</string>
+    <string name="chinese_digit_three">Ba</string>
+    <string name="chinese_digit_two">Hai</string>
+    <string name="chinese_leap">Nhuận</string>
+    <string name="chinese_month">Tháng</string>
+    <string name="chinese_month_april">Tư</string>
+    <string name="chinese_month_august">Tám</string>
+    <string name="chinese_month_december">Chạp</string>
+    <string name="chinese_month_february">Hai</string>
+    <string name="chinese_month_january">Giêng</string>
+    <string name="chinese_month_july">Bảy</string>
+    <string name="chinese_month_june">Sáu</string>
+    <string name="chinese_month_march">Ba</string>
+    <string name="chinese_month_may">Năm</string>
+    <string name="chinese_month_november">Đông</string>
+    <string name="chinese_month_october">Mười</string>
+    <string name="chinese_month_september">Chín</string>
+    <string name="chinese_symbol_animals_chicken">Gà</string>
+    <string name="chinese_symbol_animals_cow">Trâu</string>
+    <string name="chinese_symbol_animals_dog">Chó</string>
+    <string name="chinese_symbol_animals_dragon">Rồng</string>
+    <string name="chinese_symbol_animals_horse">Ngựa</string>
+    <string name="chinese_symbol_animals_monkey">Khỉ</string>
+    <string name="chinese_symbol_animals_mouse">Chuột</string>
+    <string name="chinese_symbol_animals_pig">Lợn</string>
+    <string name="chinese_symbol_animals_rabbit">Thỏ</string>
+    <string name="chinese_symbol_animals_sheep">Dê</string>
+    <string name="chinese_symbol_animals_snake">Rắn</string>
+    <string name="chinese_symbol_animals_tiger">Hổ</string>
+    <string name="common_go_top_success">Đã ghim lên đầu thành công</string>
+    <string name="common_tip_app_uninstalled">Ứng dụng đã gỡ cài đặt</string>
+    <string name="debug_custom">Tùy chỉnh Custom</string>
+    <string name="debug_frontend_mode">Môi trường giao diện</string>
+    <string name="debug_frontend_url">Địa chỉ giao diện</string>
+    <string name="debug_http_clear_text">Xóa</string>
+    <string name="debug_http_network_request_random_report">Báo cáo mẫu đầu cuối</string>
+    <string name="debug_http_request">Yêu cầu mạng</string>
+    <string name="debug_http_request_viewer">Trực quan hóa yêu cầu mạng</string>
+    <string name="debug_http_request_viewer_back">Quay lại</string>
+    <string name="debug_http_response_data">Dữ liệu phản hồi</string>
+    <string name="debug_online">Trực tuyến Online</string>
+    <string name="debug_preview">Bản xem trước Preview</string>
+    <string name="debug_server_mode">Môi trường máy chủ</string>
+    <string name="debug_server_url">Địa chỉ máy chủ</string>
+    <string name="debug_staging">Thử nghiệm Staging</string>
+    <string name="debug_test">Kiểm tra Test</string>
+    <string name="debug_use_gzip_for_rank">Nén dữ liệu giao diện bảng xếp hạng</string>
+    <string name="device_id">Mã định danh thiết bị Xiaomi</string>
+    <string name="download_fail">Tải xuống thất bại</string>
+    <string name="download_ing">Đang tải xuống</string>
+    <string name="download_pause">Đã tạm dừng tải xuống</string>
+    <string name="download_start">Tải xuống ngay</string>
+    <string name="earthly_branches_chen">Thìn</string>
+    <string name="earthly_branches_chou">Sửu</string>
+    <string name="earthly_branches_hai">Hợi</string>
+    <string name="earthly_branches_mao">Mão</string>
+    <string name="earthly_branches_shen">Thân</string>
+    <string name="earthly_branches_si">Tỵ</string>
+    <string name="earthly_branches_wei">Mùi</string>
+    <string name="earthly_branches_wu">Ngọ</string>
+    <string name="earthly_branches_xu">Tuất</string>
+    <string name="earthly_branches_yin">Dần</string>
+    <string name="earthly_branches_you">Dậu</string>
+    <string name="earthly_branches_zi">Tý</string>
+    <string name="enable_ai_search_photos">Bật tìm kiếm AI để nhanh chóng tìm thấy bức ảnh bạn muốn!</string>
+    <string name="fmt_chinese_date">Ngày e tháng N</string>
+    <string name="function_guide_close">Tắt</string>
+    <string name="function_guide_close_negative">Hủy</string>
+    <string name="function_guide_text_close">Tắt</string>
+    <string name="heavenly_stems_bing">Bính</string>
+    <string name="heavenly_stems_ding">Đinh</string>
+    <string name="heavenly_stems_geng">Canh</string>
+    <string name="heavenly_stems_gui">Quý</string>
+    <string name="heavenly_stems_ji">Kỷ</string>
+    <string name="heavenly_stems_jia">Giáp</string>
+    <string name="heavenly_stems_ren">Nhâm</string>
+    <string name="heavenly_stems_wu">Mậu</string>
+    <string name="heavenly_stems_xin">Tân</string>
+    <string name="heavenly_stems_yi">Ất</string>
+    <string name="hot_word_list_foot">Danh sách có hạn, tìm kiếm vô tận</string>
+    <string name="hot_word_management">Quản lý</string>
+    <string name="hot_word_tab_title_update_status">Tìm kiếm nổi bật thời gian thực %s cập nhật</string>
+    <string name="hot_word_view_fold">Thu gọn</string>
+    <string name="hot_word_view_full">Xem thêm nội dung</string>
+    <string name="install_ad_download_ing">Đang tải xuống</string>
+    <string name="install_ad_download_pause">Tạm dừng</string>
+    <string name="internal_test_app_download_description">Hiện không phải là phiên bản thử nghiệm mới nhất, bạn có muốn cập nhật lên phiên bản mới nhất không?</string>
+    <string name="internal_test_app_download_negative">Hủy</string>
+    <string name="internal_test_app_download_positive">Xác nhận</string>
+    <string name="internal_test_app_download_title">Thông báo tải xuống</string>
+    <string name="lunar_chinese_holiday_101">Tết Nguyên Đán</string>
+    <string name="lunar_chinese_holiday_115">Tết Nguyên Tiêu</string>
+    <string name="lunar_chinese_holiday_1208">Lễ Lạp Bát</string>
+    <string name="lunar_chinese_holiday_202">Tết Long Thứa</string>
+    <string name="lunar_chinese_holiday_505">Tết Đoan Ngọ</string>
+    <string name="lunar_chinese_holiday_707">Lễ Thất Tịch</string>
+    <string name="lunar_chinese_holiday_715">Lễ Trung Nguyên</string>
+    <string name="lunar_chinese_holiday_815">Tết Trung Thu</string>
+    <string name="lunar_chinese_holiday_909">Trùng Cửu</string>
+    <string name="no_album_results">Không có kết quả trong "Thư viện", vui lòng thử từ khóa tìm kiếm mới</string>
+    <string name="no_album_results_try_new">Có thể thử tìm kiếm</string>
+    <string name="open_app">Mở ngay</string>
+    <string name="quick_search_item_douban">Douban</string>
+    <string name="quick_search_item_local">Thiết bị</string>
+    <string name="quick_search_item_news">Tin tức</string>
+    <string name="quick_search_item_video">Video</string>
+    <string name="quick_search_item_weibo">Weibo</string>
+    <string name="quick_search_item_zhihu">Zhihu</string>
+    <string name="reader_history_read_continue">Tiếp tục đọc</string>
+    <string name="recent_apps_filter">Chặn ứng dụng ít dùng</string>
+    <string name="recent_apps_fold">Thu gọn</string>
+    <string name="recent_apps_show">Mở rộng</string>
+    <string name="recent_edit_done">Hoàn tất</string>
+    <string name="search_guide_description">Hướng dẫn tìm kiếm ứng dụng</string>
+    <string name="search_guide_label">Hướng dẫn tìm kiếm</string>
+    <string name="search_history_clear">Xóa sạch</string>
+    <string name="search_history_confirm">Xác nhận</string>
+    <string name="search_history_delete">Xóa lịch sử tìm kiếm</string>
+    <string name="share_by_yidianzixun">[Yidian Zixun]</string>
+    <string name="solar_chinese_holiday_1001">Quốc khánh</string>
+    <string name="solar_chinese_holiday_101">Tết Dương lịch</string>
+    <string name="solar_chinese_holiday_1031">Đêm Halloween</string>
+    <string name="solar_chinese_holiday_110">Ngày Cảnh sát</string>
+    <string name="solar_chinese_holiday_1213">Ngày Quốc tang</string>
+    <string name="solar_chinese_holiday_1224">Đêm Giáng sinh</string>
+    <string name="solar_chinese_holiday_1225">Giáng sinh</string>
+    <string name="solar_chinese_holiday_214">Lễ Tình nhân</string>
+    <string name="solar_chinese_holiday_308">Quốc tế Phụ nữ</string>
+    <string name="solar_chinese_holiday_312">Ngày Trồng cây</string>
+    <string name="solar_chinese_holiday_315">Ngày Quyền của người tiêu dùng</string>
+    <string name="solar_chinese_holiday_401">Ngày Cá tháng Tư</string>
+    <string name="solar_chinese_holiday_501">Quốc tế Lao động</string>
+    <string name="solar_chinese_holiday_504">Ngày Thanh niên</string>
+    <string name="solar_chinese_holiday_512">Ngày Điều dưỡng</string>
+    <string name="solar_chinese_holiday_601">Quốc tế Thiếu nhi</string>
+    <string name="solar_chinese_holiday_701">Ngày thành lập Đảng</string>
+    <string name="solar_chinese_holiday_707">Sự kiện Lô Cầu</string>
+    <string name="solar_chinese_holiday_801">Ngày Giải phóng quân</string>
+    <string name="solar_chinese_holiday_903">Kỷ niệm chiến thắng kháng chiến</string>
+    <string name="solar_chinese_holiday_910">Ngày Nhà giáo</string>
+    <string name="solar_chinese_holiday_918">Sự kiện 18 tháng 9</string>
+    <string name="sug_native_app_store_item_description">Giới thiệu</string>
+    <string name="sug_native_app_store_item_permission">Quyền</string>
+    <string name="sug_native_app_store_item_privacy">Quyền riêng tư</string>
+    <string name="taokouling_text_default">Mở khẩu lệnh Taobao đã sao chép</string>
+    <string name="transfer_url_type">Mở URL đã sao chép</string>
+    <string name="version_code">Mã phiên bản</string>
+    <string name="version_name">Tên phiên bản</string>
+    <string name="widget_search_and_scan">Tìm kiếm + Quét mã</string>
+</resources>

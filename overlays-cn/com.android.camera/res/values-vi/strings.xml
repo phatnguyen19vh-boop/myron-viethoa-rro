@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="bw">
+        <item>none</item>
+        <item>document</item>
+        <item>flower</item>
+        <item>food</item>
+        <item>ppt</item>
+        <item>sky</item>
+        <item>sunrise_sunset</item>
+        <item>cat</item>
+        <item>dog</item>
+        <item>green_plants</item>
+        <item>night</item>
+        <item>snow</item>
+        <item>ocean</item>
+        <item>autumn</item>
+        <item>candlelight</item>
+        <item>car</item>
+        <item>grass</item>
+        <item>maple_leaf</item>
+        <item>succulent</item>
+        <item>building</item>
+        <item>city</item>
+        <item>cloudy</item>
+        <item>overcast</item>
+        <item>back_light_portrait</item>
+        <item>silhouette</item>
+        <item>portrait</item>
+        <item>jewels</item>
+        <item>buddha</item>
+        <item>cow</item>
+        <item>curry</item>
+        <item>motorcycle</item>
+        <item>temple</item>
+        <item>beach</item>
+        <item>underwater</item>
+        <item>tower</item>
+        <item>moon</item>
+        <item>group_photo</item>
+        <item>statue</item>
+        <item>id_card</item>
+    </string-array>
+    <string-array name="bx">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="certificates_com_android_camera">
+        <item>27196e386b875e76adf700e7ea84e4c6eee33dfa</item>
+    </string-array>
+    <string-array name="certificates_com_xiaomi_wearable">
+        <item>1da20e2bdfa678ae888e81e5ca0ec4744ebbbbbd</item>
+        <item>e7e4ad22ca1abf56185c807d0e02702300939c39</item>
+    </string-array>
+    <string-array name="ce">
+        <item>p_pref_qc_camera_style_vibrance_key_-33</item>
+        <item>p_pref_qc_camera_style_tone_key_12</item>
+        <item>p_pref_qc_camera_style_color_tone_key_-23</item>
+        <item>p_pref_qc_camera_style_color_temp_key_-32</item>
+    </string-array>
+    <string-array name="cf">
+        <item>p_pref_qc_camera_style_vibrance_key_10</item>
+        <item>p_pref_qc_camera_style_tone_key_-25</item>
+        <item>p_pref_qc_camera_style_color_tone_key_-25</item>
+        <item>p_pref_qc_camera_style_color_temp_key_5</item>
+    </string-array>
+    <string-array name="cg">
+        <item>p_pref_qc_camera_style_vibrance_key_-10</item>
+        <item>p_pref_qc_camera_style_tone_key_30</item>
+        <item>p_pref_qc_camera_style_color_temp_key_-6</item>
+    </string-array>
+    <string-array name="ch">
+        <item>p_pref_qc_camera_style_vibrance_key_-10</item>
+        <item>p_pref_qc_camera_style_tone_key_22</item>
+        <item>p_pref_qc_camera_style_texture_key_42</item>
+        <item>p_pref_qc_camera_style_color_tone_key_-17</item>
+        <item>p_pref_qc_camera_style_color_temp_key_36</item>
+    </string-array>
+    <string-array name="cl">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="cr">
+        <item>0</item>
+        <item>2</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>8</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="dv">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="dy">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="dz">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="e5">
+        <item>h264</item>
+        <item>h265</item>
+    </string-array>
+    <string-array name="e8">
+        <item>67</item>
+        <item>120</item>
+        <item>300</item>
+        <item>1000</item>
+        <item>2000</item>
+        <item>3000</item>
+        <item>4000</item>
+        <item>5000</item>
+        <item>8000</item>
+        <item>10000</item>
+        <item>15000</item>
+        <item>30000</item>
+        <item>60000</item>
+    </string-array>
+    <string-array name="e_">
+        <item>watermark_off</item>
+        <item>watermark_regular</item>
+        <item>watermark_leica</item>
+        <item>watermark_film</item>
+        <item>watermark_westcoast</item>
+        <item>watermark_punch_in</item>
+        <item>watermark_leica_100th</item>
+        <item>watermark_westcoast3_snow_white</item>
+        <item>watermark_westcoast3_evil_queen</item>
+    </string-array>
+    <string name="fw0">Thao tác máy ảnh</string>
+    <string name="fw1">Phân tích màn hình xem trước</string>
+    <string name="fzb">Nhấn phím \"Xác nhận\" để chụp 284log lưu hiện trường</string>
+    <string name="fzc">Mã lỗi:</string>
+    <string name="fzd">Máy ảnh bất thường</string>
+    <string name="fze">Tên ảnh:</string>
+    <string name="fzf">Vuốt xuống bằng 3 ngón tay để chụp ảnh màn hình</string>
+    <string name="fzg">Thời gian sự cố:</string>
+    <string name="fzh">Loại sự cố:</string>
+    <string name="fzi">Độ cao</string>
+    <string name="g8t">Mùng 1</string>
+    <string name="g8u">Mùng 10</string>
+    <string name="g8v">11</string>
+    <string name="g8w">12</string>
+    <string name="g8x">13</string>
+    <string name="g8y">14</string>
+    <string name="g8z">15</string>
+    <string name="g90">16</string>
+    <string name="g91">17</string>
+    <string name="g92">18</string>
+    <string name="g93">19</string>
+    <string name="g94">Mùng 2</string>
+    <string name="g95">20</string>
+    <string name="g96">21</string>
+    <string name="g97">22</string>
+    <string name="g98">23</string>
+    <string name="g99">24</string>
+    <string name="g9_">25</string>
+    <string name="g9a">26</string>
+    <string name="g9b">27</string>
+    <string name="g9c">28</string>
+    <string name="g9d">29</string>
+    <string name="g9e">Mùng 3</string>
+    <string name="g9f">30</string>
+    <string name="g9g">Mùng 4</string>
+    <string name="g9h">Mùng 5</string>
+    <string name="g9i">Mùng 6</string>
+    <string name="g9j">Mùng 7</string>
+    <string name="g9k">Mùng 8</string>
+    <string name="g9l">Mùng 9</string>
+    <string name="g9m">Tám</string>
+    <string name="g9n">Năm</string>
+    <string name="g9o">Bốn</string>
+    <string name="g9p">Chín</string>
+    <string name="g9q">Một</string>
+    <string name="g9r">Bảy</string>
+    <string name="g9s">Sáu</string>
+    <string name="g9t">Mười</string>
+    <string name="g9u">Ba</string>
+    <string name="g9v">Hai</string>
+    <string name="g9x">Nhuận</string>
+    <string name="g9y">Tháng</string>
+    <string name="g9z">Bốn</string>
+    <string name="g_0">Tám</string>
+    <string name="g_1">Chạp</string>
+    <string name="g_2">Hai</string>
+    <string name="g_3">Giêng</string>
+    <string name="g_4">Bảy</string>
+    <string name="g_5">Sáu</string>
+    <string name="g_6">Ba</string>
+    <string name="g_7">Năm</string>
+    <string name="g_8">Đông</string>
+    <string name="g_9">Mười</string>
+    <string name="g__">Chín</string>
+    <string name="g_a">Gà</string>
+    <string name="g_b">Trâu</string>
+    <string name="g_c">Chó</string>
+    <string name="g_d">Rồng</string>
+    <string name="g_e">Ngựa</string>
+    <string name="g_f">Khỉ</string>
+    <string name="g_g">Chuột</string>
+    <string name="g_h">Lợn</string>
+    <string name="g_i">Thỏ</string>
+    <string name="g_j">Dê</string>
+    <string name="g_k">Rắn</string>
+    <string name="g_l">Hổ</string>
+    <string name="gh7">Phân tích phản hồi thất bại, định dạng trả về có thể không hợp lệ</string>
+    <string name="gh8">Phân tích cảnh thành công</string>
+    <string name="gj1">Không gian màu chế độ Dolby không chính xác, vui lòng liên hệ nhà phát triển</string>
+    <string name="gkk">Thìn</string>
+    <string name="gkl">Sử</string>
+    <string name="gkm">Hợi</string>
+    <string name="gkn">Mão</string>
+    <string name="gko">Thân</string>
+    <string name="gkp">Tỵ</string>
+    <string name="gkq">Mùi</string>
+    <string name="gkr">Ngọ</string>
+    <string name="gks">Tuất</string>
+    <string name="gkt">Dần</string>
+    <string name="gku">Dậu</string>
+    <string name="gkv">Tý</string>
+    <string name="gn8">Sửu</string>
+    <string name="gn9">Hợi</string>
+    <string name="gn_">Tý</string>
+    <string name="gna">Sửu</string>
+    <string name="gnb">Dần</string>
+    <string name="gnc">Mão</string>
+    <string name="gnd">Thìn</string>
+    <string name="gne">Tỵ</string>
+    <string name="gng">Ngọ</string>
+    <string name="go0">Chụm hai ngón tay để thu phóng</string>
+    <string name="gqv">Hoạt ảnh hướng dẫn camera</string>
+    <string name="gr9">Bính</string>
+    <string name="gr_">Đinh</string>
+    <string name="gra">Canh</string>
+    <string name="grb">Quý</string>
+    <string name="grc">Kỷ</string>
+    <string name="grd">Giáp</string>
+    <string name="gre">Nhâm</string>
+    <string name="grf">Mậu</string>
+    <string name="grg">Tân</string>
+    <string name="grh">Ất</string>
+    <string name="gve">Vĩ độ</string>
+    <string name="gyp">Kinh độ</string>
+    <string name="gys">Tết Nguyên Đán</string>
+    <string name="gyt">Tết Nguyên Tiêu</string>
+    <string name="gyu">Lễ Lạp Bát</string>
+    <string name="gyv">Lễ Long Đẩu</string>
+    <string name="gyw">Tết Đoan Ngọ</string>
+    <string name="gyx">Lễ Thất Tịch</string>
+    <string name="gyy">Lễ Trung Nguyên</string>
+    <string name="gyz">Tết Trung Thu</string>
+    <string name="gz0">Tết Trùng Cửu</string>
+    <string name="h5z">Máy ảnh dạng thành phần</string>
+    <string name="hb2">Quyền bị hạn chế, vui lòng liên hệ bộ phận phát triển</string>
+    <string name="hmz">Kéo dài thời gian chờ lấy nét chạm</string>
+    <string name="hn8">Bật tính năng thu phóng video mượt mà</string>
+    <string name="hp8">f尩籕彗僩夁樇垭箱泳\u000b\u0017</string>
+    <string name="hp_">u罤俔箢夲\u0004\u0004\u0005\u0004\u0005\u000d\u0006\u0001\u0005\u0004\u0002\u0007\u0005\u0005\u0004\u0007\u0001\u0005\u0005\u0006\u0006参</string>
+    <string name="hpb">L尃籿澂湏彽僃</string>
+    <string name="ht2">Chụp ảnh hẹn giờ khi quay video</string>
+    <string name="ht5">Chụp ảnh khi quay video DUMP NDD</string>
+    <string name="i0g">Quốc Khánh</string>
+    <string name="i0h">Tết Dương lịch</string>
+    <string name="i0i">Đêm Halloween</string>
+    <string name="i0j">Ngày Cảnh sát</string>
+    <string name="i0k">Ngày tưởng niệm quốc gia</string>
+    <string name="i0l">Đêm Giáng sinh</string>
+    <string name="i0m">Giáng sinh</string>
+    <string name="i0n">Ngày lễ Tình nhân</string>
+    <string name="i0o">Ngày Quốc tế Phụ nữ</string>
+    <string name="i0p">Ngày Tết trồng cây</string>
+    <string name="i0q">Ngày Quyền của người tiêu dùng</string>
+    <string name="i0r">Ngày Cá tháng Tư</string>
+    <string name="i0s">Ngày Quốc tế Lao động</string>
+    <string name="i0t">Ngày Thanh niên</string>
+    <string name="i0u">Ngày Quốc tế Điều dưỡng</string>
+    <string name="i0v">Ngày Quốc tế Thiếu nhi</string>
+    <string name="i0w">Ngày thành lập Đảng</string>
+    <string name="i0x">Sự kiện Lư Câu Kiều</string>
+    <string name="i0y">Ngày thành lập Quân đội</string>
+    <string name="i0z">Ngày chiến thắng kháng chiến</string>
+    <string name="i10">Ngày Nhà giáo</string>
+    <string name="i11">Sự kiện Mãn Châu Lý</string>
+    <string name="i6h">Chế độ chân máy: %1$d phút</string>
+    <string name="i6i">Chế độ chân máy: %1$d phút %2$d giây</string>
+    <string name="i6j">Chế độ chân máy: %1$d giây</string>
+    <string name="i7r">Chế độ chân máy</string>
+</resources>

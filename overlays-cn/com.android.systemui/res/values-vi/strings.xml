@@ -1,0 +1,1544 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="app_ignore_exported">
+        <item>com.tencent.mm</item>
+        <item>com.eg.android.AlipayGphone</item>
+    </string-array>
+    <string-array name="avoid_disturb_app_whitelist">
+        <item>com.baidu.BaiduMap</item>
+        <item>com.autonavi.xmgd.navigator</item>
+        <item>com.autonavi.minimap</item>
+        <item>com.baidu.navi</item>
+        <item>com.baidu.bus</item>
+        <item>com.mapbar.android.mapbarmap1</item>
+        <item>com.mapbar.android.trybuynavi</item>
+        <item>com.mapbar.android.gpsnavi</item>
+        <item>com.tencent.map</item>
+        <item>com.tencent.navsns</item>
+        <item>com.uu.uunavi</item>
+        <item>com.sogou.map.android.maps</item>
+        <item>com.tigerknows</item>
+        <item>com.autonavi.cmccmap</item>
+        <item>brut.googlemaps</item>
+    </string-array>
+    <string-array name="config_allowFloatPackages">
+        <item>com.xiaomi.bestphotos</item>
+        <item>com.xiaomi.aicr</item>
+        <item>com.apple.android.music</item>
+        <item>com.amazon.avod.thirdpartyclient</item>
+        <item>com.kddi.selfcare.client</item>
+        <item>org.thoughtcrime.securesmsedu.oks</item>
+        <item>tate.membership</item>
+        <item>com.zeusis.HydraService</item>
+        <item>com.yiqixie.kem</item>
+        <item>com.xunmeng.pinduoduo</item>
+        <item>com.xiaomi.youpin</item>
+        <item>com.xiaomi.simactivate.service</item>
+        <item>com.xiaomi.mitv.smartshare</item>
+        <item>com.xiaomi.mirror</item>
+        <item>com.xiaomi.midrop</item>
+        <item>com.xiaomi.mi_connect_service</item>
+        <item>com.xiaomi.finddevice</item>
+        <item>com.xiaomi.bluetooth</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.uplus.musicshow</item>
+        <item>com.ume.browser.hs</item>
+        <item>com.tencent.wework</item>
+        <item>com.tencent.southpole.appstore</item>
+        <item>com.taobao.taobao</item>
+        <item>com.skype.rover</item>
+        <item>com.sankuai.xmpp</item>
+        <item>com.piggylab.toybox</item>
+        <item>com.piggylab.holdon</item>
+        <item>com.orange.phone.mea</item>
+        <item>com.orange.labs.dialler</item>
+        <item>com.miui.voicetrigger</item>
+        <item>com.miui.tsmclient</item>
+        <item>com.miui.screenrecorder</item>
+        <item>com.miui.misound</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.freeform</item>
+        <item>com.miui.cloudbackup</item>
+        <item>com.miui.bugreport</item>
+        <item>com.miui.backup.transfer</item>
+        <item>com.miui.audiomonitor</item>
+        <item>com.mi.health</item>
+        <item>com.kokteyl.mackolik</item>
+        <item>com.ivoox.app</item>
+        <item>com.icq.mobile.client</item>
+        <item>com.google.android.apps.tachyon</item>
+        <item>com.funnypuri.client</item>
+        <item>com.duolingo</item>
+        <item>com.blackshark.shoulderkey</item>
+        <item>com.blackshark.sharkman</item>
+        <item>com.blackshark.push</item>
+        <item>com.blackshark.performancemaster</item>
+        <item>com.blackshark.ota</item>
+        <item>com.blackshark.msgtransfer</item>
+        <item>com.blackshark.market</item>
+        <item>com.blackshark.HydraAlpha</item>
+        <item>com.blackshark.gamedock</item>
+        <item>com.blackshark.flutter_toolbox</item>
+        <item>com.blackshark.discovery</item>
+        <item>com.blackshark.bsperipheral</item>
+        <item>com.blackshark.bsamagent</item>
+        <item>com.blackshark.aftersaleservice</item>
+        <item>com.android.systemui</item>
+        <item>com.android.providers.settings</item>
+        <item>com.android.providers.downloads</item>
+        <item>com.android.fileexplorer</item>
+        <item>abbanza.bixpe.orange.dispositivos.android</item>
+        <item>com.android.nfc</item>
+        <item>com.android.emailhd</item>
+        <item>com.kddi.cs.app001</item>
+        <item>com.kddi.android.smartpass</item>
+        <item>jp.auone.wallet</item>
+        <item>com.kddi.pass.launcher</item>
+        <item>jp.wowma.app</item>
+        <item>com.kddi.android.newspass</item>
+        <item>com.kddi.android.aumail</item>
+        <item>com.facebook.katana</item>
+        <item>com.instagram.android</item>
+        <item>com.kddi.ar.satch.satchviewer</item>
+        <item>com.twitter.android</item>
+        <item>com.amazon.mShop.android.shopping</item>
+        <item>com.tobila.tobilaphone.mobile.android.au</item>
+        <item>com.kddi.android.videopass</item>
+        <item>com.kddi.android.lismobookstore</item>
+        <item>com.kddi.android.UtaPass</item>
+        <item>com.kddi.datacharge</item>
+        <item>com.kddi.android.gp.mieruka</item>
+        <item>com.netflix.mediaclient</item>
+        <item>jp.netstar.familysmile</item>
+        <item>com.kddi.android.au_wifi_connect2</item>
+        <item>com.kddi.android.mamoru</item>
+        <item>com.google.android.calendar</item>
+        <item>jp.softbank.mb.plusmessage</item>
+        <item>com.kddi.android.cmail</item>
+        <item>com.google.android.apps.messaging</item>
+        <item>com.google.android.talk</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.qq</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.tim</item>
+        <item>com.xiaomi.channel</item>
+        <item>com.whatsapp</item>
+        <item>com.facebook.orca</item>
+        <item>com.bbm</item>
+        <item>jp.naver.line.android</item>
+        <item>com.bsb.hike</item>
+        <item>com.hike.chat.stickers</item>
+        <item>org.telegram.messenger</item>
+        <item>com.viber.voip</item>
+        <item>com.vkontakte.android</item>
+        <item>com.imo.android.imoim</item>
+        <item>com.snapchat.android</item>
+        <item>com.facebook.mlite</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.android.calendar</item>
+        <item>com.google.android.gm</item>
+        <item>com.android.email</item>
+        <item>com.microsoft.office.outlook</item>
+        <item>ru.mail.mailapp</item>
+        <item>com.yahoo.mobile.client.android.mail</item>
+        <item>com.tencent.androidqqmail</item>
+        <item>com.android.deskclock</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.android.mms</item>
+        <item>com.android.phone</item>
+        <item>com.android.server.telecom</item>
+        <item>com.android.updater</item>
+        <item>com.android.settings</item>
+        <item>com.android.bluetooth</item>
+        <item>com.jeejen.family.miui</item>
+        <item>com.miui.networkassistant</item>
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.securitycore</item>
+        <item>com.lbe.security.miui</item>
+        <item>com.android.soundrecorder</item>
+        <item>com.miui.home</item>
+        <item>com.miui.personalassistant</item>
+        <item>com.miui.packageinstaller</item>
+        <item>com.xiaomi.account</item>
+        <item>com.android.cts.verifier</item>
+        <item>android</item>
+        <item>com.fihtdc.fqc</item>
+        <item>com.mi.AutoTest</item>
+        <item>com.android.cellbroadcastreceiver</item>
+        <item>com.android.htmlviewer</item>
+        <item>com.xiaomi.drivemode</item>
+        <item>com.miui.greenguard</item>
+        <item>com.xiaomi.mipicks</item>
+        <item>com.xiaomi.smarthome</item>
+        <item>com.kiteguard</item>
+        <item>com.xiaomi.discover</item>
+        <item>com.orange.phone</item>
+        <item>com.miui.userguide</item>
+        <item>com.miui.systemAdSolution</item>
+        <item>com.miui.hybrid.accessory</item>
+        <item>com.baidao.ytxaegis</item>
+        <item>com.xiaomi.gameboosterglobal</item>
+        <item>com.google.android.dialer</item>
+        <item>com.miui.miservice</item>
+        <item>com.miui.mishare.connectivity</item>
+        <item>com.mi.oa</item>
+        <item>com.miui.huanji</item>
+        <item>com.amazon.dee.app</item>
+        <item>com.xiaomi.misettings</item>
+        <item>com.google.android.apps.vega</item>
+        <item>com.google.android.apps.maps</item>
+        <item>com.miui.cleanmaster</item>
+        <item>com.xiaomi.market</item>
+        <item>com.miui.voiceassist</item>
+        <item>com.orange.conecta.es</item>
+        <item>com.miui.cloudservice</item>
+        <item>miui.test.cases</item>
+        <item>com.ss.android.lark</item>
+        <item>com.miui.notes</item>
+        <item>com.xiaomi.vipaccount</item>
+        <item>com.xiaomi.mitv.phone.tvassistant</item>
+        <item>com.miui.backup</item>
+        <item>com.miui.thirdappassistant</item>
+        <item>com.xiaomi.calendar</item>
+        <item>com.miui.core</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.turkcell.bip</item>
+    </string-array>
+    <string-array name="config_allowKeyguardPackages">
+        <item>com.xiaomi.aicr</item>
+        <item>com.xiaomi.mirror</item>
+        <item>com.kddi.selfcare.client</item>
+        <item>com.apple.android.music</item>
+        <item>com.amazon.avod.thirdpartyclient</item>
+        <item>org.thoughtcrime.securesms</item>
+        <item>miui.test.cases</item>
+        <item>com.xunmeng.pinduoduo</item>
+        <item>com.xiaomi.vipaccount</item>
+        <item>com.xiaomi.smarthome</item>
+        <item>com.xiaomi.mitv.phone.tvassistant</item>
+        <item>com.xiaomi.misettings</item>
+        <item>com.xiaomi.mi_connect_service</item>
+        <item>com.xiaomi.market</item>
+        <item>com.xiaomi.gameboosterglobal</item>
+        <item>com.xiaomi.finddevice</item>
+        <item>com.xiaomi.drivemode</item>
+        <item>com.xiaomi.bluetooth</item>
+        <item>com.uplus.musicshow</item>
+        <item>com.taobao.taobao</item>
+        <item>com.skype.raider</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.miui.voiceassist</item>
+        <item>com.miui.thirdappassistant</item>
+        <item>com.miui.personalassistant</item>
+        <item>com.miui.packageinstaller</item>
+        <item>com.miui.notes</item>
+        <item>com.miui.miservice</item>
+        <item>com.miui.huanji</item>
+        <item>com.miui.home</item>
+        <item>com.miui.core</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.miui.cleanmaster</item>
+        <item>com.miui.carlink</item>
+        <item>com.miui.backup</item>
+        <item>com.ktpns.pa</item>
+        <item>com.ivoox.app</item>
+        <item>com.icq.mobile.client</item>
+        <item>com.google.android.apps.tachyon</item>
+        <item>com.gohipo.hipochat</item>
+        <item>com.funnypuri.client</item>
+        <item>com.fastrack.driver</item>
+        <item>com.duolingo</item>
+        <item>com.android.settings</item>
+        <item>com.android.nfc</item>
+        <item>com.android.emailhd</item>
+        <item>com.kddi.cs.app001</item>
+        <item>com.kddi.android.smartpass</item>
+        <item>jp.auone.wallet</item>
+        <item>com.kddi.pass.launcher</item>
+        <item>jp.wowma.app</item>
+        <item>com.kddi.android.newspass</item>
+        <item>com.kddi.android.aumail</item>
+        <item>com.facebook.katana</item>
+        <item>com.instagram.android</item>
+        <item>com.kddi.ar.satch.satchviewer</item>
+        <item>com.twitter.android</item>
+        <item>com.amazon.mShop.android.shopping</item>
+        <item>com.tobila.tobilaphone.mobile.android.au</item>
+        <item>com.kddi.android.videopass</item>
+        <item>com.kddi.android.lismobookstore</item>
+        <item>com.kddi.android.UtaPass</item>
+        <item>com.kddi.datacharge</item>
+        <item>com.kddi.android.gp.mieruka</item>
+        <item>com.netflix.mediaclient</item>
+        <item>jp.netstar.familysmile</item>
+        <item>com.kddi.android.au_wifi_connect2</item>
+        <item>com.kddi.android.mamoru</item>
+        <item>com.google.android.calendar</item>
+        <item>jp.softbank.mb.plusmessage</item>
+        <item>com.kddi.android.cmail</item>
+        <item>com.google.android.apps.messaging</item>
+        <item>com.google.android.talk</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.qq</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.tim</item>
+        <item>com.xiaomi.channel</item>
+        <item>com.whatsapp</item>
+        <item>com.facebook.orca</item>
+        <item>com.bbm</item>
+        <item>jp.naver.line.android</item>
+        <item>com.bsb.hike</item>
+        <item>com.hike.chat.stickers</item>
+        <item>org.telegram.messenger</item>
+        <item>com.viber.voip</item>
+        <item>com.vkontakte.android</item>
+        <item>com.imo.android.imoim</item>
+        <item>com.snapchat.android</item>
+        <item>com.facebook.mlite</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.android.calendar</item>
+        <item>com.xiaomi.calendar</item>
+        <item>com.google.android.gm</item>
+        <item>com.android.email</item>
+        <item>com.microsoft.office.outlook</item>
+        <item>ru.mail.mailapp</item>
+        <item>com.yahoo.mobile.client.android.mail</item>
+        <item>com.tencent.androidqqmail</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.mms</item>
+        <item>com.android.phone</item>
+        <item>com.android.server.telecom</item>
+        <item>com.android.updater</item>
+        <item>com.android.bluetooth</item>
+        <item>com.jeejen.family.miui</item>
+        <item>com.miui.networkassistant</item>
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.securitycore</item>
+        <item>com.lbe.security.miui</item>
+        <item>com.android.soundrecorder</item>
+        <item>com.android.cts.verifier</item>
+        <item>android</item>
+        <item>com.fihtdc.fqc</item>
+        <item>com.mi.AutoTest</item>
+        <item>com.android.cellbroadcastreceiver</item>
+        <item>com.android.htmlviewer</item>
+        <item>com.miui.greenguard</item>
+        <item>com.xiaomi.mipicks</item>
+        <item>com.kiteguard</item>
+        <item>com.xiaomi.discover</item>
+        <item>com.orange.phone</item>
+        <item>com.android.stk</item>
+        <item>com.miui.userguide</item>
+        <item>com.xiaomi.mipicks</item>
+        <item>com.miui.systemAdSolution</item>
+        <item>com.techown.emm</item>
+        <item>com.miui.hybrid.accessory</item>
+        <item>com.baidao.ytxaegis</item>
+        <item>com.nio.nsc.staff</item>
+        <item>com.mi.health</item>
+        <item>com.xiaoxun.xun</item>
+        <item>com.imibaby.client</item>
+        <item>com.google.android.dialer</item>
+        <item>abbanza.bixpe.orange.dispositivos.android</item>
+        <item>edu.okstate.membership</item>
+        <item>com.milink.service</item>
+        <item>com.xiaomi.account</item>
+        <item>com.zing.zalo</item>
+        <item>com.miui.mishare.connectivity</item>
+        <item>com.mi.oa</item>
+        <item>com.amazon.dee.app</item>
+        <item>com.google.android.apps.vega</item>
+        <item>com.google.android.apps.maps</item>
+        <item>com.miui.smarttravel</item>
+        <item>com.orange.conecta.es</item>
+        <item>com.orange.miorange</item>
+        <item>co.uk.infomedia.humley.orangejuegos</item>
+        <item>com.orange.serenateleasistencia.es</item>
+        <item>com.miui.tsmclient</item>
+        <item>com.kakao.talk</item>
+        <item>com.ss.android.lark</item>
+        <item>com.audible.universal</item>
+        <item>com.xiaomi.calendar</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.orange.phone.mea</item>
+        <item>com.orange.labs.dialler</item>
+        <item>com.turkcell.bip</item>
+    </string-array>
+    <string-array name="config_allowNotificationSlide">
+        <item>com.android.emailhd</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.wework</item>
+        <item>com.tencent.tim</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.qqlite</item>
+        <item>com.xiaomi.channel</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.ss.android.lark</item>
+        <item>com.immomo.momo</item>
+        <item>com.p1.mobile.putong</item>
+        <item>com.blued.international</item>
+        <item>com.soft.blued</item>
+        <item>com.google.android.talk</item>
+        <item>com.whatsapp</item>
+        <item>com.whatsapp.w4b</item>
+        <item>com.facebook.orca</item>
+        <item>jp.naver.line.android</item>
+        <item>org.telegram.messenger</item>
+        <item>com.viber.voip</item>
+        <item>com.vkontakte.android</item>
+        <item>com.imo.android.imoim</item>
+        <item>com.snapchat.android</item>
+        <item>com.facebook.mlite</item>
+        <item>com.discord</item>
+        <item>com.android.email</item>
+        <item>com.microsoft.office.outlook</item>
+        <item>com.yahoo.mobile.client.android.mail</item>
+        <item>com.tencent.androidqqmail</item>
+        <item>com.android.mms</item>
+        <item>com.skype.raider</item>
+        <item>com.twitter.android</item>
+        <item>com.google.android.apps.messaging</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+    </string-array>
+    <string-array name="config_allow_semantic_actions_whitelist">
+        <item>com.tencent.mm</item>
+        <item>com.kugou.android</item>
+        <item>com.ss.android.article.video</item>
+        <item>com.ss.android.article.news</item>
+        <item>com.ss.android.article.lite</item>
+        <item>com.luna.music</item>
+        <item>com.smile.gifmaker</item>
+        <item>com.dragon.read</item>
+    </string-array>
+    <string-array name="config_allowedOngoingPackages">
+        <item>com.tencent.mm</item>
+    </string-array>
+    <string-array name="config_blockOngoingPackages">
+        <item>com.UCMobile</item>
+        <item>com.clean.anywhere</item>
+        <item>com.xiya.appclear</item>
+        <item>com.baidu.appsearch</item>
+        <item>com.qihoo.appstore</item>
+        <item>com.pp.assistant</item>
+        <item>com.android.browser</item>
+        <item>com.ijinshan.browser_fast</item>
+        <item>com.xiya.charging</item>
+        <item>android.lite.clean</item>
+        <item>com.xinhu.clean</item>
+        <item>com.yjqlds.clean</item>
+        <item>com.hellogeek.cleanking</item>
+        <item>com.iwanyue.cleanmaster</item>
+        <item>com.cheetah.cmcooler</item>
+        <item>com.oh.super.cleaner.cn</item>
+        <item>com.songheng.eastnews</item>
+        <item>com.xiya.economybattery</item>
+        <item>com.filemagic</item>
+        <item>com.duokan.freereader</item>
+        <item>com.smile.gifmaker</item>
+        <item>com.duokan.hybreader</item>
+        <item>com.baidu.input</item>
+        <item>com.xiaomi.installapktest</item>
+        <item>com.supercleaner.lite</item>
+        <item>com.qihoo360.mobilesafe</item>
+        <item>cn.com.open.mooc</item>
+        <item>com.tencent.mtt</item>
+        <item>com.ss.android.article.news</item>
+        <item>com.clean.phone.right.now</item>
+        <item>com.wandoujia.phoenix2</item>
+        <item>com.tencent.android.qqdownloader</item>
+        <item>com.tencent.qqpimsecure</item>
+        <item>mi.monitor.test.188asdb.8ddf.reject</item>
+        <item>cn.weli.sclean</item>
+        <item>com.baidu.searchbox</item>
+        <item>com.fx.sgreenbrowser</item>
+        <item>com.sogou.activity.src</item>
+        <item>com.xinhu.steward</item>
+        <item>com.shyz.toutiao</item>
+        <item>com.bmcc.ms.ui</item>
+        <item>com.ss.android.article.weather</item>
+        <item>com.tencent.weishi</item>
+        <item>com.coohua.xinwenzhuan</item>
+    </string-array>
+    <string-array name="config_canCustomNotificationAppIcon">
+        <item>com.miui.voicetrigger</item>
+        <item>com.android.phone</item>
+        <item>com.xiaomi.market</item>
+        <item>com.xiaomi.gamecenter</item>
+        <item>com.xiaomi.aicr</item>
+        <item>com.miui.securitycore</item>
+        <item>com.android.providers.downloads</item>
+        <item>com.android.settings</item>
+        <item>com.android.soundrecorder</item>
+        <item>com.android.incallui</item>
+        <item>com.android.bluetooth</item>
+        <item>com.android.nfc</item>
+        <item>com.xiaomi.bluetooth</item>
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.bugreport</item>
+        <item>com.miui.miservice</item>
+        <item>com.miui.accessibility</item>
+        <item>com.miui.systemAdSolution</item>
+        <item>android</item>
+        <item>com.miui.voiceassist</item>
+        <item>com.xiaomi.mirror</item>
+        <item>com.milink.service</item>
+        <item>com.android.systemui</item>
+        <item>com.xiaomi.xmsf</item>
+        <item>com.miui.personalassistant</item>
+        <item>miui.systemui.plugin</item>
+        <item>com.xiaomi.aicr</item>
+        <item>com.miui.phrase</item>
+        <item>com.miui.guardprovider</item>
+        <item>com.xiaomi.misettings</item>
+        <item>com.miui.backup</item>
+    </string-array>
+    <string-array name="config_canCustomNotificationBg">
+        <item>com.google.android.apps.maps</item>
+    </string-array>
+    <string-array name="config_canSendSubstituteNotificationPackages">
+        <item>com.xiaomi.xmsf</item>
+        <item>com.android.systemui</item>
+        <item>com.android.keyguard</item>
+        <item>com.android.phone</item>
+        <item>com.miui.systemAdSolution</item>
+        <item>com.miui.msa.global</item>
+        <item>com.miui.notification</item>
+        <item>android</item>
+    </string-array>
+    <string-array name="config_canShowBadgePackages">
+        <item>com.kddi.selfcare.client</item>
+        <item>com.apple.android.music</item>
+        <item>com.amazon.avod.thirdpartyclient</item>
+        <item>tv.danmaku.bili</item>
+        <item>sg.cocofun</item>
+        <item>org.thoughtcrime.securesms</item>
+        <item>edu.okstate.membership</item>
+        <item>com.zhihu.android</item>
+        <item>com.xunmeng.pinduoduo</item>
+        <item>com.ximalaya.ting.android</item>
+        <item>com.xiaomi.gamecenter</item>
+        <item>com.xiaomi.calendar</item>
+        <item>com.UCMobile</item>
+        <item>com.tencent.qqlive</item>
+        <item>com.tencent.mtt</item>
+        <item>com.taobao.taobao</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.ss.android.article.news</item>
+        <item>com.smile.gifmaker</item>
+        <item>com.sina.weibo</item>
+        <item>com.Qunar</item>
+        <item>com.qiyi.video</item>
+        <item>com.orange.phone.mea</item>
+        <item>com.orange.labs.dialler</item>
+        <item>com.orange.conecta.es</item>
+        <item>com.icq.mobile.client</item>
+        <item>com.google.android.apps.tachyon</item>
+        <item>com.funnypuri.client</item>
+        <item>com.eg.android.AlipayGphone</item>
+        <item>com.eastmoney.android.berlin</item>
+        <item>com.duolingo</item>
+        <item>com.baidu.searchbox</item>
+        <item>com.baidu.BaiduMap</item>
+        <item>com.autonavi.minimap</item>
+        <item>com.achievo.vipshop</item>
+        <item>cn.wps.moffice_eng</item>
+        <item>abbanza.bixpe.orange.dispositivos.android</item>
+        <item>com.android.nfc</item>
+        <item>com.android.emailhd</item>
+        <item>com.kddi.cs.app001</item>
+        <item>com.kddi.android.smartpass</item>
+        <item>jp.auone.wallet</item>
+        <item>com.kddi.pass.launcher</item>
+        <item>jp.wowma.app</item>
+        <item>com.kddi.android.newspass</item>
+        <item>com.kddi.android.aumail</item>
+        <item>com.facebook.katana</item>
+        <item>com.instagram.android</item>
+        <item>com.kddi.ar.satch.satchviewer</item>
+        <item>com.twitter.android</item>
+        <item>com.amazon.mShop.android.shopping</item>
+        <item>com.tobila.tobilaphone.mobile.android.au</item>
+        <item>com.kddi.android.videopass</item>
+        <item>com.kddi.android.lismobookstore</item>
+        <item>com.kddi.android.UtaPass</item>
+        <item>com.kddi.datacharge</item>
+        <item>com.kddi.android.gp.mieruka</item>
+        <item>com.netflix.mediaclient</item>
+        <item>jp.netstar.familysmile</item>
+        <item>com.kddi.android.au_wifi_connect2</item>
+        <item>com.kddi.android.mamoru</item>
+        <item>com.google.android.calendar</item>
+        <item>jp.softbank.mb.plusmessage</item>
+        <item>com.kddi.android.cmail</item>
+        <item>com.google.android.apps.messaging</item>
+        <item>com.google.android.talk</item>
+        <item>com.tencent.mm</item>
+        <item>com.tencent.qq</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.tim</item>
+        <item>com.xiaomi.channel</item>
+        <item>com.whatsapp</item>
+        <item>com.facebook.orca</item>
+        <item>com.bbm</item>
+        <item>jp.naver.line.android</item>
+        <item>com.bsb.hike</item>
+        <item>com.hike.chat.stickers</item>
+        <item>org.telegram.messenger</item>
+        <item>com.viber.voip</item>
+        <item>com.vkontakte.android</item>
+        <item>com.imo.android.imoim</item>
+        <item>com.snapchat.android</item>
+        <item>com.facebook.mlite</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.android.calendar</item>
+        <item>com.google.android.gm</item>
+        <item>com.android.email</item>
+        <item>com.microsoft.office.outlook</item>
+        <item>ru.mail.mailapp</item>
+        <item>com.yahoo.mobile.client.android.mail</item>
+        <item>com.tencent.androidqqmail</item>
+        <item>com.android.deskclock</item>
+        <item>com.xiaomi.youpin</item>
+        <item>com.ss.android.lark</item>
+        <item>cn.xuexi.android</item>
+        <item>com.turkcell.bip</item>
+    </string-array>
+    <string-array name="config_custom_notification_folding_whitelist">
+        <item>com.alibaba.android.rimet</item>
+        <item>com.ss.android.lark</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.netease.popo</item>
+        <item>com.jdee.gwork</item>
+        <item>com.yiqixie.kem</item>
+        <item>com.alibaba.android.rimet.aliding</item>
+        <item>com.tencent.weworkenterprise</item>
+        <item>com.tencent.weworklocal</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.alibaba.taurus</item>
+        <item>com.tencent.mm</item>
+    </string-array>
+    <string-array name="config_custom_notification_folding_whitelist_force">
+        <item>com.alibaba.android.rimet</item>
+        <item>com.ss.android.lark</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.tencent.mm</item>
+        <item>com.jdee.gwork</item>
+        <item>com.tencent.weworkenterprise</item>
+        <item>com.tencent.weworklocal</item>
+        <item>com.example.notificationstyle</item>
+    </string-array>
+    <string-array name="config_disableAutoGroupSummaryPackages">
+        <item>com.xiaomi.xmsf</item>
+        <item>com.android.systemui</item>
+        <item>com.miui.hybrid</item>
+        <item>com.miui.systemAdSolution</item>
+    </string-array>
+    <string-array name="config_discard_enqueue_and_expose_event_list">
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.ss.android.lark</item>
+        <item>com.tencent.wework</item>
+    </string-array>
+    <string-array name="config_extra_timeout_media_whitelist">
+        <item>com.kugou.android</item>
+        <item>com.miui.player</item>
+        <item>com.luna.music</item>
+    </string-array>
+    <string-array name="config_focus_notification_deleted_blacklist">
+        <item>com.android.soundrecorder</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.settings</item>
+        <item>com.android.incallui</item>
+        <item>com.android.server.telecom</item>
+        <item>com.miui.securitycenter</item>
+    </string-array>
+    <string-array name="config_forceAllowFloatPackages">
+        <item>com.xiaomi.bestphotos</item>
+    </string-array>
+    <string-array name="config_hidden_custom_actions_whitelist">
+        <item>com.netease.cloudmusic.lite</item>
+        <item>com.tencent.qqmusiclite</item>
+        <item>com.tencent.radio</item>
+        <item>com.apple.android.music</item>
+        <item>com.google.android.apps.youtube.music</item>
+        <item>com.spotify.music</item>
+    </string-array>
+    <string-array name="config_high_priority_notification_packages">
+        <item>com.aios.osbot|high_pri_</item>
+        <item>com.miui.voiceassist|high_pri_</item>
+    </string-array>
+    <string-array name="config_historicalFoldingPackages">
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.xiaomi.xmsf</item>
+        <item>com.miui.systemAdSolution</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.android.mms</item>
+    </string-array>
+    <string-array name="config_imStyleSpecialList">
+        <item>com.tencent.mm</item>
+    </string-array>
+    <string-array name="config_keyguardQuickAffordanceDefaults">
+        <item>bottom_start:</item>
+        <item>bottom_end:</item>
+    </string-array>
+    <string-array name="config_keyguardQuickAffordanceSlots">
+        <item>bottom_start:1</item>
+        <item>bottom_end:1</item>
+    </string-array>
+    <string-array name="config_mediaCustomActionScaleList">
+        <item>com.tencent.qqmusic</item>
+    </string-array>
+    <string-array name="config_media_whitelist">
+        <item>com.netease.cloudmusic</item>
+        <item>com.netease.cloudmusic.lite</item>
+        <item>com.tencent.qqmusic</item>
+        <item>com.tencent.qqmusiclite</item>
+        <item>cn.kuwo.player</item>
+        <item>cn.kuwo.kwmusichd</item>
+        <item>com.kugou.android.lite</item>
+        <item>cn.wenyu.bodian</item>
+        <item>cmccwm.mobilemusic</item>
+        <item>com.ximalaya.ting.android</item>
+        <item>com.ximalaya.ting.lite</item>
+        <item>com.ximalaya.ting.kid</item>
+        <item>com.ximalayaos.pad.tingkid</item>
+        <item>com.miui.fm</item>
+        <item>fm.qingting.qtradio</item>
+        <item>com.shinyv.cnr</item>
+        <item>com.tencent.radio</item>
+        <item>com.yibasan.lizhifm</item>
+        <item>app.podcast.cosmos</item>
+        <item>bubei.tingshu</item>
+    </string-array>
+    <string-array name="config_miniWindowActivityOptionsSpecialList">
+        <item>com.tencent.mobileqq</item>
+    </string-array>
+    <string-array name="config_miniWindowIntentFlagsSpecialList">
+        <item>com.tencent.tim</item>
+    </string-array>
+    <string-array name="config_not_support_block_focus_list">
+        <item>com.android.incallui</item>
+        <item>com.xiaomi.incallui</item>
+        <item>com.os.callservice</item>
+        <item>com.android.settings</item>
+        <item>com.miui.voiceassist</item>
+    </string-array>
+    <string-array name="config_pluginAllowlist">
+        <item>com.android.systemui</item>
+        <item>miui.systemui.plugin</item>
+        <item>com.miui.aod</item>
+    </string-array>
+    <string-array name="config_prioritizedPackages">
+        <item>android</item>
+        <item>com.android.systemui</item>
+        <item>com.android.mms</item>
+        <item>com.android.phone</item>
+        <item>com.miui.securitycenter</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.mm</item>
+        <item>com.miui.smarttravel</item>
+    </string-array>
+    <string-array name="config_quickSettingsAutoAdd">
+        <item>accessibility_display_inversion_enabled:inversion</item>
+        <item>wind_down_first_time_setup:custom(com.google.android.apps.wellbeing/.screen.ui.GrayscaleTileService)</item>
+        <item>focus_mode_first_time_setup:custom(com.google.android.apps.wellbeing/.focusmode.quicksettings.FocusModeTileService)</item>
+    </string-array>
+    <string-array name="config_safemode_notification_whitelist">
+        <item>updater_channel_id</item>
+        <item>updater_progress_channel_id</item>
+        <item>safemode_notification</item>
+    </string-array>
+    <string-array name="config_seekBarDisabledPackages">
+        <item>com.miui.fm</item>
+        <item>fm.qingting.qtradio</item>
+    </string-array>
+    <string-array name="config_sessionProtectionExemptPackages">
+        <item>com.xiaomi.mirror</item>
+        <item>com.xiaomi.aiasst.vision</item>
+        <item>com.milink.service</item>
+        <item>com.miui.guardprovider</item>
+    </string-array>
+    <string-array name="config_slideInteractionSpecialList">
+        <item>com.tencent.mm</item>
+    </string-array>
+    <string-array name="config_statusBarIcons">
+        <item>handle</item>
+        <item>network_speed</item>
+        <item>mute</item>
+        <item>micphone</item>
+        <item>headset</item>
+        <item>mikey</item>
+        <item>privacy_mode</item>
+        <item>nfc</item>
+        <item>gps</item>
+        <item>missed_call</item>
+        <item>managed_profile</item>
+        <item>second_space</item>
+        <item>ime</item>
+        <item>cast</item>
+        <item>location</item>
+        <item>stealth</item>
+        <item>tty</item>
+        <item>alarm_clock</item>
+        <item>vpn</item>
+        <item>ethernet</item>
+        <item>handle_battery</item>
+        <item>bluetooth</item>
+        <item>bluetooth_handsfree_battery</item>
+        <item>hotspot</item>
+        <item>sound_box_group</item>
+        <item>stereo</item>
+        <item>sound_box_screen</item>
+        <item>sound_box</item>
+        <item>wireless_headset</item>
+        <item>zen</item>
+        <item>volume</item>
+        <item>dist_compute</item>
+        <item>camera</item>
+        <item>glasses</item>
+        <item>car</item>
+        <item>tv</item>
+        <item>pc</item>
+        <item>pad</item>
+        <item>phone</item>
+        <item>hd</item>
+        <item>airplane</item>
+        <item>mobile</item>
+        <item>demo_mobile</item>
+        <item>no_sim</item>
+        <item>wifi</item>
+        <item>demo_wifi</item>
+    </string-array>
+    <string-array name="config_statusBarIconsToExclude">
+        <item>rotate</item>
+        <item>ime</item>
+    </string-array>
+    <string-array name="config_support_block_focus_global_list">
+        <item>com.android.deskclock</item>
+        <item>com.xiaomi.calendar</item>
+    </string-array>
+    <string-array name="config_support_block_media_focus_list">
+        <item>com.miui.player</item>
+        <item>com.netease.cloudmusic</item>
+        <item>com.luna.music</item>
+        <item>com.tencent.qqmusic</item>
+        <item>com.kugou.android.lite</item>
+        <item>cn.kuwo.player</item>
+        <item>com.kugou.android</item>
+        <item>com.xs.fm.lite</item>
+        <item>com.xs.fm</item>
+        <item>cn.wenyu.bodian</item>
+        <item>com.ximalaya.ting.android</item>
+        <item>com.miui.fm</item>
+        <item>com.apple.android.music</item>
+        <item>com.spotify.music</item>
+        <item>com.google.android.apps.youtube.music</item>
+        <item>app.podcast.cosmos</item>
+        <item>cn.missevan</item>
+        <item>io.dushu.fandengreader</item>
+        <item>com.shinyv.cnr</item>
+        <item>com.psyone.brainmusic</item>
+        <item>com.yibasan.lizhifm</item>
+        <item>com.tencent.weread</item>
+        <item>com.dragon.read</item>
+        <item>com.kmxs.reader</item>
+        <item>com.qidian.QDReader</item>
+        <item>com.eggflower.read</item>
+        <item>com.shuqi.controller</item>
+        <item>com.woodleaves.read</item>
+        <item>bubei.tingshu</item>
+        <item>com.zhihu.vip.android</item>
+        <item>com.ximalaya.ting.lite</item>
+        <item>com.jd.app.reader</item>
+        <item>com.yueyou.adreader</item>
+        <item>com.shazam.android</item>
+        <item>com.amazon.mp3</item>
+        <item>deezer.android.app</item>
+        <item>com.aspiro.tidal</item>
+        <item>com.tencent.ibg.joox</item>
+        <item>com.skysoft.kkbox.android</item>
+        <item>fm.jewishmusic.application</item>
+    </string-array>
+    <string-array name="config_support_block_signatures_focus_list">
+        <item>com.android.deskclock</item>
+        <item>com.android.soundrecorder</item>
+        <item>com.android.mms</item>
+        <item>com.xiaomi.smarthome</item>
+        <item>com.mipay.wallet</item>
+        <item>com.mi.health</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>miui.systemui.plugin</item>
+        <item>com.miui.securitycenter</item>
+        <item>android</item>
+        <item>com.xiaomi.gamecenter.sdk.service</item>
+        <item>com.xiaomi.payment</item>
+        <item>com.miui.mishare.connectivity</item>
+        <item>com.android.htmlviewer</item>
+        <item>com.xiaomi.mirror</item>
+        <item>com.milink.service</item>
+        <item>com.xiaomi.bluetooth</item>
+        <item>com.miui.audiomonitor</item>
+        <item>com.android.fileexplorer</item>
+        <item>com.xiaomi.finddevice</item>
+        <item>com.miui.tsmclient</item>
+        <item>com.miui.carlink</item>
+        <item>com.xiaomi.aon</item>
+        <item>com.xiaomi.market</item>
+        <item>com.miui.personalassistant</item>
+        <item>com.miui.guardprovider</item>
+        <item>com.xiaomi.account</item>
+    </string-array>
+    <string-array name="config_systemUIServiceComponentsPerUser">
+        <item>com.android.systemui.util.NotificationChannels</item>
+    </string-array>
+    <string-array name="customtile_hyperstatedesc_whitelist">
+        <item>com.miui.mishare.connectivity</item>
+    </string-array>
+    <string-array name="dynamic_island_top_activity_black_list">
+        <item>com.tencent.qqmusic/com.tencent.qqmusic.third.DispacherActivityForThird</item>
+        <item>com.miui.securitycenter/com.miui.permcenter.capsule.FlaresCapsuleOpenActivity</item>
+    </string-array>
+    <string-array name="entryvalues_font_size">
+        <item>0.85</item>
+        <item>1.0</item>
+        <item>1.15</item>
+        <item>1.30</item>
+        <item>1.50</item>
+        <item>1.80</item>
+        <item>2.0</item>
+    </string-array>
+    <string-array name="focus_notification_glass_params_full_aod">
+        <item>2.0</item>
+        <item>2.0</item>
+        <item>0.4</item>
+        <item>0.2</item>
+        <item>0.4</item>
+        <item>1.6</item>
+        <item>0.15</item>
+        <item>0.4</item>
+        <item>0.6</item>
+        <item>1.0</item>
+        <item>0.02</item>
+        <item>0.06</item>
+        <item>0.06</item>
+        <item>0.06</item>
+        <item>0.50</item>
+        <item>0.26</item>
+        <item>0.3</item>
+        <item>1.8</item>
+        <item>1.0</item>
+        <item>72.0</item>
+        <item>3.8</item>
+        <item>80.0</item>
+        <item>1000.0</item>
+        <item>1.0</item>
+        <item>0.8</item>
+        <item>-0.4</item>
+        <item>0.6</item>
+        <item>-0.8</item>
+        <item>1.6</item>
+        <item>1.2</item>
+        <item>0.8</item>
+        <item>1.15</item>
+        <item>3.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+    </string-array>
+    <string-array name="focus_notification_glass_params_normal">
+        <item>0.6</item>
+        <item>0.22</item>
+        <item>0.24</item>
+        <item>0.0</item>
+        <item>0.2</item>
+        <item>1.8</item>
+        <item>0.1</item>
+        <item>0.3</item>
+        <item>0.6</item>
+        <item>1.0</item>
+        <item>0.02</item>
+        <item>0.06</item>
+        <item>0.06</item>
+        <item>0.06</item>
+        <item>0.70</item>
+        <item>0.2</item>
+        <item>0.3</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>72.0</item>
+        <item>3.8</item>
+        <item>80.0</item>
+        <item>1200.0</item>
+        <item>1.4</item>
+        <item>1.2</item>
+        <item>-0.4</item>
+        <item>0.6</item>
+        <item>-0.8</item>
+        <item>1.3</item>
+        <item>0.9</item>
+        <item>1.4</item>
+        <item>1.15</item>
+        <item>3.0</item>
+        <item>4.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+    </string-array>
+    <string-array name="focus_notification_glass_params_on_keyguard">
+        <item>0.0</item>
+        <item>2.0</item>
+        <item>0.5</item>
+        <item>0.8</item>
+        <item>0.15</item>
+        <item>1.4</item>
+        <item>0.3</item>
+        <item>0.2</item>
+        <item>0.6</item>
+        <item>1.0</item>
+        <item>0.02</item>
+        <item>0.06</item>
+        <item>0.06</item>
+        <item>0.06</item>
+        <item>0.5</item>
+        <item>0.15</item>
+        <item>0.4</item>
+        <item>1.36</item>
+        <item>1.0</item>
+        <item>72.0</item>
+        <item>3.8</item>
+        <item>80.0</item>
+        <item>1000.0</item>
+        <item>1.4</item>
+        <item>0.8</item>
+        <item>-0.4</item>
+        <item>0.6</item>
+        <item>-0.8</item>
+        <item>1.6</item>
+        <item>1.2</item>
+        <item>0.8</item>
+        <item>1.15</item>
+        <item>3.0</item>
+        <item>3.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+    </string-array>
+    <string-array name="important_section_whitelist">
+        <item>com.tencent.mm</item>
+        <item>com.android.mms</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.android.phone</item>
+        <item>com.alibaba.android.rimet</item>
+        <item>com.tencent.wework</item>
+        <item>com.ss.android.lark</item>
+        <item>com.ss.android.lark.saxmsa667</item>
+        <item>com.sankuai.xmpp</item>
+        <item>com.tencent.tim</item>
+        <item>com.android.email</item>
+        <item>com.android.emailhd</item>
+        <item>com.netease.mail</item>
+        <item>com.google.android.gm</item>
+        <item>com.microsoft.office.outlook</item>
+        <item>com.yahoo.mobile.client.android.mail</item>
+        <item>com.alibaba.cloudmail</item>
+        <item>com.sina.mail.free</item>
+        <item>com.kingsoft.email</item>
+        <item>com.sohu.mail.client.cordova</item>
+        <item>com.exchange.android</item>
+        <item>com.netease.mobimail</item>
+    </string-array>
+    <string-array name="keep_screen_on_when_large_area_touch">
+        <item>com.android.incallui</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.qqlite</item>
+        <item>com.tencent.mm</item>
+        <item>com.android.deskclock</item>
+        <item>com.google.android.dialer</item>
+        <item>com.whatsapp</item>
+        <item>com.skype.raider</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.zing.zalo</item>
+    </string-array>
+    <string-array name="layout_animated_icon_customization">
+        <item>.primary:@sud_system_primary_light</item>
+    </string-array>
+    <string-array name="nav_bar_button_values">
+        <item>clipboard</item>
+        <item>key</item>
+        <item>menu_ime</item>
+        <item>space</item>
+    </string-array>
+    <string-array name="nav_bar_layouts_values">
+        <item>default</item>
+        <item>left;back,home,recent;right</item>
+        <item>left,back,home,recent,right;space;space</item>
+        <item>space;space;left,back,home,recent,right</item>
+    </string-array>
+    <string-array name="notification_glass_params_full_aod">
+        <item>0.9</item>
+        <item>0.7</item>
+        <item>0.4</item>
+        <item>0.2</item>
+        <item>0.34</item>
+        <item>1.2</item>
+        <item>0.0</item>
+        <item>0.4</item>
+        <item>0.6</item>
+        <item>1.0</item>
+        <item>0.02</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>0.10</item>
+        <item>0.26</item>
+        <item>0.3</item>
+        <item>1.8</item>
+        <item>1.0</item>
+        <item>72.0</item>
+        <item>3.8</item>
+        <item>80.0</item>
+        <item>1000.0</item>
+        <item>1.0</item>
+        <item>0.8</item>
+        <item>-0.4</item>
+        <item>0.6</item>
+        <item>-0.8</item>
+        <item>1.1</item>
+        <item>0.6</item>
+        <item>0.8</item>
+        <item>1.15</item>
+        <item>3.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+    </string-array>
+    <string-array name="notification_glass_params_normal">
+        <item>0.67</item>
+        <item>0.16</item>
+        <item>0.09</item>
+        <item>0.0</item>
+        <item>0.24</item>
+        <item>1.4</item>
+        <item>-0.02</item>
+        <item>0.30</item>
+        <item>0.6</item>
+        <item>1.0</item>
+        <item>0.03</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>0.10</item>
+        <item>0.2</item>
+        <item>0.3</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>72.0</item>
+        <item>3.8</item>
+        <item>80.0</item>
+        <item>800.0</item>
+        <item>1.2</item>
+        <item>1.0</item>
+        <item>-0.4</item>
+        <item>0.6</item>
+        <item>-0.8</item>
+        <item>1.4</item>
+        <item>0.7</item>
+        <item>0.8</item>
+        <item>1.15</item>
+        <item>4.0</item>
+        <item>2.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+    </string-array>
+    <string-array name="notification_glass_params_on_keyguard">
+        <item>0.0</item>
+        <item>2.0</item>
+        <item>0.3</item>
+        <item>0.4</item>
+        <item>0.15</item>
+        <item>1.4</item>
+        <item>0.08</item>
+        <item>0.2</item>
+        <item>0.6</item>
+        <item>1.0</item>
+        <item>0.03</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>1.0</item>
+        <item>0.15</item>
+        <item>0.15</item>
+        <item>0.4</item>
+        <item>1.2</item>
+        <item>1.0</item>
+        <item>72.0</item>
+        <item>3.8</item>
+        <item>80.0</item>
+        <item>1000.0</item>
+        <item>1.0</item>
+        <item>0.8</item>
+        <item>-0.4</item>
+        <item>0.6</item>
+        <item>-0.8</item>
+        <item>1.3</item>
+        <item>0.6</item>
+        <item>0.8</item>
+        <item>1.15</item>
+        <item>3.0</item>
+        <item>2.4</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+        <item>0.0</item>
+    </string-array>
+    <string-array name="pin_open_white_list">
+        <item>com.android.incallui</item>
+        <item>com.miui.voiceassist</item>
+    </string-array>
+    <string-array name="quick_settings_large_tiles_default_split">
+        <item>wifi</item>
+        <item>bt</item>
+        <item>cell</item>
+        <item>cast</item>
+        <item>dnd</item>
+        <item>wallet</item>
+    </string-array>
+    <string-array name="recent_show_white_list">
+        <item>com.tencent.mobileqq</item>
+    </string-array>
+    <string-array name="region_support_mihome">
+        <item>CN</item>
+        <item>IN</item>
+        <item>HK</item>
+        <item>TW</item>
+        <item>SG</item>
+        <item>US</item>
+        <item>TR</item>
+    </string-array>
+    <string-array name="services_always_show_magnification_settings">
+        <item>com.android.switchaccess.SwitchAccessService</item>
+        <item>com.google.android.apps.accessibility.voiceaccess.JustSpeakService</item>
+    </string-array>
+    <string-array name="system_alert_window_notification_whitelist">
+        <item>com.tencent.mm</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.miui.notes</item>
+        <item>com.android.thememanager</item>
+        <item>com.miui.mishare.connectivity</item>
+        <item>com.xiaomi.gamecenter.sdk.service</item>
+    </string-array>
+    <string-array name="system_foreground_notification_whitelist">
+        <item>com.xiaomi.aicr</item>
+        <item>com.miui.audiomonitor</item>
+        <item>com.xiaomi.mis</item>
+        <item>com.miui.voicetrigger</item>
+        <item>com.xiaomi.uatalive:mimonitor_bootload</item>
+        <item>com.jtom.userprobation</item>
+        <item>com.xiaomi.joyose</item>
+        <item>com.miui.home</item>
+        <item>com.mi.android.globallauncher</item>
+        <item>com.android.providers.contacts</item>
+        <item>com.android.updater</item>
+        <item>com.miui.gallery</item>
+        <item>com.mi.android.globalFileexplorer</item>
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.cloudappbackup</item>
+        <item>com.miui.fmradio</item>
+        <item>com.android.systemui</item>
+        <item>com.miui.contentextension</item>
+        <item>com.android.mms</item>
+        <item>com.miui.smsextra</item>
+        <item>com.miui.securitycore</item>
+        <item>com.miui.notification</item>
+        <item>com.mi.health</item>
+        <item>com.xiaomi.market:com.xiaomi.market_hide</item>
+        <item>com.xiaomi.mipicks</item>
+        <item>com.xiaomi.discover</item>
+        <item>com.miui.mishare.connectivity</item>
+        <item>com.qualcomm.wfd.service</item>
+        <item>com.miui.notes</item>
+        <item>com.miui.tsmclient</item>
+        <item>com.mi.android.globalminusscreen</item>
+        <item>com.mfashiongallery.emag</item>
+        <item>com.android.thememanager</item>
+        <item>com.android.mtp</item>
+        <item>com.miui.voiceassist:com.miui.voiceassistforeground</item>
+        <item>com.miui.misound</item>
+        <item>com.xiaomi.mirror</item>
+        <item>com.miui.personalassistant</item>
+        <item>com.xiaomi.miplay_client</item>
+        <item>com.miui.screenshot</item>
+        <item>com.xiaomi.mi_connect_service</item>
+        <item>com.miui.cleanmaster</item>
+        <item>com.miui.cleaner</item>
+        <item>com.xiaomi.simactivate.service</item>
+        <item>com.milink.service:hide_foreground</item>
+        <item>com.xiaomi.aiasst.vision:ai_toolbox_fs</item>
+        <item>com.quicinc.voice.activation</item>
+        <item>com.oray.sunlogin.service</item>
+        <item>com.magiear.handsfree.assistant</item>
+    </string-array>
+    <plurals name="notification_rules_from_items">
+        <item quantity="other">" from "&lt;annotation valueField="true"&gt;^1 +^2 more&lt;/annotation&gt;</item>
+        <item quantity="one">" from "&lt;annotation valueField="true"&gt;^1&lt;/annotation&gt;</item>
+    </plurals>
+    <plurals name="notification_rules_keyword_items">
+        <item quantity="other">" that contain "&lt;annotation valueField="true"&gt;“^1” +^2 more&lt;/annotation&gt;</item>
+        <item quantity="one">" that contain "&lt;annotation valueField="true"&gt;“^1”&lt;/annotation&gt;</item>
+    </plurals>
+    <string name="chinese_day_1">Mùng 1</string>
+    <string name="chinese_day_10">Mùng 10</string>
+    <string name="chinese_day_11">11</string>
+    <string name="chinese_day_12">12</string>
+    <string name="chinese_day_13">13</string>
+    <string name="chinese_day_14">14</string>
+    <string name="chinese_day_15">15</string>
+    <string name="chinese_day_16">16</string>
+    <string name="chinese_day_17">17</string>
+    <string name="chinese_day_18">18</string>
+    <string name="chinese_day_19">19</string>
+    <string name="chinese_day_2">Mùng 2</string>
+    <string name="chinese_day_20">20</string>
+    <string name="chinese_day_21">21</string>
+    <string name="chinese_day_22">22</string>
+    <string name="chinese_day_23">23</string>
+    <string name="chinese_day_24">24</string>
+    <string name="chinese_day_25">25</string>
+    <string name="chinese_day_26">26</string>
+    <string name="chinese_day_27">27</string>
+    <string name="chinese_day_28">28</string>
+    <string name="chinese_day_29">29</string>
+    <string name="chinese_day_3">Mùng 3</string>
+    <string name="chinese_day_30">30</string>
+    <string name="chinese_day_4">Mùng 4</string>
+    <string name="chinese_day_5">Mùng 5</string>
+    <string name="chinese_day_6">Mùng 6</string>
+    <string name="chinese_day_7">Mùng 7</string>
+    <string name="chinese_day_8">Mùng 8</string>
+    <string name="chinese_day_9">Mùng 9</string>
+    <string name="chinese_digit_eight">Tám</string>
+    <string name="chinese_digit_five">Năm</string>
+    <string name="chinese_digit_four">Bốn</string>
+    <string name="chinese_digit_nine">Chín</string>
+    <string name="chinese_digit_one">Một</string>
+    <string name="chinese_digit_seven">Bảy</string>
+    <string name="chinese_digit_six">Sáu</string>
+    <string name="chinese_digit_ten">Mười</string>
+    <string name="chinese_digit_three">Ba</string>
+    <string name="chinese_digit_two">Hai</string>
+    <string name="chinese_leap">Nhuận</string>
+    <string name="chinese_month">Tháng</string>
+    <string name="chinese_month_april">Tư</string>
+    <string name="chinese_month_august">Tám</string>
+    <string name="chinese_month_december">Chạp</string>
+    <string name="chinese_month_february">Hai</string>
+    <string name="chinese_month_january">Giêng</string>
+    <string name="chinese_month_july">Bảy</string>
+    <string name="chinese_month_june">Sáu</string>
+    <string name="chinese_month_march">Ba</string>
+    <string name="chinese_month_may">Năm</string>
+    <string name="chinese_month_november">Đông</string>
+    <string name="chinese_month_october">Mười</string>
+    <string name="chinese_month_september">Chín</string>
+    <string name="chinese_symbol_animals_chicken">Gà</string>
+    <string name="chinese_symbol_animals_cow">Trâu</string>
+    <string name="chinese_symbol_animals_dog">Chó</string>
+    <string name="chinese_symbol_animals_dragon">Rồng</string>
+    <string name="chinese_symbol_animals_horse">Ngựa</string>
+    <string name="chinese_symbol_animals_monkey">Khỉ</string>
+    <string name="chinese_symbol_animals_mouse">Chuột</string>
+    <string name="chinese_symbol_animals_pig">Lợn</string>
+    <string name="chinese_symbol_animals_rabbit">Thỏ</string>
+    <string name="chinese_symbol_animals_sheep">Dê</string>
+    <string name="chinese_symbol_animals_snake">Rắn</string>
+    <string name="chinese_symbol_animals_tiger">Hổ</string>
+    <string name="earthly_branches_chen">Thìn</string>
+    <string name="earthly_branches_chou">Sửu</string>
+    <string name="earthly_branches_hai">Hợi</string>
+    <string name="earthly_branches_mao">Mão</string>
+    <string name="earthly_branches_shen">Thân</string>
+    <string name="earthly_branches_si">Tỵ</string>
+    <string name="earthly_branches_wei">Mùi</string>
+    <string name="earthly_branches_wu">Ngọ</string>
+    <string name="earthly_branches_xu">Tuất</string>
+    <string name="earthly_branches_yin">Dần</string>
+    <string name="earthly_branches_you">Dậu</string>
+    <string name="earthly_branches_zi">Tý</string>
+    <string name="format_chs_day">Ngày %s</string>
+    <string name="format_chs_hour">%s giờ</string>
+    <string name="format_chs_minute">%s phút</string>
+    <string name="format_chs_month_day">Ngày %2$d tháng %1$d</string>
+    <string name="heavenly_stems_bing">Bính</string>
+    <string name="heavenly_stems_ding">Đinh</string>
+    <string name="heavenly_stems_geng">Canh</string>
+    <string name="heavenly_stems_gui">Quý</string>
+    <string name="heavenly_stems_ji">Kỷ</string>
+    <string name="heavenly_stems_jia">Giáp</string>
+    <string name="heavenly_stems_ren">Nhâm</string>
+    <string name="heavenly_stems_wu">Mậu</string>
+    <string name="heavenly_stems_xin">Tân</string>
+    <string name="heavenly_stems_yi">Ất</string>
+    <string name="lunar_chinese_holiday_101">Tết Nguyên Đán</string>
+    <string name="lunar_chinese_holiday_115">Tết Nguyên Tiêu</string>
+    <string name="lunar_chinese_holiday_1208">Lạp Bát</string>
+    <string name="lunar_chinese_holiday_202">Tết Long Thọ</string>
+    <string name="lunar_chinese_holiday_505">Tết Đoan Ngọ</string>
+    <string name="lunar_chinese_holiday_707">Lễ Thất Tịch</string>
+    <string name="lunar_chinese_holiday_715">Lễ Vu Lan</string>
+    <string name="lunar_chinese_holiday_815">Tết Trung Thu</string>
+    <string name="lunar_chinese_holiday_909">Tết Trùng Cửu</string>
+    <string name="miui_aesthetics_a_data_format">d/M EEEa</string>
+    <string name="miui_allinone_date_format_date_only">25 tháng 8, Thứ Sáu</string>
+    <string name="miui_allinone_sample_aqi">27 Thứ Năm|AQI 150</string>
+    <string name="miui_allinone_sample_date_and_lunar">16 tháng 5 Thứ Sáu, mùng 9 tháng 7 Âm lịch</string>
+    <string name="miui_allinone_sample_feelings">27 Thứ Năm|Cảm giác nhiệt độ 26°</string>
+    <string name="miui_allinone_sample_humidity">27 Thứ Năm|Độ ẩm 35%</string>
+    <string name="miui_allinone_sample_lunar_only">Năm Kỷ Hợi, mùng 2 tháng 10 Âm lịch</string>
+    <string name="miui_allinone_sample_stand">27 Thứ Năm|5/12 lần</string>
+    <string name="miui_allinone_sample_steps">27 Thứ Năm|6315/9000 bước</string>
+    <string name="miui_allinone_sample_sunset">27 Thứ Năm|Hoàng hôn 18:07</string>
+    <string name="miui_allinone_sample_uvi">27 Thứ Năm|UVI 11 Rất cao</string>
+    <string name="miui_allinone_sample_weather">27 Thứ Năm|26° Có mây chuyển nắng</string>
+    <string name="miui_allinone_sample_wind">27 Thứ Năm|Gió Đông Nam cấp 5</string>
+    <string name="miui_eastern_art_b_data_view_format">d/M</string>
+    <string name="miui_lock_solar_term_autumn_begins">Lập thu</string>
+    <string name="miui_lock_solar_term_autumn_equinox">Thu phân</string>
+    <string name="miui_lock_solar_term_clear_and_bright">Thanh minh</string>
+    <string name="miui_lock_solar_term_cold_dews">Hàn lộ</string>
+    <string name="miui_lock_solar_term_grain_buds">Tiểu mãn</string>
+    <string name="miui_lock_solar_term_grain_in_ear">Mang Chủng</string>
+    <string name="miui_lock_solar_term_grain_rain">Cốc Vũ</string>
+    <string name="miui_lock_solar_term_great_cold">Đại Hàn</string>
+    <string name="miui_lock_solar_term_great_heat">Đại Thử</string>
+    <string name="miui_lock_solar_term_heavy_snow">Đại Tuyết</string>
+    <string name="miui_lock_solar_term_hoar_frost_falls">Sương Giáng</string>
+    <string name="miui_lock_solar_term_insects_awaken">Kinh Trập</string>
+    <string name="miui_lock_solar_term_light_snow">Tiểu Tuyết</string>
+    <string name="miui_lock_solar_term_slight_cold">Tiểu Hàn</string>
+    <string name="miui_lock_solar_term_slight_heat">Tiểu Thử</string>
+    <string name="miui_lock_solar_term_spring_begins">Lập Xuân</string>
+    <string name="miui_lock_solar_term_stopping_the_heat">Xử Thử</string>
+    <string name="miui_lock_solar_term_summer_begins">Lập Hạ</string>
+    <string name="miui_lock_solar_term_summer_solstice">Hạ Chí</string>
+    <string name="miui_lock_solar_term_the_rains">Vũ Thủy</string>
+    <string name="miui_lock_solar_term_vernal_equinox">Xuân Phân</string>
+    <string name="miui_lock_solar_term_white_dews">Bạch Lộ</string>
+    <string name="miui_lock_solar_term_winter_begins">Lập Đông</string>
+    <string name="miui_lock_solar_term_winter_solstice">Đông Chí</string>
+    <string name="solar_chinese_holiday_1001">Quốc Khánh</string>
+    <string name="solar_chinese_holiday_101">Tết Dương lịch</string>
+    <string name="solar_chinese_holiday_1031">Đêm Halloween</string>
+    <string name="solar_chinese_holiday_110">Ngày Cảnh sát</string>
+    <string name="solar_chinese_holiday_1213">Ngày Tưởng niệm Quốc gia</string>
+    <string name="solar_chinese_holiday_1224">Đêm Giáng sinh</string>
+    <string name="solar_chinese_holiday_1225">Giáng sinh</string>
+    <string name="solar_chinese_holiday_214">Lễ Tình nhân</string>
+    <string name="solar_chinese_holiday_308">Quốc tế Phụ nữ</string>
+    <string name="solar_chinese_holiday_312">Ngày Trồng cây</string>
+    <string name="solar_chinese_holiday_315">Ngày Quyền của người tiêu dùng</string>
+    <string name="solar_chinese_holiday_401">Cá tháng Tư</string>
+    <string name="solar_chinese_holiday_501">Quốc tế Lao động</string>
+    <string name="solar_chinese_holiday_504">Ngày Thanh niên</string>
+    <string name="solar_chinese_holiday_512">Ngày Điều dưỡng</string>
+    <string name="solar_chinese_holiday_601">Quốc tế Thiếu nhi</string>
+    <string name="solar_chinese_holiday_701">Ngày thành lập Đảng</string>
+    <string name="solar_chinese_holiday_707">Sự kiện 7 tháng 7</string>
+    <string name="solar_chinese_holiday_801">Ngày thành lập Quân đội</string>
+    <string name="solar_chinese_holiday_903">Ngày chiến thắng chiến tranh chống Nhật</string>
+    <string name="solar_chinese_holiday_910">Ngày Nhà giáo</string>
+    <string name="solar_chinese_holiday_918">Ngày 18 tháng 9</string>
+</resources>

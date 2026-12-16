@@ -1,0 +1,662 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="DeviceNameOfCustomThemeByHwid">
+        <item>yuechu</item>
+    </string-array>
+    <string-array name="PreCustomThemeConfig">
+        <item>hwid</item>
+        <item>themeID</item>
+    </string-array>
+    <string-array name="ai_pet_device">
+        <item>bixi</item>
+    </string-array>
+    <string-array name="ai_record_device">
+        <item>haotian</item>
+        <item>dada</item>
+        <item>muyu</item>
+        <item>uke</item>
+        <item>rothko</item>
+        <item>duchamp</item>
+        <item>ruyi</item>
+        <item>goku</item>
+        <item>aurora</item>
+        <item>shennong</item>
+        <item>shennong_t</item>
+        <item>houji</item>
+        <item>manet</item>
+        <item>vermeer</item>
+        <item>sheng</item>
+        <item>onyx</item>
+        <item>rodin</item>
+        <item>xuanyuan</item>
+        <item>zorn</item>
+        <item>miro</item>
+        <item>dijun</item>
+        <item>jinghu</item>
+        <item>chenfeng</item>
+        <item>peridot</item>
+        <item>corot</item>
+        <item>ishtar</item>
+        <item>nuwa</item>
+        <item>fuxi</item>
+        <item>socrates</item>
+        <item>babylon</item>
+        <item>violin</item>
+        <item>bixi</item>
+        <item>luming</item>
+        <item>klimt</item>
+        <item>dali</item>
+        <item>goya</item>
+        <item>turner</item>
+        <item>nezha</item>
+        <item>popsicle</item>
+        <item>pudding</item>
+        <item>piano</item>
+        <item>pandora</item>
+        <item>yupei</item>
+        <item>annibale</item>
+        <item>myron</item>
+        <item>dash</item>
+        <item>klee</item>
+        <item>pecan</item>
+        <item>pixiu</item>
+        <item>prague</item>
+        <item>yili</item>
+        <item>warhol</item>
+        <item>chagall</item>
+        <item>byron</item>
+        <item>lhasa</item>
+        <item>warsaw</item>
+        <item>athens</item>
+        <item>songyuan</item>
+        <item>madrid</item>
+        <item>hongkong</item>
+        <item>shuntian</item>
+        <item>yingtian</item>
+        <item>venice</item>
+        <item>denver</item>
+        <item>canberra</item>
+    </string-array>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="app_ignore_exported">
+        <item>com.tencent.mm</item>
+        <item>com.eg.android.AlipayGphone</item>
+    </string-array>
+    <string-array name="default_colors">
+        <item>\#ff0000</item>
+        <item>\#ff7f00</item>
+        <item>\#ffff00</item>
+        <item>\#800080</item>
+        <item>\#0000ff</item>
+        <item>\#00ff00</item>
+    </string-array>
+    <string-array name="disable_package_replacement">
+        <item>disable package name</item>
+    </string-array>
+    <string-array name="kg_glass_filters">
+        <item>Original</item>
+        <item>Blur</item>
+        <item>Reeded</item>
+        <item>Ribbed</item>
+        <item>Prism</item>
+        <item>Grooves</item>
+        <item>Waves</item>
+        <item>Squares</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="set_wallpaper_loop_interval_values">
+        <item>900000</item>
+        <item>3600000</item>
+        <item>86400000</item>
+    </string-array>
+    <string-array name="set_wallpaper_loop_order_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="system_cta_runtime_perm">
+        <item>android.permission.READ_PHONE_STATE</item>
+        <item>android.permission-group.STORAGE</item>
+    </string-array>
+    <string-array name="system_cta_runtime_perm_non_phone_state">
+        <item>android.permission-group.STORAGE</item>
+    </string-array>
+    <string-array name="system_cta_runtime_perm_phone_state_and_install_app">
+        <item>android.permission-group.STORAGE</item>
+        <item>com.android.permission.GET_INSTALLED_APPS</item>
+    </string-array>
+    <plurals name="a_hour_ago">
+        <item quantity="other">1 hour ago</item>
+    </plurals>
+    <plurals name="ai_generate_progress">
+        <item quantity="other">This will take about %s seconds.</item>
+    </plurals>
+    <plurals name="ai_wallpaper_input_characters">
+        <item quantity="other">Enter %1$d–%2$d characters</item>
+        <item quantity="one">Enter %1$d–%2$d character</item>
+    </plurals>
+    <plurals name="anonymous_resource_count_aod">
+        <item quantity="other">%1$d AOD themes</item>
+        <item quantity="one">%1$d AOD theme</item>
+    </plurals>
+    <plurals name="anonymous_resource_count_font">
+        <item quantity="other">%1$d fonts</item>
+        <item quantity="one">%1$d font</item>
+    </plurals>
+    <plurals name="anonymous_resource_count_icon">
+        <item quantity="other">%1$d icons</item>
+        <item quantity="one">%1$d icon</item>
+    </plurals>
+    <plurals name="anonymous_resource_count_theme">
+        <item quantity="other">%1$d themes</item>
+        <item quantity="one">%1$d theme</item>
+    </plurals>
+    <plurals name="anonymous_resource_count_title">
+        <item quantity="other">Add %1$d items</item>
+        <item quantity="one">Add %1$d item</item>
+    </plurals>
+    <plurals name="anonymous_resource_link_success_message">
+        <item quantity="other">Added %1$d items to your account. View added items in your orders.</item>
+        <item quantity="one">Added %1$d item to your account. View added items in your orders.</item>
+    </plurals>
+    <plurals name="anonymous_resource_login_message">
+        <item quantity="other">"You can only download %1$d free items if you aren't signed in (wallpapers and ringtones excluded). Sign in to download items without restrictions."</item>
+        <item quantity="one">"You can only download %1$d free item if you aren't signed in (wallpapers and ringtones excluded). Sign in to download items without restrictions."</item>
+    </plurals>
+    <plurals name="anonymous_resource_view">
+        <item quantity="other">"%1$d items aren't added to your account"</item>
+        <item quantity="one">"%1$d item isn't added to your account"</item>
+    </plurals>
+    <plurals name="aod_batch_has_update_text">
+        <item quantity="other">Updates for %1$d themes are available</item>
+        <item quantity="one">An update for %1$d theme is available</item>
+    </plurals>
+    <plurals name="aod_batch_updating_text">
+        <item quantity="other">Updating %1$d themes</item>
+        <item quantity="one">Updating %1$d theme</item>
+    </plurals>
+    <plurals name="audio_duration_minutes_format">
+        <item quantity="other">%1$d mins</item>
+        <item quantity="one">%1$d min</item>
+    </plurals>
+    <plurals name="audio_duration_seconds_format">
+        <item quantity="other">%1$d secs</item>
+        <item quantity="one">%1$d sec</item>
+    </plurals>
+    <plurals name="author_follow">
+        <item quantity="other">%d following</item>
+        <item quantity="one">%d following</item>
+    </plurals>
+    <plurals name="days_example">
+        <item quantity="other">%d days</item>
+        <item quantity="one">%d day</item>
+    </plurals>
+    <plurals name="de_author_fans_amount">
+        <item quantity="other">%1$d fans</item>
+        <item quantity="one">%1$d fan</item>
+    </plurals>
+    <plurals name="de_author_theme_amount">
+        <item quantity="other">%1$d items</item>
+        <item quantity="one">%1$d item</item>
+    </plurals>
+    <plurals name="de_icon_count">
+        <item quantity="other">%1$d icons</item>
+        <item quantity="one">%1$d icon</item>
+    </plurals>
+    <plurals name="de_more_comment">
+        <item quantity="other">%1$d more comments</item>
+        <item quantity="one">%1$d more comment</item>
+    </plurals>
+    <plurals name="detail_reward_few_times">
+        <item quantity="other">%s rewards</item>
+        <item quantity="one">%s reward</item>
+    </plurals>
+    <plurals name="detail_reward_times">
+        <item quantity="other">%s rewards</item>
+        <item quantity="one">%s reward</item>
+    </plurals>
+    <plurals name="detail_update_time_hour">
+        <item quantity="other">%d hours ago</item>
+        <item quantity="one">%d hour ago</item>
+    </plurals>
+    <plurals name="detail_update_time_minute">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">%d minute ago</item>
+    </plurals>
+    <plurals name="group_photo_select_bg_title">
+        <item quantity="other">Select %1$d backgrounds %2$s</item>
+        <item quantity="one">Select %1$d background %2$s</item>
+    </plurals>
+    <plurals name="group_photo_select_person_title">
+        <item quantity="other">Select %1$d subjects %2$s</item>
+        <item quantity="one">Select %1$d subject %2$s</item>
+    </plurals>
+    <plurals name="guide_used_number">
+        <item quantity="other">Applied on %1$d devices</item>
+        <item quantity="one">Applied on %1$d device</item>
+    </plurals>
+    <plurals name="half_hour_ago">
+        <item quantity="other">Half an hour ago</item>
+    </plurals>
+    <plurals name="hours_example">
+        <item quantity="other">%d hrs</item>
+        <item quantity="one">%d hr</item>
+    </plurals>
+    <plurals name="icon_batch_has_update_text">
+        <item quantity="other">Updates for %1$d icons are available</item>
+        <item quantity="one">Updates for %1$d icon are available</item>
+    </plurals>
+    <plurals name="icon_batch_updating_text">
+        <item quantity="other">Updating %1$d icons…</item>
+        <item quantity="one">Updating %1$d icon…</item>
+    </plurals>
+    <plurals name="in_a_hour">
+        <item quantity="other">In 1 hour</item>
+    </plurals>
+    <plurals name="in_half_hour">
+        <item quantity="other">In half an hour</item>
+    </plurals>
+    <plurals name="in_less_than_one_minute">
+        <item quantity="other">Immediately</item>
+    </plurals>
+    <plurals name="in_num_minutes">
+        <item quantity="other">in %d minutes</item>
+        <item quantity="one">in 1 minute</item>
+    </plurals>
+    <plurals name="large_icon_batch_has_update_text">
+        <item quantity="other">An update is available for %1$d Super icons</item>
+        <item quantity="one">An update is available for %1$d Super icon</item>
+    </plurals>
+    <plurals name="large_icon_batch_updating_text">
+        <item quantity="other">Updating %1$d Super icons</item>
+        <item quantity="one">Updating %1$d Super icon</item>
+    </plurals>
+    <plurals name="less_than_one_minute_ago">
+        <item quantity="other">Just now</item>
+    </plurals>
+    <plurals name="lockscreen_magazine_system_subscribe">
+        <item quantity="other">%1$s wallpapers</item>
+        <item quantity="one">%1$s wallpaper</item>
+    </plurals>
+    <plurals name="minutes_example">
+        <item quantity="other">%d mins</item>
+        <item quantity="one">%d min</item>
+    </plurals>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="num_minutes_ago">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">1 minute ago</item>
+    </plurals>
+    <plurals name="pay_mibi">
+        <item quantity="other">Pay %1$s Mi Coins</item>
+        <item quantity="one">Pay %1$s Mi Coin</item>
+    </plurals>
+    <plurals name="rear_ai_app_pic_count_limit_toast">
+        <item quantity="other">Select up to %d images</item>
+        <item quantity="one">Select up to %d image</item>
+    </plurals>
+    <plurals name="rear_ai_companion_generate_too_frequent_toast">
+        <item quantity="other">Too many attempts. Try again in %1$d minutes.</item>
+        <item quantity="one">Too many attempts. Try again in %1$d minute.</item>
+    </plurals>
+    <plurals name="rear_screen_ai_app_added_count">
+        <item quantity="other">%d apps</item>
+        <item quantity="one">%d app</item>
+    </plurals>
+    <plurals name="rear_screen_batch_has_update_text">
+        <item quantity="other">Updates available for %1$d rear display items</item>
+        <item quantity="one">Update available for %1$d rear display item</item>
+    </plurals>
+    <plurals name="rear_screen_batch_updating_text">
+        <item quantity="other">Updating %1$d rear display items</item>
+        <item quantity="one">Updating %1$d rear display item</item>
+    </plurals>
+    <plurals name="rear_screen_delete_confirm_credits_message">
+        <item quantity="other">"%d Xiaomi Hyper XiaoAi points have been used and won't be refunded if you delete this."</item>
+        <item quantity="one">"%d Xiaomi Hyper XiaoAi point has been used and won't be refunded if you delete this."</item>
+    </plurals>
+    <plurals name="rear_screen_free_count">
+        <item quantity="other">You can still generate %d times</item>
+        <item quantity="one">You can still generate %d time</item>
+    </plurals>
+    <plurals name="rear_screen_generate_cost_super_ai_credits">
+        <item quantity="other">This will cost %d Xiaomi Hyper XiaoAi points.</item>
+        <item quantity="one">This will cost %d Xiaomi Hyper XiaoAi point.</item>
+    </plurals>
+    <plurals name="rear_screen_generate_cost_super_ai_credits_message">
+        <item quantity="other">This will cost %d Xiaomi Hyper XiaoAi points.</item>
+        <item quantity="one">This will cost %d Xiaomi Hyper XiaoAi point.</item>
+    </plurals>
+    <plurals name="rear_screen_stop_generate_credits_message">
+        <item quantity="other">"%d Xiaomi Hyper XiaoAi points have been used and won't be refunded if you stop this."</item>
+        <item quantity="one">"%d Xiaomi Hyper XiaoAi point has been used and won't be refunded if you stop this."</item>
+    </plurals>
+    <plurals name="rear_screen_total_count">
+        <item quantity="other">%d times total</item>
+        <item quantity="one">%d time total</item>
+    </plurals>
+    <plurals name="rear_signature_max_text_size">
+        <item quantity="other">Enter up to %1$d characters</item>
+        <item quantity="one">Enter up to %1$d character</item>
+    </plurals>
+    <plurals name="rear_signature_min_text_size">
+        <item quantity="other">Enter at least %1$d characters</item>
+        <item quantity="one">Enter at least %1$d character</item>
+    </plurals>
+    <plurals name="resource_comment_score_count">
+        <item quantity="other">%d comments</item>
+        <item quantity="one">%d comment</item>
+    </plurals>
+    <plurals name="resource_download_notification_title_many">
+        <item quantity="other">Downloaded %1$d items successfully</item>
+        <item quantity="one">Downloaded %1$d item successfully</item>
+    </plurals>
+    <plurals name="resource_mibi_per_set">
+        <item quantity="other">%1$s Mi Coins each</item>
+        <item quantity="one">%1$s Mi Coin each</item>
+    </plurals>
+    <plurals name="resource_rating">
+        <item quantity="other">%1$.1f points</item>
+        <item quantity="one">%1$.1f point</item>
+    </plurals>
+    <plurals name="resource_trial_days">
+        <item quantity="other">" (trial: %1$d days)"</item>
+        <item quantity="one">" (trial: %1$d day)"</item>
+    </plurals>
+    <plurals name="resource_trial_hours">
+        <item quantity="other">" (trial: %1$d hrs)"</item>
+        <item quantity="one">" (trial: %1$d hr)"</item>
+    </plurals>
+    <plurals name="resource_trial_minutes">
+        <item quantity="other">" (trial: %1$d mins)"</item>
+        <item quantity="one">" (trial: %1$d min)"</item>
+    </plurals>
+    <plurals name="ringtone_nums">
+        <item quantity="other">%1$s ringtones</item>
+        <item quantity="one">%1$s ringtone</item>
+    </plurals>
+    <plurals name="theme_batch_has_update_text">
+        <item quantity="other">Updates available for %1$d themes.</item>
+        <item quantity="one">Update available for %1$d theme.</item>
+    </plurals>
+    <plurals name="theme_update_local_resource_notifaction">
+        <item quantity="other">Updates available for %1$d themes</item>
+        <item quantity="one">Update available for %1$d theme</item>
+    </plurals>
+    <plurals name="trial_countdown_notification_tip">
+        <item quantity="other">"You'll be able to try \"%2$s\" for free in %1$d hours"</item>
+        <item quantity="one">"You'll be able to try \"%2$s\" for free in %1$d hour"</item>
+    </plurals>
+    <plurals name="try_3_day">
+        <item quantity="other">3-day free trial (%1$d items left for today)</item>
+        <item quantity="one">3-day free trial (%1$d item left for today)</item>
+    </plurals>
+    <plurals name="wallpaper_quantity">
+        <item quantity="other">%1$d images</item>
+        <item quantity="one">%1$d image</item>
+    </plurals>
+    <plurals name="wallpaper_staggered_item_text">
+        <item quantity="other">%1$s | %2$d images</item>
+        <item quantity="one">%1$s | %2$d image</item>
+    </plurals>
+    <string name="about_securitycenter_icp">Mã số ICP: Kinh ICP chuẩn 10046444-51A &gt;</string>
+    <string name="ad_download_number_text_unit_hundred_million">%1$s trăm triệu</string>
+    <string name="ad_download_number_text_unit_ten_thousand">%1$s vạn</string>
+    <string name="ad_sub_textview_ad">Quảng cáo</string>
+    <string name="ad_sub_textview_introduction">Giới thiệu</string>
+    <string name="ad_sub_textview_permission">Quyền</string>
+    <string name="ad_sub_textview_privacy">Quyền riêng tư</string>
+    <string name="ad_sub_textview_version_with_colon">Phiên bản:</string>
+    <string name="ad_tag_text_1">Phổ biến</string>
+    <string name="ad_tag_text_2">Thời trang</string>
+    <string name="ai_recorded_name1">Thuật toán mô hình lớn tạo video Xiaomi-1</string>
+    <string name="ai_recorded_name_video">Xiaomi HyperVision</string>
+    <string name="ai_recorded_number1">Số 网信算备110108916280901240061</string>
+    <string name="chinese_day_1">Mùng 1</string>
+    <string name="chinese_day_10">Mùng 10</string>
+    <string name="chinese_day_11">11</string>
+    <string name="chinese_day_12">12</string>
+    <string name="chinese_day_13">13</string>
+    <string name="chinese_day_14">14</string>
+    <string name="chinese_day_15">15</string>
+    <string name="chinese_day_16">16</string>
+    <string name="chinese_day_17">17</string>
+    <string name="chinese_day_18">18</string>
+    <string name="chinese_day_19">19</string>
+    <string name="chinese_day_2">Mùng 2</string>
+    <string name="chinese_day_20">20</string>
+    <string name="chinese_day_21">21</string>
+    <string name="chinese_day_22">22</string>
+    <string name="chinese_day_23">23</string>
+    <string name="chinese_day_24">24</string>
+    <string name="chinese_day_25">25</string>
+    <string name="chinese_day_26">26</string>
+    <string name="chinese_day_27">27</string>
+    <string name="chinese_day_28">28</string>
+    <string name="chinese_day_29">29</string>
+    <string name="chinese_day_3">Mùng 3</string>
+    <string name="chinese_day_30">30</string>
+    <string name="chinese_day_4">Mùng 4</string>
+    <string name="chinese_day_5">Mùng 5</string>
+    <string name="chinese_day_6">Mùng 6</string>
+    <string name="chinese_day_7">Mùng 7</string>
+    <string name="chinese_day_8">Mùng 8</string>
+    <string name="chinese_day_9">Mùng 9</string>
+    <string name="chinese_day_elementary">Mùng</string>
+    <string name="chinese_digit_eight">Tám</string>
+    <string name="chinese_digit_five">Năm</string>
+    <string name="chinese_digit_four">Bốn</string>
+    <string name="chinese_digit_nine">Chín</string>
+    <string name="chinese_digit_one">Một</string>
+    <string name="chinese_digit_seven">Bảy</string>
+    <string name="chinese_digit_six">Sáu</string>
+    <string name="chinese_digit_ten">Mười</string>
+    <string name="chinese_digit_three">Ba</string>
+    <string name="chinese_digit_two">Hai</string>
+    <string name="chinese_leap">Nhuận</string>
+    <string name="chinese_month">Tháng</string>
+    <string name="chinese_month_april">Tháng 4</string>
+    <string name="chinese_month_august">Tháng 8</string>
+    <string name="chinese_month_december">Tháng Chạp</string>
+    <string name="chinese_month_february">Tháng 2</string>
+    <string name="chinese_month_january">Tháng Giêng</string>
+    <string name="chinese_month_july">Tháng 7</string>
+    <string name="chinese_month_june">Tháng 6</string>
+    <string name="chinese_month_march">Tháng 3</string>
+    <string name="chinese_month_may">Tháng 5</string>
+    <string name="chinese_month_november">Tháng 11</string>
+    <string name="chinese_month_october">Tháng 10</string>
+    <string name="chinese_month_september">Tháng 9</string>
+    <string name="chinese_symbol_animals_chicken">Gà</string>
+    <string name="chinese_symbol_animals_cow">Trâu</string>
+    <string name="chinese_symbol_animals_dog">Chó</string>
+    <string name="chinese_symbol_animals_dragon">Rồng</string>
+    <string name="chinese_symbol_animals_horse">Ngựa</string>
+    <string name="chinese_symbol_animals_monkey">Khỉ</string>
+    <string name="chinese_symbol_animals_mouse">Chuột</string>
+    <string name="chinese_symbol_animals_pig">Lợn</string>
+    <string name="chinese_symbol_animals_rabbit">Mèo</string>
+    <string name="chinese_symbol_animals_sheep">Dê</string>
+    <string name="chinese_symbol_animals_snake">Rắn</string>
+    <string name="chinese_symbol_animals_tiger">Hổ</string>
+    <string name="de_order">Thứ %1$d</string>
+    <string name="earthly_branches_chen">Thìn</string>
+    <string name="earthly_branches_chou">Sửu</string>
+    <string name="earthly_branches_hai">Hợi</string>
+    <string name="earthly_branches_mao">Mão</string>
+    <string name="earthly_branches_shen">Thân</string>
+    <string name="earthly_branches_si">Tỵ</string>
+    <string name="earthly_branches_wei">Mùi</string>
+    <string name="earthly_branches_wu">Ngọ</string>
+    <string name="earthly_branches_xu">Tuất</string>
+    <string name="earthly_branches_yin">Dần</string>
+    <string name="earthly_branches_you">Dậu</string>
+    <string name="earthly_branches_zi">Tý</string>
+    <string name="format_chs_day">%s ngày</string>
+    <string name="format_chs_hour">%s giờ</string>
+    <string name="format_chs_minute">%s phút</string>
+    <string name="format_chs_month_day">Ngày %2$d tháng %1$d</string>
+    <string name="format_lunar_calendar_month_day">Tháng %s ngày %s</string>
+    <string name="guide_to_widget">Thêm cửa hàng widget mới, nhấn vào đây để xem</string>
+    <string name="heavenly_stems_bing">Bính</string>
+    <string name="heavenly_stems_ding">Đinh</string>
+    <string name="heavenly_stems_geng">Canh</string>
+    <string name="heavenly_stems_gui">Quý</string>
+    <string name="heavenly_stems_ji">Kỷ</string>
+    <string name="heavenly_stems_jia">Giáp</string>
+    <string name="heavenly_stems_ren">Nhâm</string>
+    <string name="heavenly_stems_wu">Mậu</string>
+    <string name="heavenly_stems_xin">Tân</string>
+    <string name="heavenly_stems_yi">Ất</string>
+    <string name="lunar_chinese_holiday_101">Tết Nguyên Đán</string>
+    <string name="lunar_chinese_holiday_115">Tết Nguyên Tiêu</string>
+    <string name="lunar_chinese_holiday_1208">Lạp Bát</string>
+    <string name="lunar_chinese_holiday_202">Tết Long Thức</string>
+    <string name="lunar_chinese_holiday_505">Tết Đoan Ngọ</string>
+    <string name="lunar_chinese_holiday_707">Lễ Thất Tịch</string>
+    <string name="lunar_chinese_holiday_715">Lễ Vu Lan</string>
+    <string name="lunar_chinese_holiday_815">Tết Trung Thu</string>
+    <string name="lunar_chinese_holiday_909">Tết Trùng Cửu</string>
+    <string name="miui_aesthetics_a_data_format">Ngày d tháng M EEE a</string>
+    <string name="miui_allinone_date_format_date_only">Thứ Sáu, 25 tháng 8</string>
+    <string name="miui_allinone_sample_aqi">Thứ Năm 27|AQI 150</string>
+    <string name="miui_allinone_sample_date_and_lunar">Thứ Sáu, 16/5, Mùng 9 tháng 7 âm lịch</string>
+    <string name="miui_allinone_sample_feelings">Thứ Năm 27|Cảm giác nhiệt 26°</string>
+    <string name="miui_allinone_sample_humidity">Thứ Năm 27|Độ ẩm 35%</string>
+    <string name="miui_allinone_sample_lunar_only">Năm Kỷ Hợi, mùng 2 tháng 10</string>
+    <string name="miui_allinone_sample_stand">Thứ Năm 27|5/12 lần</string>
+    <string name="miui_allinone_sample_steps">Thứ Năm 27|6315/9000 bước</string>
+    <string name="miui_allinone_sample_sunset">Thứ Năm 27|Hoàng hôn 18:07</string>
+    <string name="miui_allinone_sample_uvi">Thứ Năm 27|UVI 11 Rất mạnh</string>
+    <string name="miui_allinone_sample_weather">Thứ Năm 27|26° Nhiều mây chuyển nắng</string>
+    <string name="miui_allinone_sample_wind">Thứ Năm 27|Gió Đông Nam cấp 5</string>
+    <string name="miui_eastern_art_b_data_view_format">Ngày d tháng M</string>
+    <string name="miui_lock_solar_term_autumn_begins">Lập thu</string>
+    <string name="miui_lock_solar_term_autumn_equinox">Thu phân</string>
+    <string name="miui_lock_solar_term_clear_and_bright">Thanh minh</string>
+    <string name="miui_lock_solar_term_cold_dews">Hàn lộ</string>
+    <string name="miui_lock_solar_term_grain_buds">Tiểu mãn</string>
+    <string name="miui_lock_solar_term_grain_in_ear">Mang chủng</string>
+    <string name="miui_lock_solar_term_grain_rain">Cốc vũ</string>
+    <string name="miui_lock_solar_term_great_cold">Đại hàn</string>
+    <string name="miui_lock_solar_term_great_heat">Đại thử</string>
+    <string name="miui_lock_solar_term_heavy_snow">Đại tuyết</string>
+    <string name="miui_lock_solar_term_hoar_frost_falls">Sương giáng</string>
+    <string name="miui_lock_solar_term_insects_awaken">Kinh trập</string>
+    <string name="miui_lock_solar_term_light_snow">Tiểu tuyết</string>
+    <string name="miui_lock_solar_term_slight_cold">Tiểu hàn</string>
+    <string name="miui_lock_solar_term_slight_heat">Tiểu thử</string>
+    <string name="miui_lock_solar_term_spring_begins">Lập xuân</string>
+    <string name="miui_lock_solar_term_stopping_the_heat">Xử thử</string>
+    <string name="miui_lock_solar_term_summer_begins">Lập hạ</string>
+    <string name="miui_lock_solar_term_summer_solstice">Hạ chí</string>
+    <string name="miui_lock_solar_term_the_rains">Vũ thủy</string>
+    <string name="miui_lock_solar_term_vernal_equinox">Xuân phân</string>
+    <string name="miui_lock_solar_term_white_dews">Bạch lộ</string>
+    <string name="miui_lock_solar_term_winter_begins">Lập đông</string>
+    <string name="miui_lock_solar_term_winter_solstice">Đông chí</string>
+    <string name="personalize_aod_title_alternative">Màn hình luôn bật</string>
+    <string name="recommend_bottom_tips">Đã đến cuối trang</string>
+    <string name="share_share_suffix">\@Xiaomi Themes</string>
+    <string name="solar_chinese_holiday_1001">Quốc khánh</string>
+    <string name="solar_chinese_holiday_101">Tết Dương lịch</string>
+    <string name="solar_chinese_holiday_1031">Đêm Halloween</string>
+    <string name="solar_chinese_holiday_110">Ngày Cảnh sát</string>
+    <string name="solar_chinese_holiday_1213">Ngày tưởng niệm quốc gia</string>
+    <string name="solar_chinese_holiday_1224">Đêm Giáng sinh</string>
+    <string name="solar_chinese_holiday_1225">Giáng sinh</string>
+    <string name="solar_chinese_holiday_214">Lễ Tình Nhân</string>
+    <string name="solar_chinese_holiday_308">Quốc tế Phụ nữ</string>
+    <string name="solar_chinese_holiday_312">Ngày Trồng cây</string>
+    <string name="solar_chinese_holiday_315">Ngày Quyền của người tiêu dùng</string>
+    <string name="solar_chinese_holiday_401">Ngày Cá tháng Tư</string>
+    <string name="solar_chinese_holiday_501">Quốc tế Lao động</string>
+    <string name="solar_chinese_holiday_504">Ngày Thanh niên</string>
+    <string name="solar_chinese_holiday_512">Ngày Quốc tế Điều dưỡng</string>
+    <string name="solar_chinese_holiday_601">Quốc tế Thiếu nhi</string>
+    <string name="solar_chinese_holiday_701">Ngày thành lập Đảng</string>
+    <string name="solar_chinese_holiday_707">Sự kiện 7 tháng 7</string>
+    <string name="solar_chinese_holiday_801">Ngày thành lập Quân đội</string>
+    <string name="solar_chinese_holiday_903">Ngày chiến thắng kháng chiến</string>
+    <string name="solar_chinese_holiday_910">Ngày Nhà giáo</string>
+    <string name="solar_chinese_holiday_918">Sự kiện 18 tháng 9</string>
+    <string name="ten_thousand_unit">vạn</string>
+    <string name="theme_detail_widget_title">Tiện ích</string>
+    <string name="time_data_talkback">Ngày %3$s tháng %2$s năm %1$s</string>
+    <string name="vip_level_dialog_positive">Đã hiểu</string>
+</resources>

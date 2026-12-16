@@ -1,0 +1,514 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="alphabet_table">
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="alphabet_table_with_starred">
+        <item>!</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+        <item>Q</item>
+        <item>R</item>
+        <item>S</item>
+        <item>T</item>
+        <item>U</item>
+        <item>V</item>
+        <item>W</item>
+        <item>X</item>
+        <item>Y</item>
+        <item>Z</item>
+        <item>\#</item>
+    </string-array>
+    <string-array name="auxiliay_instruction_settings_summary">
+        <item>Hiển thị số</item>
+        <item>Tiếp tục hiển thị số</item>
+        <item>Ẩn số</item>
+    </string-array>
+    <string-array name="auxiliay_instruction_settings_title">
+        <item>Hiển thị số (một lần)</item>
+        <item>Tiếp tục hiển thị số</item>
+        <item>Ẩn số</item>
+    </string-array>
+    <string-array name="basic_navigation_settings_summary">
+        <item>Ứng dụng gần đây, mở ứng dụng gần đây</item>
+        <item>Về màn hình chính, quay lại màn hình chính</item>
+        <item>Quay lại</item>
+        <item>Mở trung tâm điều khiển, vuốt xuống trung tâm điều khiển</item>
+        <item>Mở trung tâm thông báo, vuốt xuống trung tâm thông báo</item>
+        <item>Mở &lt;应用名称&gt;</item>
+        <item>Chọn &lt;标签&gt;</item>
+        <item>Tôi có thể nói gì</item>
+        <item>Xem tất cả lệnh</item>
+        <item>Tạm dừng điều khiển giọng nói, đặt điều khiển giọng nói ở chế độ ngủ</item>
+        <item>Đánh thức điều khiển giọng nói, bật điều khiển giọng nói, bắt đầu điều khiển giọng nói</item>
+        <item>Thoát điều khiển giọng nói, dừng điều khiển giọng nói</item>
+        <item>Cuộn xuống cuối</item>
+        <item>Cuộn lên đầu</item>
+        <item>Chụp màn hình</item>
+    </string-array>
+    <string-array name="basic_navigation_settings_title">
+        <item>Ứng dụng gần đây</item>
+        <item>Về màn hình chính</item>
+        <item>Quay lại</item>
+        <item>Mở trung tâm điều khiển</item>
+        <item>Mở trung tâm thông báo</item>
+        <item>Mở &lt;应用&gt; (chỉ có hiệu lực trên màn hình chính)</item>
+        <item>Chọn &lt;标签&gt;</item>
+        <item>Xem lệnh khả dụng</item>
+        <item>Xem tất cả lệnh</item>
+        <item>Đặt điều khiển giọng nói ở chế độ ngủ</item>
+        <item>Đánh thức điều khiển giọng nói</item>
+        <item>Thoát điều khiển giọng nói</item>
+        <item>Cuộn xuống cuối (trang)</item>
+        <item>Cuộn lên đầu (trang)</item>
+        <item>Chụp màn hình</item>
+    </string-array>
+    <string-array name="equipment_operation_settings_summary">
+        <item>Tăng âm lượng, nhấn phím tăng âm lượng</item>
+        <item>Giảm âm lượng, nhấn phím giảm âm lượng</item>
+        <item>Nhấn giữ nút nguồn</item>
+        <item>Khóa màn hình</item>
+    </string-array>
+    <string-array name="equipment_operation_settings_title">
+        <item>Nhấn phím tăng âm lượng</item>
+        <item>Nhấn phím giảm âm lượng</item>
+        <item>Nhấn giữ phím nguồn</item>
+        <item>Khóa màn hình</item>
+    </string-array>
+    <string-array name="gesture_simulation_settings_summary">
+        <item>Vuốt lên, vuốt lên trên</item>
+        <item>Vuốt xuống, vuốt xuống dưới</item>
+        <item>Vuốt sang trái, vuốt qua trái</item>
+        <item>Vuốt sang phải, vuốt qua phải</item>
+        <item>Phóng to, cử chỉ phóng to, chụm mở hai ngón tay</item>
+        <item>Thu nhỏ, cử chỉ thu nhỏ, chụm lại hai ngón tay</item>
+        <item>Chạm, nhấn một lần</item>
+        <item>Chạm đúp, nhấn hai lần</item>
+        <item>Nhấn giữ, đè</item>
+    </string-array>
+    <string-array name="gesture_simulation_settings_title">
+        <item>Vuốt lên</item>
+        <item>Vuốt xuống</item>
+        <item>Vuốt sang trái</item>
+        <item>Vuốt sang phải</item>
+        <item>Chụm mở hai ngón tay</item>
+        <item>Chụm lại hai ngón tay</item>
+        <item>Chạm</item>
+        <item>Chạm đúp</item>
+        <item>Nhấn giữ</item>
+    </string-array>
+    <string-array name="multi_floating_package_allow_list">
+        <item>com.miui.securitycenter</item>
+        <item>com.miui.weather2</item>
+        <item>com.android.calendar</item>
+        <item>com.android.contacts</item>
+        <item>com.android.mms</item>
+        <item>com.miui.notes</item>
+        <item>com.android.settings</item>
+        <item>com.miui.gallery</item>
+        <item>com.miui.cloudservice</item>
+        <item>com.android.deskclock</item>
+        <item>com.android.phone</item>
+        <item>com.miui.yellowpage</item>
+        <item>com.xiaomi.aiasst.service</item>
+        <item>com.xiaomi.bluetooth</item>
+    </string-array>
+    <string-array name="quit_time">
+        <item>Sau 1 phút không thao tác</item>
+        <item>Sau 3 phút không thao tác</item>
+        <item>Sau 5 phút không thao tác</item>
+        <item>Không bao giờ</item>
+    </string-array>
+    <string-array name="quit_time_values">
+        <item>1</item>
+        <item>3</item>
+        <item>5</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="sound_key">
+        <item>KnockDoor</item>
+        <item>SmokeAlarm</item>
+        <item>BabyCry</item>
+        <item>Water</item>
+        <item>Cat</item>
+        <item>Dog</item>
+        <item>SirenAlarm</item>
+        <item>DoorBell</item>
+        <item>FireAlarm</item>
+        <item>Shout</item>
+        <item>Glass</item>
+        <item>Horn</item>
+        <item>Boiling</item>
+        <item>Cough</item>
+    </string-array>
+    <string-array name="sound_source_entries">
+        <item>Mic</item>
+        <item>System sounds</item>
+    </string-array>
+    <string-array name="sound_source_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="text_control_settings_summary">
+        <item>&lt;Văn bản nhập bằng giọng nói&gt;</item>
+        <item>Xuống dòng</item>
+        <item>Xóa</item>
+        <item>Xóa &lt;số lượng&gt; ký tự</item>
+        <item>Xóa &lt;số lượng&gt; dòng</item>
+        <item>Di chuyển con trỏ lên trước</item>
+        <item>Di chuyển con trỏ lên trước &lt;số lượng&gt;</item>
+        <item>Di chuyển con trỏ về sau</item>
+        <item>Di chuyển con trỏ về sau &lt;số lượng&gt;</item>
+        <item>Di chuyển con trỏ đến cuối</item>
+        <item>Di chuyển con trỏ về đầu</item>
+        <item>Chọn</item>
+    </string-array>
+    <string-array name="text_control_settings_title">
+        <item>&lt;Văn bản nhập bằng giọng nói&gt;</item>
+        <item>Xuống dòng</item>
+        <item>Xóa</item>
+        <item>Xóa &lt;字数&gt; ký tự</item>
+        <item>Xóa &lt;行数&gt; dòng</item>
+        <item>Di chuyển con trỏ về trước</item>
+        <item>Di chuyển con trỏ về trước &lt;个数&gt;</item>
+        <item>Di chuyển con trỏ về sau</item>
+        <item>Di chuyển con trỏ về sau &lt;个数&gt;</item>
+        <item>Di chuyển con trỏ đến cuối</item>
+        <item>Di chuyển con trỏ về đầu</item>
+        <item>Chọn</item>
+    </string-array>
+    <string-array name="tts_vendor_entries">
+        <item>Melissa</item>
+        <item>Matt</item>
+        <item>Molly</item>
+        <item>Mia</item>
+    </string-array>
+    <string-array name="tts_vendor_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <plurals name="miuix_indexer_selected">
+        <item quantity="other">Selected %1$d items</item>
+        <item quantity="one">Selected %1$d item</item>
+    </plurals>
+    <plurals name="select_nums">
+        <item quantity="other">%1$s sounds</item>
+        <item quantity="one">%1$s sound</item>
+    </plurals>
+    <plurals name="title_select_nums">
+        <item quantity="other">Selected %1$s items</item>
+        <item quantity="one">Selected %1$s item</item>
+    </plurals>
+    <string name="activate_voice_access_action">Kích hoạt điều khiển bằng giọng nói</string>
+    <string name="activate_voice_access_action_one">Đánh thức điều khiển bằng giọng nói</string>
+    <string name="activate_voice_access_action_three">Bắt đầu điều khiển bằng giọng nói</string>
+    <string name="activate_voice_access_action_two">Bật điều khiển bằng giọng nói</string>
+    <string name="auto_quit">Tự động thoát</string>
+    <string name="auxiliary_instruction_title">Lệnh bổ trợ</string>
+    <string name="back_message">Quay lại</string>
+    <string name="back_utterance">Quay lại; Trở về</string>
+    <string name="basic_navigation_title">Điều hướng cơ bản</string>
+    <string name="bluetooth_off_utterance">Tắt Bluetooth</string>
+    <string name="bluetooth_on_utterance">Bật Bluetooth</string>
+    <string name="btn_next">Tiếp theo</string>
+    <string name="btn_ok_new">Học hướng dẫn (%1$d)</string>
+    <string name="btn_skip_new">Sử dụng luôn</string>
+    <string name="button_height_text">Nút hành động chính, thường dùng cho xác nhận, hoàn tất và các thao tác khác</string>
+    <string name="cancel_performing_message">Dừng nhận diện giọng nói</string>
+    <string name="cancel_utterance">Dừng</string>
+    <string name="chinese_day_1">Mùng 1</string>
+    <string name="chinese_day_10">Mùng 10</string>
+    <string name="chinese_day_11">11</string>
+    <string name="chinese_day_12">12</string>
+    <string name="chinese_day_13">13</string>
+    <string name="chinese_day_14">14</string>
+    <string name="chinese_day_15">15</string>
+    <string name="chinese_day_16">16</string>
+    <string name="chinese_day_17">17</string>
+    <string name="chinese_day_18">18</string>
+    <string name="chinese_day_19">19</string>
+    <string name="chinese_day_2">Mùng 2</string>
+    <string name="chinese_day_20">20</string>
+    <string name="chinese_day_21">Hai mốt</string>
+    <string name="chinese_day_22">Hai hai</string>
+    <string name="chinese_day_23">Hai ba</string>
+    <string name="chinese_day_24">Hai tư</string>
+    <string name="chinese_day_25">Hai lăm</string>
+    <string name="chinese_day_26">Hai sáu</string>
+    <string name="chinese_day_27">Hai bảy</string>
+    <string name="chinese_day_28">Hai tám</string>
+    <string name="chinese_day_29">Hai chín</string>
+    <string name="chinese_day_3">Mùng ba</string>
+    <string name="chinese_day_30">Ba mươi</string>
+    <string name="chinese_day_4">Mùng bốn</string>
+    <string name="chinese_day_5">Mùng năm</string>
+    <string name="chinese_day_6">Mùng sáu</string>
+    <string name="chinese_day_7">Mùng bảy</string>
+    <string name="chinese_day_8">Mùng tám</string>
+    <string name="chinese_day_9">Mùng chín</string>
+    <string name="chinese_day_elementary">Mùng</string>
+    <string name="chinese_digit_eight">Tám</string>
+    <string name="chinese_digit_five">Năm</string>
+    <string name="chinese_digit_four">Bốn</string>
+    <string name="chinese_digit_nine">Chín</string>
+    <string name="chinese_digit_one">Một</string>
+    <string name="chinese_digit_seven">Bảy</string>
+    <string name="chinese_digit_six">Sáu</string>
+    <string name="chinese_digit_ten">Mười</string>
+    <string name="chinese_digit_three">Ba</string>
+    <string name="chinese_digit_two">Hai</string>
+    <string name="chinese_leap">Nhuận</string>
+    <string name="chinese_month">Tháng</string>
+    <string name="chinese_month_april">Tư</string>
+    <string name="chinese_month_august">Tám</string>
+    <string name="chinese_month_december">Chạp</string>
+    <string name="chinese_month_february">Hai</string>
+    <string name="chinese_month_january">Giêng</string>
+    <string name="chinese_month_july">Bảy</string>
+    <string name="chinese_month_june">Sáu</string>
+    <string name="chinese_month_march">Ba</string>
+    <string name="chinese_month_may">Năm</string>
+    <string name="chinese_month_november">Mười một</string>
+    <string name="chinese_month_october">Tháng Mười</string>
+    <string name="chinese_month_september">Tháng Chín</string>
+    <string name="chinese_symbol_animals_chicken">Gà</string>
+    <string name="chinese_symbol_animals_cow">Trâu</string>
+    <string name="chinese_symbol_animals_dog">Chó</string>
+    <string name="chinese_symbol_animals_dragon">Rồng</string>
+    <string name="chinese_symbol_animals_horse">Ngựa</string>
+    <string name="chinese_symbol_animals_monkey">Khỉ</string>
+    <string name="chinese_symbol_animals_mouse">Chuột</string>
+    <string name="chinese_symbol_animals_pig">Lợn</string>
+    <string name="chinese_symbol_animals_rabbit">Thỏ</string>
+    <string name="chinese_symbol_animals_sheep">Dê</string>
+    <string name="chinese_symbol_animals_snake">Rắn</string>
+    <string name="chinese_symbol_animals_tiger">Hổ</string>
+    <string name="click_center_keywords">Nhấn;Bấm;Chạm</string>
+    <string name="click_general_keywords">Nhấn;Số;Chọn;Bấm;Chạm</string>
+    <string name="click_general_utterance">Nhấn</string>
+    <string name="close_performing_message">Tắt điều khiển bằng giọng nói</string>
+    <string name="close_utterance">Tắt điều khiển bằng giọng nói;Thoát điều khiển bằng giọng nói;Kết thúc điều khiển bằng giọng nói;Tắt giọng nói</string>
+    <string name="control_center_message">Trung tâm điều khiển</string>
+    <string name="control_center_utterance">Trung tâm điều khiển;Mở trung tâm điều khiển;Vuốt xuống trung tâm điều khiển;Vuốt xuống</string>
+    <string name="current_command_utterance">Tôi có thể nói gì;Xem trợ giúp</string>
+    <string name="current_window_command_new">Lệnh hiệu lực trên trang hiện tại</string>
+    <string name="cursor_back">Di chuyển con trỏ về sau</string>
+    <string name="cursor_back_num">Di chuyển về sau %1$s con trỏ</string>
+    <string name="cursor_end">Di chuyển con trỏ về cuối</string>
+    <string name="cursor_forward">Di chuyển con trỏ về trước</string>
+    <string name="cursor_forward_num">Di chuyển về trước %1$s con trỏ</string>
+    <string name="cursor_home">Di chuyển con trỏ về đầu</string>
+    <string name="delete_prev_line_failed_message">Xóa %1$s dòng trước thất bại</string>
+    <string name="delete_prev_line_performing_message">Xóa %1$s dòng trước</string>
+    <string name="delete_prev_sent_failed_message">Xóa tất cả thất bại</string>
+    <string name="delete_prev_sent_performing_message">Xóa tất cả</string>
+    <string name="delete_prev_word_failed_message">Xóa %1$s ký tự trước thất bại</string>
+    <string name="delete_prev_word_performing_message">Xóa %1$s ký tự trước</string>
+    <string name="delete_prev_word_utterance">Xóa %1$s ký tự</string>
+    <string name="double_click">Nhấn đúp</string>
+    <string name="double_click_utterance">Nhấn đúp;Nhấn hai lần</string>
+    <string name="down_scroll_message">Vuốt xuống</string>
+    <string name="earthly_branches_chen">Thìn</string>
+    <string name="earthly_branches_chou">Sửu</string>
+    <string name="earthly_branches_hai">Hợi</string>
+    <string name="earthly_branches_mao">Mão</string>
+    <string name="earthly_branches_shen">Thân</string>
+    <string name="earthly_branches_si">Tỵ</string>
+    <string name="earthly_branches_wei">Mùi</string>
+    <string name="earthly_branches_wu">Ngọ</string>
+    <string name="earthly_branches_xu">Tuất</string>
+    <string name="earthly_branches_yin">Dần</string>
+    <string name="earthly_branches_you">Dậu</string>
+    <string name="earthly_branches_zi">Tý</string>
+    <string name="equipment_operation_title">Thao tác thiết bị</string>
+    <string name="finish_tutorial_btn_text">Hoàn thành</string>
+    <string name="finish_tutorial_text">Đã hoàn thành hướng dẫn học tập</string>
+    <string name="finish_tutorial_text_all_instruction">Xem tất cả lệnh hợp lệ</string>
+    <string name="finish_tutorial_text_summary">"Trong quá trình sử dụng, bạn có thể nói “Thoát điều khiển giọng nói” để thoát.\nỞ chế độ điều khiển giọng nói, chỉ hỗ trợ các gợi ý giọng nói chuyên dụng."</string>
+    <string name="fuzzy_matching_summary">Tăng khả năng nhận diện ngôn ngữ tự nhiên, nâng cao hiệu quả khớp lệnh</string>
+    <string name="fuzzy_matching_title">Khớp mờ lệnh</string>
+    <string name="gesture_simulation_title">Mô phỏng cử chỉ</string>
+    <string name="guide_click_number">Thao tác hỗ trợ (%1$d/%2$d)</string>
+    <string name="guide_go_home">Lệnh hệ thống (%1$d/%2$d)</string>
+    <string name="guide_open_settings">Mở ứng dụng (%1$d/%2$d)</string>
+    <string name="guide_scroll">Thao tác cử chỉ (%1$d/%2$d)</string>
+    <string name="guide_show_number">Thao tác hỗ trợ (%1$d/%2$d)</string>
+    <string name="guide_title_new">Sử dụng tính năng điều khiển bằng giọng nói, không cần chạm vào màn hình, bạn có thể thao tác điện thoại bằng giọng nói. Hãy cùng tìm hiểu cách sử dụng điều khiển bằng giọng nói qua hướng dẫn ngắn gọn sau đây.</string>
+    <string name="heavenly_stems_bing">Bính</string>
+    <string name="heavenly_stems_ding">Đinh</string>
+    <string name="heavenly_stems_geng">Canh</string>
+    <string name="heavenly_stems_gui">Quý</string>
+    <string name="heavenly_stems_ji">Kỷ</string>
+    <string name="heavenly_stems_jia">Giáp</string>
+    <string name="heavenly_stems_ren">Nhâm</string>
+    <string name="heavenly_stems_wu">Mậu</string>
+    <string name="heavenly_stems_xin">Tân</string>
+    <string name="heavenly_stems_yi">Ất</string>
+    <string name="hide_keyboard_utterance">Ẩn bàn phím</string>
+    <string name="home_message">Màn hình chính</string>
+    <string name="home_utterance">Màn hình chính</string>
+    <string name="input_text_view_failed_message">Không thể nhập văn bản</string>
+    <string name="input_text_view_performing_message">Nhập văn bản</string>
+    <string name="input_text_view_utterance">Nhập</string>
+    <string name="key_delete">Xóa</string>
+    <string name="key_new_line">Xuống dòng</string>
+    <string name="left_scroll_message">Vuốt sang trái</string>
+    <string name="list_all_commands_utterance">Tất cả lệnh</string>
+    <string name="list_commands_failed_message">Hiển thị lệnh thất bại</string>
+    <string name="lock_screen">Màn hình khóa</string>
+    <string name="lock_screen_utterance">Màn hình khóa;Khóa màn hình</string>
+    <string name="long_click_general_utterance">Nhấn giữ;Chạm giữ</string>
+    <string name="long_click_performing_message">Nhấn giữ</string>
+    <string name="long_touch_message">Nhấn giữ</string>
+    <string name="long_touch_utterance">Nhấn giữ;Chạm giữ</string>
+    <string name="lunar_chinese_holiday_101">Tết Nguyên Đán</string>
+    <string name="lunar_chinese_holiday_115">Tết Nguyên Tiêu</string>
+    <string name="lunar_chinese_holiday_1208">Lễ Lạp Bát</string>
+    <string name="lunar_chinese_holiday_202">Tết Long Đầu</string>
+    <string name="lunar_chinese_holiday_505">Tết Đoan Ngọ</string>
+    <string name="lunar_chinese_holiday_707">Lễ Thất Tịch</string>
+    <string name="lunar_chinese_holiday_715">Lễ Trung Nguyên</string>
+    <string name="lunar_chinese_holiday_815">Tết Trung Thu</string>
+    <string name="lunar_chinese_holiday_909">Tết Trùng Dương</string>
+    <string name="more_settings_title">Cài đặt bổ sung</string>
+    <string name="notifications_performing_message">Trung tâm thông báo</string>
+    <string name="notifications_utterance">Trung tâm thông báo</string>
+    <string name="open_service_new">Bật điều khiển giọng nói</string>
+    <string name="other_settngs">Cài đặt khác</string>
+    <string name="pause_voice_access_action">Tạm dừng điều khiển giọng nói;Ngủ điều khiển giọng nói</string>
+    <string name="pause_voice_access_action_utterance">Tạm dừng điều khiển giọng nói</string>
+    <string name="pinch">Thu nhỏ;Cử chỉ thu nhỏ;Chụm hai ngón tay</string>
+    <string name="pinch_name">Chụm tay</string>
+    <string name="power_menu_utterance">Nguồn;Nhấn giữ nút nguồn</string>
+    <string name="quick_settings_performing_message">Cài đặt nhanh</string>
+    <string name="quick_settings_utterance">Cài đặt nhanh</string>
+    <string name="quit_control">Thoát điều khiển</string>
+    <string name="reboot_commands">Khởi động lại thiết bị</string>
+    <string name="recents_performing_message">Gần đây</string>
+    <string name="recents_utterance">Gần đây</string>
+    <string name="reopen_voice_access_action">Đã khôi phục điều khiển giọng nói</string>
+    <string name="repeat">Lặp lại %1$s lần</string>
+    <string name="restart_tutorial_btn_text">Học lại</string>
+    <string name="right_scroll_message">Vuốt sang phải</string>
+    <string name="scroll_backward_node_text">Có thể trượt nút về phía sau</string>
+    <string name="scroll_forward_node_text">Có thể trượt nút về phía trước</string>
+    <string name="scroll_left_down_general_utterance">Vuốt xuống bên trái; Trượt xuống bên trái; Vuốt xuống bên trái màn hình; Trượt xuống bên trái màn hình</string>
+    <string name="scroll_left_up_general_utterance">Vuốt lên bên trái; Trượt lên bên trái; Vuốt lên bên trái màn hình; Trượt lên bên trái màn hình</string>
+    <string name="scroll_right_down_general_utterance">Vuốt xuống bên phải; Trượt xuống bên phải; Vuốt xuống bên phải màn hình; Trượt xuống bên phải màn hình</string>
+    <string name="scroll_right_up_general_utterance">Vuốt lên bên phải; Trượt lên bên phải; Vuốt lên bên phải màn hình; Trượt lên bên phải màn hình</string>
+    <string name="scroll_view_backward_general_utterance">Vuốt sang phải</string>
+    <string name="scroll_view_bottom_general_utterance">Cuộn xuống dưới cùng</string>
+    <string name="scroll_view_down_general_utterance">Vuốt lên; Trượt lên</string>
+    <string name="scroll_view_forward_general_utterance">Vuốt sang trái</string>
+    <string name="scroll_view_left_general_utterance">Vuốt sang phải; Vuốt phải</string>
+    <string name="scroll_view_right_general_utterance">Vuốt sang trái; Vuốt trái</string>
+    <string name="scroll_view_top_general_utterance">Cuộn lên trên cùng</string>
+    <string name="scroll_view_up_general_utterance">Vuốt xuống; Trượt xuống</string>
+    <string name="select_all">Đã chọn</string>
+    <string name="show_keyboard_utterance">Hiển thị bàn phím</string>
+    <string name="show_numbers_always">Hiển thị liên tục số</string>
+    <string name="show_overlay_always_utterance">Hiển thị liên tục số</string>
+    <string name="show_view_actions_performing_message">Hiển thị lệnh của %1$d</string>
+    <string name="show_view_actions_utterance">lệnh của</string>
+    <string name="show_view_actions_utterance_prefix">Hiển thị</string>
+    <string name="solar_chinese_holiday_1001">Quốc khánh</string>
+    <string name="solar_chinese_holiday_101">Tết Dương lịch</string>
+    <string name="solar_chinese_holiday_1031">Đêm hội Halloween</string>
+    <string name="solar_chinese_holiday_110">Ngày Cảnh sát</string>
+    <string name="solar_chinese_holiday_1213">Ngày tưởng niệm quốc gia</string>
+    <string name="solar_chinese_holiday_1224">Đêm Giáng sinh</string>
+    <string name="solar_chinese_holiday_1225">Giáng sinh</string>
+    <string name="solar_chinese_holiday_214">Lễ Tình nhân</string>
+    <string name="solar_chinese_holiday_308">Quốc tế Phụ nữ</string>
+    <string name="solar_chinese_holiday_312">Ngày trồng cây</string>
+    <string name="solar_chinese_holiday_315">Ngày Quyền của người tiêu dùng</string>
+    <string name="solar_chinese_holiday_401">Ngày Cá tháng Tư</string>
+    <string name="solar_chinese_holiday_501">Quốc tế Lao động</string>
+    <string name="solar_chinese_holiday_504">Ngày Thanh niên</string>
+    <string name="solar_chinese_holiday_512">Ngày Quốc tế Điều dưỡng</string>
+    <string name="solar_chinese_holiday_601">Quốc tế Thiếu nhi</string>
+    <string name="solar_chinese_holiday_701">Ngày thành lập Đảng</string>
+    <string name="solar_chinese_holiday_707">Sự kiện 7 tháng 7</string>
+    <string name="solar_chinese_holiday_801">Ngày Giải phóng quân</string>
+    <string name="solar_chinese_holiday_903">Kỷ niệm chiến thắng</string>
+    <string name="solar_chinese_holiday_910">Ngày Nhà giáo</string>
+    <string name="solar_chinese_holiday_918">Sự kiện 18 tháng 9</string>
+    <string name="start_tutorial_text">Bắt đầu hướng dẫn</string>
+    <string name="stop_tutorial">Thoát hướng dẫn</string>
+    <string name="switch_off_performing_message">Tắt</string>
+    <string name="switch_on_performing_message">Bật</string>
+    <string name="take_screenshot_utterance">Chụp màn hình; Chụp ảnh màn hình</string>
+    <string name="text_control_title">Điều khiển văn bản</string>
+    <string name="toast_poor_network_status">Trạng thái mạng kém</string>
+    <string name="touch_quit">Thoát khi chạm</string>
+    <string name="touch_quit_summary">Thoát điều khiển bằng giọng nói khi phát hiện chạm vào màn hình</string>
+    <string name="tutorial_click">Nhấn mười bảy; Nhấn 17</string>
+    <string name="tutorial_text_summary1">Tất cả các phần tử hiển thị trên trang đều có thể được nhấp bằng cách đọc tên của chúng. Ví dụ: nút "Bắt đầu hướng dẫn" trên trang này.</string>
+    <string name="tutorial_text_summary2">Các lệnh điều hướng hệ thống phổ biến, chẳng hạn như: Quay lại, Về màn hình chính, Mở trung tâm điều khiển, v.v.</string>
+    <string name="tutorial_text_summary3">Các lệnh hỗ trợ giúp nâng cao hiệu quả sử dụng điều khiển bằng giọng nói, chẳng hạn như: Hiển thị số, Hiển thị tên, v.v. Có thể dùng kết hợp khi không rõ tên điều khiển hoặc ở vùng không xác định.</string>
+    <string name="tutorial_text_summary4">Mô phỏng các thao tác cử chỉ phổ biến, chẳng hạn như: Vuốt lên, Vuốt xuống, Nhấn giữ, Nhấn đúp, v.v.</string>
+    <string name="tutorial_text_summary5">Các lệnh chỉnh sửa văn bản phổ biến, chẳng hạn như: Nhập giọng nói, Di chuyển con trỏ, Sao chép và dán, v.v.</string>
+    <string name="tutorial_text_summary6">Các thao tác liên quan đến phần cứng thiết bị, chẳng hạn như: Điều chỉnh âm lượng, Khóa màn hình, Khởi động lại thiết bị, v.v.</string>
+    <string name="tutorial_text_title1">Thao tác trang</string>
+    <string name="tutorial_title_new">Tìm hiểu điều khiển bằng giọng nói</string>
+    <string name="up_scroll_message">Vuốt lên</string>
+    <string name="use_introduction_title">Giới thiệu sử dụng</string>
+    <string name="valid_instruction_title">Lệnh hợp lệ</string>
+    <string name="voice_access_command_fail_new">Lệnh không hợp lệ, vui lòng nhập lại</string>
+    <string name="voice_access_command_fail_three">"Lệnh không hợp lệ, vui lòng nhập lại\nNếu cần trợ giúp, hãy nói "Xem trợ giúp""</string>
+    <string name="voice_command_new">Vui lòng nói: %1$s</string>
+    <string name="volume_down_general">Giảm âm lượng</string>
+    <string name="volume_down_general_utterance">Giảm âm lượng; Hạ âm lượng; Nhấn phím giảm âm lượng</string>
+    <string name="volume_mute_general_utterance">Tắt tiếng</string>
+    <string name="volume_unmute_general_utterance">Bật lại tiếng</string>
+    <string name="volume_up_general">Tăng âm lượng</string>
+    <string name="volume_up_general_utterance">Tăng âm lượng; To lên; Nhấn phím tăng âm lượng</string>
+    <string name="what_is_x_success">%1$s là %2$s</string>
+    <string name="what_is_x_utterance">đây là gì</string>
+    <string name="wifi_off_utterance">Tắt WiFi</string>
+    <string name="wifi_on_utterance">Bật WiFi</string>
+    <string name="zoom">Phóng to; Cử chỉ phóng to; Dùng hai ngón tay kéo ra</string>
+    <string name="zoom_name">Phóng to</string>
+</resources>
