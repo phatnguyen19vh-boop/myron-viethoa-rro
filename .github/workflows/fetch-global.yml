@@ -1,10 +1,10 @@
-name: Fetch Global ROM (overlays)
+name: Fetch Global ROM & Extract values-vi (overlays)
 
 on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Ép tải lại ROM Global/TW dù chưa có bản mới"
+        description: "Ép tải lại ROM Global và trích xuất lại values-vi"
         type: boolean
         default: false
   workflow_call:
@@ -24,6 +24,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       updated: ${{ steps.check.outputs.should_run }}
     steps:
@@ -32,19 +33,18 @@ jobs:
         with:
           ref: main
 
-      - name: Kiểm tra phiên bản Global/TW mới nhất
+      - name: 1. Kiểm tra phiên bản Global mới nhất (myron_global)
         id: check
         env:
           FORCE_INPUT: ${{ inputs.force }}
         run: |
           pip3 install -q requests pyyaml
-          python3 - << 'EOF'
+          python3 -u - << 'EOF'
           import os, re, sys, yaml, requests
           import xml.etree.ElementTree as ET
 
           MIRROR_1 = "https://bkt-sgp-miui-ota-update-alisgp.oss-ap-southeast-1.aliyuncs.com"
           MIRROR_2 = "https://cdnorg.d.miui.com"
-          TARGET_CODENAMES = ("myron_tw_global", "myron_global", "myron_id_global", "myron_eea_global")
 
           cur_ver = open("overlays/.version").read().strip() if os.path.isfile("overlays/.version") else ""
           force = os.environ.get("FORCE_INPUT", "false").lower() == "true"
@@ -64,33 +64,31 @@ jobs:
                   code = str(x.get("codename", ""))
                   ver = str(x.get("version", ""))
                   raw_blob = " ".join(str(x.get(k, "")) for k in ("filename", "download", "link"))
-                  m = re.search(r'(myron_[a-z0-9_]+-ota_full-' + re.escape(ver) + r'-[a-zA-Z0-9._-]+\.zip)', raw_blob)
-                  if code in TARGET_CODENAMES and ver.startswith("OS4.") and m:
+                  m = re.search(r'(myron_global-ota_full-' + re.escape(ver) + r'-[a-zA-Z0-9._-]+\.zip)', raw_blob)
+                  if code == "myron_global" and m:
                       candidates.append((str(x.get("date", "")), ver, m.group(1)))
           except Exception as e:
               print(f"[INFO] Nguồn 1 (YAML) chưa lấy được: {e}")
 
           if not candidates:
-              for code in TARGET_CODENAMES:
-                  try:
-                      r = requests.get(
-                          f"https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/rss/{code}.xml",
-                          timeout=20
-                      )
-                      if r.status_code != 200:
-                          continue
+              try:
+                  r = requests.get(
+                      "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/rss/myron_global.xml",
+                      timeout=20
+                  )
+                  if r.status_code == 200:
                       root = ET.fromstring(r.text)
                       for item in root.findall(".//item"):
                           blob = " ".join((el.text or "") for el in item)
-                          m = re.search(r'(myron_[a-z0-9_]+-ota_full-(OS4\.[0-9.]+)-[a-zA-Z0-9._-]+\.zip)', blob)
+                          m = re.search(r'(myron_global-ota_full-(OS[0-9.]+)-[a-zA-Z0-9._-]+\.zip)', blob)
                           if m:
                               candidates.append(("", m.group(2), m.group(1)))
                               break
-                  except Exception as e:
-                      print(f"[INFO] RSS {code} lỗi: {e}")
+              except Exception as e:
+                  print(f"[INFO] RSS myron_global lỗi: {e}")
 
           if not candidates:
-              print("[ERROR] Không tìm thấy phiên bản hoặc link tải ROM Global/TW!")
+              print("[ERROR] Không tìm thấy phiên bản hoặc link tải ROM Global!")
               sys.exit(1)
 
           candidates.sort(key=lambda t: (t[0], t[1]), reverse=True)
@@ -99,7 +97,7 @@ jobs:
           zip_url_alt = f"{MIRROR_2}/{latest_ver}/{fname}"
 
           should_run = (latest_ver != cur_ver) or force
-          print(f"Global hiện tại: {cur_ver or 'Chưa có'} | Mới nhất: {latest_ver} ({fname}) | Chạy: {should_run}")
+          print(f"Global hiện tại: {cur_ver or 'Chưa có'} | Global mới nhất: {latest_ver} ({fname}) | Chạy: {should_run}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"should_run={'true' if should_run else 'false'}\n")
@@ -108,54 +106,117 @@ jobs:
               out.write(f"zip_url_alt={zip_url_alt}\n")
           EOF
 
-      - name: Tải và trích xuất toàn bộ app hệ thống vào overlays
+      - name: 2. Tải ROM Global (chống treo mạng)
         if: steps.check.outputs.should_run == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq aria2 unzip openjdk-17-jdk wget
+          aria2c -x 16 -s 16 -k 1M \
+            --connect-timeout=15 --timeout=30 --max-tries=5 --retry-wait=3 \
+            --summary-interval=15 \
+            -o rom_global.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
+
+      - name: 3. Bung payload.bin & Giải mã APK đa luồng (4 luồng)
+        if: steps.check.outputs.should_run == 'true'
+        run: |
           wget -q https://github.com/ssut/payload-dumper-go/releases/download/1.2.2/payload-dumper-go_1.2.2_linux_amd64.tar.gz
           tar -xzf payload-dumper-go_1.2.2_linux_amd64.tar.gz && chmod +x payload-dumper-go
           wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.10.0.jar -O apktool.jar
 
-          BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
-          mkdir -p work_ext raw_apks raw_tmp
+          export BUILD_TOOLS=$(ls -d ${ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -n 1)
+          mkdir -p work_ext raw_gl raw_tmp frameworks_new
 
-          aria2c -x 16 -s 16 -k 1M -o rom.zip "${{ steps.check.outputs.zip_url }}" "${{ steps.check.outputs.zip_url_alt }}"
-          unzip -q rom.zip payload.bin -d work_ext/
-          rm -f rom.zip
+          echo "[STEP] Giải nén payload.bin..."
+          unzip -q rom_global.zip payload.bin -d work_ext/
+          rm -f rom_global.zip
+
+          echo "[STEP] Trích xuất phân vùng system, product, system_ext, mi_ext..."
           ./payload-dumper-go -p system,product,system_ext,mi_ext -o work_ext/imgs work_ext/payload.bin || \
             ./payload-dumper-go -p system,product,system_ext -o work_ext/imgs work_ext/payload.bin
           rm -f work_ext/payload.bin
 
+          decode_one_apk() {
+            apk="$1"
+            echo "$apk" | grep -qi "overlay" && return 0
+            PKG=$("$BUILD_TOOLS/aapt2" dump packagename "$apk" </dev/null 2>/dev/null || true)
+            case "$PKG" in
+              android|com.android.*|com.miui.*|com.xiaomi.*|miui.*)
+                tmp_dir="raw_tmp/${PKG}_$$"
+                rm -rf "$tmp_dir"
+                java -jar apktool.jar d -f -s "$apk" -o "$tmp_dir" </dev/null >/dev/null 2>&1 || true
+                if [ -d "$tmp_dir/res/values-vi" ]; then
+                  rm -rf "raw_gl/$PKG"
+                  mv "$tmp_dir" "raw_gl/$PKG"
+                else
+                  rm -rf "$tmp_dir"
+                fi
+                ;;
+            esac
+          }
+          export -f decode_one_apk
+
           for part in system system_ext product mi_ext; do
             img="work_ext/imgs/${part}.img"
             [ -f "$img" ] || continue
+            echo "[STEP] Quét Framework và giải mã APK trong ${part}.img..."
             mkdir -p mnt_tmp
             sudo mount -o ro "$img" mnt_tmp 2>/dev/null || continue
-            find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null | while read -r apk; do
-              echo "$apk" | grep -qi "overlay" && continue
-              PKG=$("$BUILD_TOOLS/aapt2" dump packagename "$apk" </dev/null 2>/dev/null || true)
-              case "$PKG" in
-                android|com.android.*|com.miui.*|com.xiaomi.*|miui.*)
-                  rm -rf raw_tmp/cur
-                  java -jar apktool.jar d -f -s "$apk" -o raw_tmp/cur </dev/null >/dev/null 2>&1 || true
-                  if [ -d "raw_tmp/cur/res/values-vi" ]; then
-                    rm -rf "raw_apks/$PKG"
-                    mv raw_tmp/cur "raw_apks/$PKG"
-                  fi
-                  ;;
-              esac
+
+            find mnt_tmp -type f -name "*.apk" -path "*/framework/*" 2>/dev/null | while read -r fw; do
+              echo "$fw" | grep -qi "overlay" && continue
+              if "$BUILD_TOOLS/aapt2" dump badging "$fw" </dev/null >/dev/null 2>&1; then
+                cp -f "$fw" "frameworks_new/$(basename "$fw")"
+              fi
             done
+
+            find mnt_tmp -type f -name "*.apk" \( -path "*/framework/*" -o -path "*/app/*" -o -path "*/priv-app/*" \) 2>/dev/null \
+              | xargs -P 4 -I {} bash -c 'decode_one_apk "$@"' _ {}
             sudo umount mnt_tmp
           done
           rm -rf work_ext mnt_tmp raw_tmp
+          echo "[DONE] Đã giải mã xong $(ls -1 raw_gl | wc -l) gói có sẵn tiếng Việt."
 
-          python3 - << 'EOF'
+      - name: 4. Xuất thư mục overlays (values-vi) & frameworks
+        if: steps.check.outputs.should_run == 'true'
+        env:
+          LATEST_VER: ${{ steps.check.outputs.latest_ver }}
+        run: |
+          python3 -u - << 'EOF'
           import os, glob, shutil
 
-          count = 0
-          for pkg in sorted(os.listdir("raw_apks")):
-              vi_dir = os.path.join("raw_apks", pkg, "res", "values-vi")
+          LATEST_VER = os.environ.get("LATEST_VER", "").strip()
+
+          SKIP_PACKAGES = {
+              "com.android.browser",
+              "com.miui.video",
+              "com.xiaomi.market",
+              "com.xiaomi.gamecenter",
+              "com.miui.player",
+              "com.xiaomi.shop",
+              "com.miui.virtualsim",
+              "com.miui.newmidrive",
+              "com.xiaomi.vipaccount",
+              "com.xiaomi.payment",
+              "com.mipay.wallet",
+              "com.miui.huanji",
+              "com.miui.yellowpage",
+              "com.miui.contentcatcher",
+              "com.miui.voiceassist",
+              "com.miui.analytics",
+              "com.miui.daemon",
+              "com.miui.systemAdSolution",
+              "com.xiaomi.ab",
+          }
+
+          if os.path.isdir("overlays"):
+              shutil.rmtree("overlays")
+          os.makedirs("overlays", exist_ok=True)
+
+          saved_pkgs = 0
+          for pkg in sorted(os.listdir("raw_gl")):
+              if pkg in SKIP_PACKAGES:
+                  continue
+              vi_dir = os.path.join("raw_gl", pkg, "res", "values-vi")
               if not os.path.isdir(vi_dir):
                   continue
               xmls = glob.glob(os.path.join(vi_dir, "*.xml"))
@@ -164,23 +225,28 @@ jobs:
               dst_dir = os.path.join("overlays", pkg, "res", "values-vi")
               os.makedirs(dst_dir, exist_ok=True)
               for xf in xmls:
-                  shutil.copy(xf, os.path.join(dst_dir, os.path.basename(xf)))
-              count += 1
-              print(f"[OK] {pkg}: {len(xmls)} file XML")
-          print(f"[DONE] Tổng cộng {count} gói ứng dụng hệ thống được trích xuất")
+                  shutil.copy2(xf, dst_dir)
+              saved_pkgs += 1
+
+          if os.path.isdir("frameworks_new") and os.listdir("frameworks_new"):
+              if os.path.isdir("frameworks"):
+                  shutil.rmtree("frameworks")
+              shutil.move("frameworks_new", "frameworks")
+
+          with open("overlays/.version", "w", encoding="utf-8") as vf:
+              vf.write(LATEST_VER + "\n")
+
+          print(f"[HOÀN TẤT] Đã trích xuất values-vi cho {saved_pkgs} gói hệ thống Global ({LATEST_VER})!")
           EOF
 
-          mkdir -p overlays
-          echo "${{ steps.check.outputs.latest_ver }}" > overlays/.version
-
-      - name: Commit overlays mới lên repo
+      - name: 5. Commit overlays & frameworks mới lên repo
         if: steps.check.outputs.should_run == 'true'
         run: |
-          rm -rf raw_apks apktool.jar payload-dumper-go*
+          rm -rf raw_gl frameworks_new apktool.jar payload-dumper-go*
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add overlays
-          git diff --staged --quiet || git commit -m "chore(global): update full overlays to ${{ steps.check.outputs.latest_ver }}"
+          git add -A overlays frameworks
+          git diff --staged --quiet || git commit -m "chore(global): update values-vi overlays to ${{ steps.check.outputs.latest_ver }}"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push && break
             sleep 3
